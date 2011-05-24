@@ -1,0 +1,1 @@
+Currently, the size of the heap is hard-coded at the top of pxll.h.  This is of course unacceptable, and I plan to add a command-line option and/or automatic growing of the heap when it annoys me.  It hasn't annoyed me enough since 2008, though. 8^)
