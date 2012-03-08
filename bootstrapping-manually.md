@@ -4,10 +4,6 @@ First, git a copy of the repository:
 
 `[rushing@dark ~/src/git]$ cd irken-compiler/`
 
-In this example, we're using clang, so switch to the 'no-nested-funs' branch:
-
-`[rushing@dark ~/src/git/irken-compiler]$ git checkout no-nested-funs`
-
 Build the pre-compiled binary:
 
 `[rushing@dark ~/src/git/irken-compiler]$ /usr/local/bin/clang -I. self/compile.c -o self/compile`
