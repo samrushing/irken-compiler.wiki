@@ -1,21 +1,20 @@
 First, git a copy of the repository:
 
-`[rushing@dark ~/src/git]$ git clone git@github.com:samrushing/irken-compiler.git`
+`$ git clone git://github.com/samrushing/irken-compiler.git`
 
-`[rushing@dark ~/src/git]$ cd irken-compiler/`
+`$ cd irken-compiler/`
 
 Build the pre-compiled binary:
 
-`[rushing@dark ~/src/git/irken-compiler]$ /usr/local/bin/clang -I. self/compile.c -o self/compile`
+`$ /usr/local/bin/clang -I. self/compile.c -o self/compile`
 
 Set CC and CFLAGS:
 
-[`rushing@dark ~/src/git/irken-compiler]$ export CC=/usr/local/bin/clang`
+`$ export CC=/usr/local/bin/clang`
 
-`[rushing@dark ~/src/git/irken-compiler]$ export CFLAGS="-I."`
+`$ export CFLAGS="-I."`
 
 Bootstrap:
 
-`[rushing@dark ~/src/git/irken-compiler]$ self/compile self/compile.scm `
-
+`$ self/compile self/compile.scm `
 
