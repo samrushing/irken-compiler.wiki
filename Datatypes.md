@@ -39,3 +39,22 @@ list is not built into the compiler, but rather declared as part of the prologue
 
 If you want to write a function that deals with lists, the type checker will force you to deal with each branch of the datatype. This is the source of Irken's type safety: it's impossible to accidentally not handle a nil case.
 
+### Constructors
+
+A constructor is an automatically generated function that creates an object based on one of the branches/variants of a datatype declaration. The name of a constructor function is formed from the names of the datatype and variant, delimited with a colon: <datatype>:<constructor>.
+
+For example, to create an empty list, you would call list:nil:
+
+```sche,e
+(list:nil)
+```
+
+To create a list of one element:
+
+```scheme
+(list:cons x (list:nil))
+```
+
+This may seem a little tedious, and it can be. Like ML, Irken has some extra support for the list datatype (like the LIST macro used above) to make it a bit more convenient.
+
+In the ML family of languages, constructors are usually globally unique, so the datatype prefix is unnecessary. A single global namespace for constructors means you can't use the same name more than once. This leads to the use of Hungarian notation (e.g, "`TXNil`"); I think it's cleaner to just require the name of the datatype to disambiguate.
