@@ -2,7 +2,7 @@
 
 Irken uses a constraint-based type inference algorithm, based directly on Chapter 10 of "Advanced Topics in Types and Programming Languages". An extended version of the chapter is available online. Currently, the type solver does not support subtyping (it uses equality where a subtype rule would apply), but this should be relatively easy to change when the time is right.
 
-References
+### References
 
 This project is the culmination of about 15 years of work with Scheme, originally inspired by [The Essentials of Programming Languages](https://www.cs.indiana.edu/eip/eopl.html). All three editions are excellent, and very different books. The first edition is the largest and most challenging; but it contains a lot more information about continuation-passing style than the others.
 
