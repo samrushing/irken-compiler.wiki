@@ -1,5 +1,6 @@
 [[Home]]<br>
 [[Simple Code Examples]]<br>
 [[Datatypes]]<br>
-[[Pattern Matching]]
+[[Pattern Matching]]<br>
+[[Macros]]<br>
 
