@@ -1,0 +1,24 @@
+### Type Inference
+
+Irken uses a constraint-based type inference algorithm, based directly on Chapter 10 of "Advanced Topics in Types and Programming Languages". An extended version of the chapter is available online. Currently, the type solver does not support subtyping (it uses equality where a subtype rule would apply), but this should be relatively easy to change when the time is right.
+
+References
+
+This project is the culmination of about 15 years of work with Scheme, originally inspired by [The Essentials of Programming Languages](https://www.cs.indiana.edu/eip/eopl.html). All three editions are excellent, and very different books. The first edition is the largest and most challenging; but it contains a lot more information about continuation-passing style than the others.
+
+Other critical references:
+
+* Friedman, Wand, & Haynes, "[The Essentials of Programming Languages](http://www.amazon.com/dp/0262062798)". (all three editions)
+* Appel, "[Compiling with Continuations](http://www.amazon.com/dp/052103311X)". (also available online)
+* Appel, "[Modern Compiler Implementation in ML](http://www.amazon.com/dp/0521607647)".
+* Jones & Lins, "[Garbage Collection: Algorithms for Automatic Dynamic Memory Management](http://www.amazon.com/dp/0471941484)".
+* Pierce, "[Types and Programming Languages](http://www.amazon.com/dp/0262162091)".
+* Pierce, "[Advanced Topics in Types and Programming Languages](http://www.amazon.com/dp/0262162288)".
+* Okasaki, "[Purely Functional Data Structures](http://www.amazon.com/dp/0521663504)".
+
+The following books have the additional advantage of being available online for free. Many thanks to the authors!
+
+* Peyton-Jones, "[The Implementation of Functional Programming Languages](http://research.microsoft.com/en-us/um/people/simonpj/papers/slpj-book-1987/)".
+* Krishnamurthi, "[Programming Languages: Application and Interpretation](http://www.cs.brown.edu/~sk/Publications/Books/ProgLangs/2007-04-26/)"
+
+[XXX: I have a stack of 20 or so papers that should also be listed here]
