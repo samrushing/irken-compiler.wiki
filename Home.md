@@ -12,14 +12,6 @@ The compiler and libraries are distributed under a simplified BSD License.
 * First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
 * Exceptions, [built from Continuations](https://github.com/samrushing/irken-compiler/blob/master/lib/core.scm#L430)
 
-### Tradeoffs
-
-* Lists are monomorphic, all elements must be of the same type
-* No function argument-type overloading or multi-methods. Each function has a single type signature.
-* No unified base type, no dynamic or runtime casting. It's not possible for a function to take anytype.
-* Like C, there is no runtime reflection information. Though information can be built and saved by macros.
-* Currently no REPL loop. All programs are compiled. 
-
 ### Syntax
 
 Irken's syntax is nearly identical to Scheme's. The main differences are:
@@ -29,6 +21,13 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 * colon (`:`) is a reserved character, it identifies constructors.
 * pattern-matching expressions and function definitions, which use `->` 
 
-
 [A few other discrepancies will remain undocumented in the hope that they will someday be fixed]
+
+### Tradeoffs
+
+* Lists are monomorphic, all elements must be of the same type
+* No function argument-type overloading or multi-methods. Each function has a single type signature.
+* No unified base type, no dynamic or runtime casting. It's not possible for a function to take anytype.
+* Like C, there is no runtime reflection information. Though information can be built and saved by macros.
+* Currently no REPL loop. All programs are compiled. 
 
