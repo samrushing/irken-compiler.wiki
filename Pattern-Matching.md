@@ -1,4 +1,4 @@
-How do you write functions that deal with this datatype? Irken has a builtin vcase special form (similar to a Scheme case), that covers the branches of a datatype constructor. Here's how the length function looks using vcase:
+How do you write functions that deal with a variant datatype? Irken has a builtin vcase special form (similar to a Scheme case), that covers the branches of a datatype constructor. Here's how the length function looks using vcase:
 
 ```scheme
 (define (length l)
