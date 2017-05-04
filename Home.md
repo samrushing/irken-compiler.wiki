@@ -18,11 +18,9 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 
 ```scheme
 (include "lib/basis.scm")
-
 (define (main)
    (printf "hello world\n") ;; macro for (print (format ...))
   )
-
 (main)
 ```
 Because of type-inference, types may usually be omitted, making Irken feel very scheme-like.
