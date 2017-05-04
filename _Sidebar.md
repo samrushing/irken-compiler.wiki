@@ -5,5 +5,6 @@
 [[Macros]]<br>
 [[Tail Recursion]]<br>
 [[Runtime]]<br>
+[[History]]<br>
 [[References]]<br>
 
