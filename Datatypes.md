@@ -10,7 +10,7 @@ In Irken all expressions are statically typed, and unspecified types are inferre
 
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, some static type-checking can be overly restrictive, requiring rigid conformance to typenames to match type compatibility. 
 
-Irken's Polymorphic Type-Inference attempts to provide the brevity, expressiveness, and flexibility of dynamic typed languages like Lisp, Clojure, Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Java, C#, C++, and Google Go. 
+Irken's Type-Inference attempts to provide all of the brevity and most of the flexibility of dynamic typed languages like Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Java, C#, C++, and Google Go. 
 
 ### Static Variants
 
