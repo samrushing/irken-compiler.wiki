@@ -1,1 +1,4 @@
 [[Home]]
+[[Datatypes]]
+[[Pattern Matching]]
+
