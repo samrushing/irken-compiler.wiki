@@ -14,7 +14,7 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 
 [A few other discrepancies will remain undocumented in the hope that they will someday be fixed]
 
-### Code Examples
+### Simple Code Examples
 
 Let's begin with a simple Hello World...
 
@@ -25,12 +25,13 @@ Let's begin with a simple Hello World...
   )
 (main)
 ```
-Because of type-inference, types may usually be omitted, making Irken feel very scheme-like.
+Because of type-inference, types may usually be omitted, making Irken feel very scheme-like. They may also be stated explicitly if you prefer.
 
 ```scheme
-(define x 30)
-(define (f y) (+ y 1))
-(f x) ;; -> 31
+(define (addone x) (+ x 1))
+(define (addten y) : (int -> int) (+ y 10))
+(addone 30) ;; -> 31
+(addten 30) ;; -> 40
 ```
 
 One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; You may, for example, declare a variant datatype (i.e. a union) of multiple types, and make a list of __those__ objects. The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. Let's start with a few simple examples:
@@ -42,14 +43,20 @@ One of the biggest departures from Scheme is that lists are statically typed and
 (map double '(1 2 "gotcha"))  ;; compile error
 ```
 
-Because of type-inference, we haven't had to explicitly state any types so far. Irken strives to allow you to omit types as much as possible. However, if we'd like to be more explicit, we can do that too. 
+If we wish to make a list that may contain ints or string or symbols, we can define a variant datatype, i.e. a differentiated union. Then we can make a list of those types. Colon is a reserved character, and used for datatype constructors. 
 
 ```scheme
-(define (f y) : (int -> int) 
-    (+ y 1))
-(f 30) ;; -> 31
+(datatype thing
+  (:int int)
+  (:str string)
+  (:sym symbol)
+  )
+(LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
 ```
 
+Pattern matching makes operating on variant datatypes concise, and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case.
 
-
-
+```scheme
+WIP WIP
+  
+```
