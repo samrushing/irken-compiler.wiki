@@ -16,10 +16,10 @@ The compiler and libraries are distributed under a simplified BSD License.
 
 Irken's syntax is nearly identical to Scheme's. The main differences are:
 
-* postfix array-indexing (e.g., "(+ x[i] y[i]))"
-* record literals (e.g., {field0=10 field1="foo" field2="bar"}).
-* colon (":") is a reserved character (it identifies constructors).
-* pattern-matching expressions (which use "->") and function definitions.
+* postfix array-indexing (e.g., `(+ x[i] y[i]))`
+* record literals and field access, e.g. `{field0=10 field1="foo" field2="bar"}`, `a.field1`
+* colon (`:`) is a reserved character, it identifies constructors.
+* pattern-matching expressions and function definitions, which use `->` 
 
 
 [A few other discrepancies will remain undocumented in the hope that they will someday be fixed]
