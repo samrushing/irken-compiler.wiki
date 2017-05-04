@@ -16,6 +16,8 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 
 ### Code Examples
 
+Let's begin with a simple Hello World...
+
 ```scheme
 (include "lib/basis.scm")
 (define (main)
