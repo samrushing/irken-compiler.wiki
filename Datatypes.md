@@ -60,7 +60,7 @@ This may seem a little tedious, and it can be. Like ML, Irken has some extra sup
 
 In the ML family of languages, constructors are usually globally unique, so the datatype prefix is unnecessary. A single global namespace for constructors means you can't use the same name more than once. This leads to the use of Hungarian notation (e.g, "`TXNil`"); I think it's cleaner to just require the name of the datatype to disambiguate.
 
-Polymorphic Records
+### Polymorphic Records
 
 Irken supports polymorphic records based on rows. A great introduction to Row Polymorphism (especially to support object-oriented features) is a slide set from Neel Krishnaswami at CMU. Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features.
 
@@ -68,34 +68,45 @@ Ok, now in English/Tutorialese.
 
 Here's how you can create a record ('struct' in C parlance) in Irken:
 
-;; -*- Mode: Irken -*-
-
+```scheme
 (include "lib/core.scm")
 
 (define my-record {f0=#t f1="stringy" f2=1234})
 
 (printn my-record.f0)
 (printn my-record.f1)
-The brackets { and } surround the record literal. Each slot in the record is named with a label.
+```
+
+The brackets `{` and `}` surround the record literal. Each slot in the record is named with a label.
 
 When you run this file through the compiler, you'll see the type assigned to my-record:
 
+```scheme
 my-record: {f2=int, f1=string, f0=bool}
+```
+
 (Note: at the moment the compiler is printing row types in a much more frightening way, this will be fixed soon).
 
 As far as the compiler is concerned, the ordering of these fields is arbitrary.
 
 Here's a function that will deal with that record:
 
+```scheme
 (define (fun r)
   (+ r.f2 34))
-If you look at the type of fun as discovered by the compiler, you'll see that it is polymorphic on the field f2.:
+```
 
+If you look at the type of `fun` as discovered by the compiler, you'll see that it is polymorphic on the field f2.:
+
+```scheme
 fun: {f2=int, ...}
-What this means is that fun will accept for its argument any record type containing an integer field named "f2".
+```
+
+What this means is that `fun` will accept for its argument any record type containing an integer field named `f2`.
 
 There is no need to declare record types, just use them. Here's an example of pattern matching on records:
 
+```scheme
 (include "lib/core.scm")
 
 (define thing
@@ -107,12 +118,13 @@ There is no need to declare record types, just use them. Here's an example of pa
 (printn (thing {a=3 b=1}))
 (printn (thing {a=3 b=2}))
 (printn (thing {a=4 b=5}))
-Polymorphic Variants
+```
+
+### Polymorphic Variants
 
 There's a type-theoretic flip side to polymorphic records: polymorphic variants are the dual of polymorphic records. Mathematically, records are a "product type", and variants are a "sum type". The datatype declaration in Irken declares a boring, statically defined variant/sum type. But in Irken, you can create and use polymorphic variants on the fly:
 
-;; -*- Mode: Irken -*-
-
+```scheme
 (include "lib/core.scm")
 
 (define v0 (:pair 3 #t))
@@ -127,11 +139,13 @@ The constructor syntax is very similar to the normal datatype constructor; only 
 (printn v0)
 (printn (fun v0))
 (printn (fun v1))
-The type for the function fun is:
+```
 
-Σ{thingy='a pair=('a,'b)}
-This means it'll accept any polymorphic variant of that shape: a variant called 'thingy' containing one object (of any type), or a variant named 'pair' containing two objects (where the first one matches the type held by the thingy variant)
+The type for the function `fun` is:  `Σ{thingy='a pair=('a,'b)}`
+
+This means it'll accept any polymorphic variant of that shape: a variant called `thingy` containing one object (of any type), or a variant named `pair` containing two objects (where the first one matches the type held by the thingy variant)
+
 Polymorphic variants are very handy; their ease of use, without declaration, anywhere, reminds me of a dynamically typed language like Python. They feel very Pythonic, yet have all the type safety you could ask for. In fact, I spent some months trying to get by in Irken with polymorphic variants as the main datatype abstraction. Two issues stopped me: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver given huge data structures (like parser tables) built using them.
 
-OCaml supports polymorphic variants, they are introduced with a backquote in OCaml's syntax.
+[OCaml supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
