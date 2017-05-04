@@ -42,6 +42,14 @@ One of the biggest departures from Scheme is that lists are statically typed and
 (map double '(1 2 "gotcha"))  ;; compile error
 ```
 
+Because of type-inference, we haven't had to explicitly state any types so far. Irken strives to allow you to omit types as much as possible. However, if we'd like to be more explicit, we can do that too. 
+
+```scheme
+(define (f y) : (int -> int) 
+    (+ y 1))
+(f 30) ;; -> 31
+```
+
 
 
 
