@@ -2,6 +2,14 @@
 
 Irken is a simplified, statically-typed dialect of Scheme. It uses an ML-like type system supporting parametric polymorphism (i.e., "let polymorphism") and algebraic datatypes. With type inference and a pattern-matching syntax, it could be considered ML with a lisp/scheme syntax.
 
+### Features
+
+* Strongly Static Typed, with Global Type Inference
+* Garbage Collected, currently with a [Cheny two-space copying collector](https://en.wikipedia.org/wiki/Cheney%27s_algorithm)
+* Parametric types (Generics) and row-based polymorphism (Structural Typing), see [[Datatypes]]
+* First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
+* Exceptions, [built from Continuations](https://github.com/samrushing/irken-compiler/blob/master/lib/core.scm#L430)
+
 ### Syntax
 
 Irken's syntax is nearly identical to Scheme's. The main differences are:
