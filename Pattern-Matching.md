@@ -89,5 +89,5 @@ Sometimes you want to pattern match somewhere other than the arguments to a defi
      12 z -> (+ z 9)
      15 9 -> 0
      x  y -> (+ x y)
-     ))
+     )
 ```
