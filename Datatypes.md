@@ -1,30 +1,20 @@
-# Datatypes
+In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. The built-in type constructs are:
 
-Compared to Scheme, the biggest change is that all expressions are statically typed. Expressions like '(1 "two" three) will not pass the type checker. All lists must be monomorphic, i.e., a list of ints, or a list of bools, etc... This sounds horribly restrictive, but in practice it is not; indeed the type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking.
+- immediates : `int string symbol` (floats coming soon!)
+- type parametrics : `(list 'a)` means a `list` of `'a`
+- static variants : discriminated unions, declared with `datatype` form
+- polymorphic variants : declared implicitly, `(:thingy n)`
+- polymorphic records, like structs, but with row-based polymorphism (i.e. Structural Typing)
 
-You may, for example, declare a datatype (i.e., a union) of these three types and make a list of those objects.
+### Strong Static Typing, with Type-Inference
 
-Irken implements algebraic data types using the datatype declaration:
+Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, some static type-checking can be overly restrictive, requiring rigid conformance to typenames to match type compatibility. 
 
-```scheme
-(include "lib/core.scm")
-(include "lib/pair.scm")
+Irken's Polymorphic Type-Inference attempts to provide the brevity, expressiveness, and flexibility of dynamic typed languages like Lisp, Clojure, Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Java, C#, C++, and Google Go. 
 
-(datatype thing
-  (:int int)
-  (:str string)
-  (:sym symbol)
-  )
-```
-Note: int, string, and symbol are builtin base/ground types
+### Static Variants
 
-Objects of this datatype are created by calling their constructors:
-
-```scheme
-(LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
-```
-
-The list datatype is declared thus:
+Irken implements [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_data_type), i.e. discriminated unions, using the `datatype` declaration. The following declaration defines Irken's `list` type. `list` is not built into the compiler, but rather declared as part of the prologue in the file "lib/pair.scm".
 
 ```scheme
 (datatype list
@@ -33,19 +23,30 @@ The list datatype is declared thus:
  )
 ```
 
-In English, this means that the datatype list consists of two different variants. The first, nil, contains no additional data, and corresponds to an empty list. The second, cons, contains two objects. The first element is of type 'a, and the second is of type (list 'a), making this a recursively defined datatype. In other words, a cons object has a CAR of any type, and a CDR of a list of that same type. The type 'a is a type variable, which means it can take on any type.
+In English, this means that the datatype list consists of two different variants. The first, `:nil`, contains no additional data, and corresponds to an empty list. The second, `:cons`, contains two objects. The first element is of type `'a`, and the second is of type `(list 'a)`, making this a recursively defined datatype. In other words, a cons object has a `CAR` of any type, and a `CDR` of a list of that same type. The type `'a` is a type variable, which means it can take on any type.
 
-list is not built into the compiler, but rather declared as part of the prologue in the file "lib/pair.scm".
+When you `match` against a datatype, the type checker will force you to deal with each variant. This is the source of Irken's type safety: it's impossible to accidentally not handle a `nil` case.
 
-If you want to write a function that deals with lists, the type checker will force you to deal with each branch of the datatype. This is the source of Irken's type safety: it's impossible to accidentally not handle a nil case.
+Another consequence of static type checking is that in Irken, all lists are monomorphic, i.e. contain elements of all the same type. Lists such as `'(1 2 3)` and `'("a" "b" "c")` are valid, while the expression `'(1 "two" three)` will not pass the type checker. While this may sound restrictive, variants allow you to declare a union `datatype` of these three types and make a list of _those_ objects.
+
+For example, the following declaration defines a type `thing`, which has three variants `:int :str :sym`, each of which carry an immediate value. Then it initializes a list of those elements. 
+
+```scheme
+(datatype thing
+  (:int int)
+  (:str string)
+  (:sym symbol)
+  )
+(LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
+```
 
 ### Constructors
 
 A constructor is an automatically generated function that creates an object based on one of the branches/variants of a datatype declaration. The name of a constructor function is formed from the names of the datatype and variant, delimited with a colon: <datatype>:<constructor>.
 
-For example, to create an empty list, you would call list:nil:
+For example, to create an empty list, you could call `list:nil`, as below:
 
-```sche,e
+```scheme
 (list:nil)
 ```
 
@@ -58,3 +59,79 @@ To create a list of one element:
 This may seem a little tedious, and it can be. Like ML, Irken has some extra support for the list datatype (like the LIST macro used above) to make it a bit more convenient.
 
 In the ML family of languages, constructors are usually globally unique, so the datatype prefix is unnecessary. A single global namespace for constructors means you can't use the same name more than once. This leads to the use of Hungarian notation (e.g, "`TXNil`"); I think it's cleaner to just require the name of the datatype to disambiguate.
+
+Polymorphic Records
+
+Irken supports polymorphic records based on rows. A great introduction to Row Polymorphism (especially to support object-oriented features) is a slide set from Neel Krishnaswami at CMU. Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features.
+
+Ok, now in English/Tutorialese.
+
+Here's how you can create a record ('struct' in C parlance) in Irken:
+
+;; -*- Mode: Irken -*-
+
+(include "lib/core.scm")
+
+(define my-record {f0=#t f1="stringy" f2=1234})
+
+(printn my-record.f0)
+(printn my-record.f1)
+The brackets { and } surround the record literal. Each slot in the record is named with a label.
+
+When you run this file through the compiler, you'll see the type assigned to my-record:
+
+my-record: {f2=int, f1=string, f0=bool}
+(Note: at the moment the compiler is printing row types in a much more frightening way, this will be fixed soon).
+
+As far as the compiler is concerned, the ordering of these fields is arbitrary.
+
+Here's a function that will deal with that record:
+
+(define (fun r)
+  (+ r.f2 34))
+If you look at the type of fun as discovered by the compiler, you'll see that it is polymorphic on the field f2.:
+
+fun: {f2=int, ...}
+What this means is that fun will accept for its argument any record type containing an integer field named "f2".
+
+There is no need to declare record types, just use them. Here's an example of pattern matching on records:
+
+(include "lib/core.scm")
+
+(define thing
+  {a=x b=2} -> x
+  {a=3 b=y} -> y
+  {a=m b=n} -> (+ m n)
+  )
+
+(printn (thing {a=3 b=1}))
+(printn (thing {a=3 b=2}))
+(printn (thing {a=4 b=5}))
+Polymorphic Variants
+
+There's a type-theoretic flip side to polymorphic records: polymorphic variants are the dual of polymorphic records. Mathematically, records are a "product type", and variants are a "sum type". The datatype declaration in Irken declares a boring, statically defined variant/sum type. But in Irken, you can create and use polymorphic variants on the fly:
+
+;; -*- Mode: Irken -*-
+
+(include "lib/core.scm")
+
+(define v0 (:pair 3 #t))
+(define v1 (:thingy 12))
+The constructor syntax is very similar to the normal datatype constructor; only that the name of the datatype is left off.
+
+(define fun
+  (:pair n _) -> n
+  (:thingy n) -> n
+  )
+
+(printn v0)
+(printn (fun v0))
+(printn (fun v1))
+The type for the function fun is:
+
+Σ{thingy='a pair=('a,'b)}
+This means it'll accept any polymorphic variant of that shape: a variant called 'thingy' containing one object (of any type), or a variant named 'pair' containing two objects (where the first one matches the type held by the thingy variant)
+Polymorphic variants are very handy; their ease of use, without declaration, anywhere, reminds me of a dynamically typed language like Python. They feel very Pythonic, yet have all the type safety you could ask for. In fact, I spent some months trying to get by in Irken with polymorphic variants as the main datatype abstraction. Two issues stopped me: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver given huge data structures (like parser tables) built using them.
+
+OCaml supports polymorphic variants, they are introduced with a backquote in OCaml's syntax.
+
