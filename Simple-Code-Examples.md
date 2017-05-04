@@ -16,6 +16,8 @@ Because of type-inference, types may usually be omitted, making Irken feel very 
 (addten 30) ;; -> 40
 ```
 
+### Lists
+
 One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; You may, for example, declare a variant datatype (i.e. a union) of multiple types, and make a list of __those__ objects. The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. Let's start with a few simple examples:
 
 ```scheme
@@ -24,6 +26,8 @@ One of the biggest departures from Scheme is that lists are statically typed and
 (map double '(1 2 3))  ;; -> (2 4 6)
 (map double '(1 2 "gotcha"))  ;; compile error
 ```
+
+### Static Variants
 
 If we wish to make a list that may contain ints or string or symbols, we can define a variant datatype, i.e. a differentiated union. Then we can make a list of those types. Colon is a reserved character, and used for datatype constructors. 
 
@@ -36,6 +40,8 @@ If we wish to make a list that may contain ints or string or symbols, we can def
 (LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
 ```
 
+### Pattern Matching
+
 Pattern matching makes operating on variant datatypes concise, and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
 
 ```scheme
@@ -45,4 +51,12 @@ Pattern matching makes operating on variant datatypes concise, and because patte
   ((thing:str s) . tail)  -> (begin (printf s "\n") (print_things tail))
   ((thing:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print_things tail))
  )
+```
+
+### No MultiMethods or Argument-Type Overloading
+
+One of the consequences of Irken's static typing, is that function arguments must have a single static type. While they may be polymorphic with respect to records or variants, they have no dynamic or overloaded behavior. This means, for example, it's not possible to write a single function which takes arguments of anytype. Instead, one can use macros with sublanguages to make using multiple types less inconvenient. For example, the `(format ...)` macro, also usable within `(printf ...)` enables printing of different types of immediate values.
+
+```scheme
+(printf (int 1) "two" (sym `three))
 ```
