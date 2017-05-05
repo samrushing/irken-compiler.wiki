@@ -1,6 +1,6 @@
 In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. The built-in type constructs are:
 
-- immediates : `int string symbol` (floats coming soon!)
+- immediates : `int string symbol char bool undefined` (floats coming soon!)
 - type parametrics : `(list 'a)` means a `list` of `'a`
 - static variants : discriminated unions, declared with `datatype` form
 - polymorphic variants : declared implicitly, `(:thingy n)`
