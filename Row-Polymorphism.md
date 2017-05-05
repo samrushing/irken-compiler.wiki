@@ -96,6 +96,7 @@ TODO: implement fmap() in Irken
 * [What are Row Types Exactly?](https://www.reddit.com/r/haskell/comments/4f7fyn/what_are_row_types_exactly/d27z9zz/)
 * [Row Polymorphism isn't subtyping](https://brianmckenna.org/blog/row_polymorphism_isnt_subtyping)
 * [Structural vs Nominal Typing](https://medium.com/@thejameskyle/type-systems-structural-vs-nominal-typing-explained-56511dd969f4)
+* [Theory of Row Polymorphism slides from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf)
 
 Other Row Polymorphic Languages include [PureScript](http://www.purescript.org/), [Roy](http://roy.brianmckenna.org/), and MLPolyR.
 
