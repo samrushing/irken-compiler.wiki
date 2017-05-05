@@ -1,7 +1,7 @@
 [[Home]]<br>
 [[Simple Code Examples]]<br>
 [[Datatypes]]<br>
-&nbsp[[Records]]<br>
+...[[Records]]<br>
 [[Pattern Matching]]<br>
 [[Macros]]<br>
 [[Tail Recursion]]<br>
