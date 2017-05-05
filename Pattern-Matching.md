@@ -1,4 +1,4 @@
-How do you write functions that deal with a variant datatype? Irken has a builtin vcase special form (similar to a Scheme case), that covers the branches of a datatype constructor. Here's how the length function looks using vcase:
+How do you write functions that deal with a variant datatype? Irken has a builtin `vcase` special form (similar to a Scheme `case`), that covers the branches of a datatype constructor. Here's how the `length` function looks using `vcase`:
 
 ```scheme
 (define (length l)
@@ -20,11 +20,11 @@ And here's a version using pattern matching:
 (length '(1 2 3 4 5))
 ```
 
-Wow, that looks a lot cleaner! (There's actually something a little unfair about the comparison that I will explain later). The vcase special form isn't really needed in Irken any more; however pattern matching expressions are translated automatically by the compiler into vcase expressions.
+Wow, that looks a lot cleaner! (There's actually something a little unfair about the comparison that I will explain later). The `vcase` special form isn't really needed or used in Irken; however pattern matching expressions are translated automatically by the compiler into `vcase` expressions.
 
-Notice a few things about this definition of length. First, there is no argument list; the name of the function follows define unadorned. That's because names for the formal arguments are superfluous - the patterns destructure the cases, (optionally) binding variables to the objects inside each branch.
+Notice a few things about this definition of `length`. First, there is no argument list; the name of the function follows `define` unadorned. That's because names for the formal arguments are superfluous - the patterns destructure the cases, (optionally) binding variables to the objects inside each branch.
 
-Secondly, you see some of the builtin language support for the list datatype. Normally, the patterns would have to be written like this:
+Secondly, you see some of the builtin language support for the `list` datatype. Normally, the patterns would have to be written like this:
 
 ```scheme
 (define length1
@@ -69,11 +69,11 @@ Let's look at another example of pattern matching on something other than lists.
   )
 ```
 
-The datatype tree defines a simple binary tree. A tree is either empty, or a node containing an object of type 'a (i.e., this datatype is polymorphic), and two more trees of that same type - the left and right branches of that node.
+The datatype `tree` defines a simple binary tree. A tree is either `empty`, or a `node` containing an object of type `'a` (i.e., this datatype is polymorphic), and two more trees of that same type - the left and right branches of that node.
 
-The tree/print function uses a helper for indenting its output. We've defined it succinctly using pattern matching. The indent function takes a single integer argument - the amount of indentation to print. The base case of zero simply returns a boolean, which becomes the return type of the whole function. The second case binds the argument to the variable n, which is then used to print two spaces before recursively calling indent.
+The `tree/print` function uses a helper for indenting its output. We've defined it succinctly using pattern matching. The `indent` function takes a single integer argument - the amount of indentation to print. The base case of zero simply returns a boolean, which becomes the return type of the whole function. The second case binds the argument to the variable `n`, which is then used to print two spaces before recursively calling indent.
 
-The tree/print function itself takes two arguments - a depth argument d and the tree to print. It prints the left side of the tree first (indented by one step), the value of that node, then finally the right tree.
+The `tree/print` function itself takes two arguments - a depth argument `d` and the tree to print. It prints the left side of the tree first (indented by one step), the value of that node, then finally the right tree.
 
 ### Complex Patterns
 
