@@ -85,7 +85,6 @@ When you run this file through the compiler, you'll see the type assigned to my-
 my-record: {f2=int, f1=string, f0=bool}
 ```
 
-(Note: at the moment the compiler is printing row types in a much more frightening way, this will be fixed soon).
 
 As far as the compiler is concerned, the ordering of these fields is arbitrary.
 
