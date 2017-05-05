@@ -69,7 +69,7 @@ The loss-of-information problem is something that happens when functions over Ro
    { name=new_name })
 (rename {name="Rover" age=20} "Yeller") ;; -> {name="Yeller"}
 ```
-As you can see, the returned record only contains `name`; we threw-away the `age` information. Fortunately, Row Polymorphism allows us to propagate the polymorphic type of the original record through to our return result.
+As you can see, the returned record only contains `name`; we threw-away the `age` information. Fortunately, Row Polymorphism solves this problem by allowing us to propagate the polymorphic type of the original record through to our return result. In Irken, these extra fields are denoted using ellipsis (`...`). If we have multiple record arguments, we can use `...` on all of them, Irken infers what extra record fields belong in the return type.
 
 ```scheme
 (define (rename pet new_name) : ({name=string ...} -> {name=string ...})
@@ -87,9 +87,10 @@ interface Functor<A> {
 }
 ```
 
-As you can see, no matter what type of object you call `fmap()` on, you get back a `Functor<B>`, which means you lost access to the original objects real type and capabilities. In comparison, when you `fmap()` on a list in Haskell, you get back a list; when you `fmap()` on a tuple you get back a Tuple. This is because of Haskell Type-Classes.
+As you can see, no matter what type of object you call `fmap()` on, you get back a `Functor<B>`, which means you lost access to the original objects real type and capabilities. Haskelly solves this loss-of-information problem with Type-Classes. When you `fmap()` on a list in Haskell, you get back a list; when you `fmap()` on a tuple you get back a Tuple.
 
-TODO: implement fmap() in Irken
+
+TODO: show example Functor / fmap() in Irken
 
 ### References
 
