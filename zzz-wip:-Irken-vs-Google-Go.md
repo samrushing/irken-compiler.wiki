@@ -12,7 +12,7 @@ Both languages:
 * Compile to (relatively fast) native code
 * Have extremely lightweight co-routines (go-routines)
 * Are _Stackless_, with stack frames stored in the heap
-* Use Tracing Garbage Collection 
+* Use Tracing Garbage Collectors (both of which lag behind the state-of-the-art) 
 * Are TypeSafe and Strongly Typed, forbidding direct access to pointers (except in Foreign Function Interfacing)
 * Have non-overloaded function/method dispatch
 
