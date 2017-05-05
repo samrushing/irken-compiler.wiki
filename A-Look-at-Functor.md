@@ -30,7 +30,10 @@ The type relationship we want can be specified in C#, but the syntax becomes muc
     {
         static void Main(string[] args) {
             MyList<int> alist = new MyList<int>{ 1, 2, 3};
-            MyList<string> blist = alist.fmap<string,MyList<string>>(x => { return x.ToString(); });
+            MyList<string> blist = 
+                 alist.fmap<string,MyList<string>>(
+                        x => { return x.ToString(); } 
+                 );
         }
     }
 ```
