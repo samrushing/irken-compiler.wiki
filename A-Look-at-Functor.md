@@ -7,9 +7,9 @@ We'd like to define a composable functional mapping interface that works for any
    }
 ```
 
-This interface will allow us to compose several successive .fmap() calls, however, no matter what type we call fmap() on, we get back a `Functor<B>`, which means we lost access to the original object's real type and capabilities. What we want is the ability to call .fmap() on a `List<A>` and get back a `List<B>`, or call .fmap() on a `SortedList<A>` and get back a `SortedList<B>`. This is how type-classes work in Haskell.
+This interface will allow us to compose several successive .fmap() calls, however, no matter what type we call `.fmap()` on, we get back a `Functor<B>`, which means we lost access to the original object's real type and capabilities. What we want is the ability to call `.fmap()` on a `List<A>` and get back a `List<B>`, or call `.fmap()` on a `SortedList<A>` and get back a `SortedList<B>`. This is how type-classes work in Haskell.
 
-This can be done in C#, but the syntax becomes much more verbose and explicit than we'd like.
+The type relationship we want can be specified in C#, but the syntax becomes much more verbose and explicit than we'd like.
 
 ```C#
     interface Functor<A> {
