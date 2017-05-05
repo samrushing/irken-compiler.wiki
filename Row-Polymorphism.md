@@ -6,7 +6,7 @@ The most common form of static typing is [Nominal Typing](https://en.wikipedia.o
 
 Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. C++ templates, Google Go interfaces, and Irken records offer static Structural Typing, though they use different methods to achieve it.
 
-Row Polymorphism is the method Irken uses to implement Structural Typing. In Row Polymorphism, records with a superset of fields are made type-compatible via a variable which holds the extra fields, possibly passing them through as a return result. This is an alternative to Structural Subtyping, which constrains a superset type down to the subset of fields, at which point the extra fields are inaccessible. 
+Row Polymorphism is the method Irken uses to implement Structural Typing. In Row Polymorphism, records with a superset of fields are made type-compatible via a variable which holds the extra fields, possibly passing them through as a return result. This is an alternative to Structural Subtyping, which constrains a superset type down to the subset of fields, at which point the extra fields are inaccessible. We'll discuss this more when we talk about the loss of information problem below.
 
 #### Records in Irken
 
@@ -70,14 +70,16 @@ What Row Polymorphism also allows us to do, is define functions which produce th
 
 ### What is the Loss-of-Information-Problem?
 
-The loss-of-information problem is something that happens when functions over Row types return a more constrained type than they received. Consider the following function, which is written to emulate what happens in Structural Subtyping:
+The loss-of-information problem is something that happens when operations on Structural types constrain them to a subset of their original form, losing any extra information which was present in their original form. Consider the following function, which is written to emulate what happens in Structural Subtyping. The type specification is optional and provided for clarity.
 
 ```scheme
 (define (rename pet new_name) : ({name=string ...} -> {name=string})
    { name=new_name })
 (rename {name="Rover" age=20} "Yeller") ;; -> {name="Yeller"}
 ```
-As you can see, the returned record only contains `name`; we threw-away the `age` information. Fortunately, Row Polymorphism solves this problem by allowing us to propagate the polymorphic type of the original record through to our return result. In Irken, these extra fields are denoted using ellipsis (`...`). If we have multiple record arguments, we can use `...` on all of them, Irken infers what extra record fields belong in the return type.
+This is written in functional style, where we don't modify the original record but instead produce a new one, however the returned record only contains `name`; we threw-away the `age` information because we didn't know about it. 
+
+Row Polymorphism offers a solution to this problem by allowing us to propagate the polymorphic type of the original record through to our return result. In Irken, these extra fields are denoted using ellipsis (`...`). If we have multiple record arguments, we can use `...` on all of them, Irken infers what extra record fields belong in the return type. Let's look at the proper way to do this in Irken.
 
 ```scheme
 (define (rename pet new_name) : ({name=string ...} -> {name=string ...})
@@ -87,7 +89,7 @@ As you can see, the returned record only contains `name`; we threw-away the `age
 
 #### Loss of information over sets
 
-A related loss of information problem occurs in functional transformation interfaces, such as in a C# interface like:
+A related loss of information problem occurs in functional transformation interfaces, such as in the following C# interface:
 
 ```C#
 interface Functor<A> {
