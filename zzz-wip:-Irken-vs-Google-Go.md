@@ -1,8 +1,11 @@
+One way to understand a language is to compare it to its contemporaries. Since Google Go and Irken share many design elements, it's a good comparison to make to understand something about Irken. 
 
-Two of the biggest differences between the languages, and which we'd like to call out first, is..
+Before we get into the details, two of the biggest differences between the languages, and which we'd like to call out first, are..
 
 * Go is mature, while Irken still in it's infancy with few programs written in it
 * Go has extensive libraries and documentation, while Irken is sparsely documented with few libraries
+
+In other words, Irken is very much still a research project, while Google Go has lots of 'real things' written in it. 
 
 #### Similarities
 
