@@ -121,7 +121,6 @@ and literals:
   )
 ```
 
-The underscore `_` in a pattern indicates a "don't care" item that is not bound to a variable.
 Patterns are checked in order, so place a more specific pattern before a more general one.
 
 ### The match special form
