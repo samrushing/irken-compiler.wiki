@@ -15,12 +15,12 @@ Irken's Type-Inference attempts to provide all of the brevity and most of the fl
 
 ### Immediate Types
 
-- int : 45
-- bool : #t #f
-- string : "abcd"
-- char : #\\C #\\h #\\a #\\r
-- symbol : 'symbol
-- undefined : #u
+- `int` : `45`
+- `bool` : `#t #f`
+- `string` : `"abcd"`
+- `char` : `#\\C #\\h #\\a #\\r`
+- `symbol` : `'symbol`
+- `undefined` : `#u`
 
 ### Parametric Typing
 
