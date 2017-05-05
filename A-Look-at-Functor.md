@@ -35,5 +35,5 @@ The type relationship we want can be specified in C#, but the syntax becomes muc
     }
 ```
 
-Here you can see we're able to call `fmap(Func<int,string>)` on `List<int>` and get back `List<string>`. However, in order to do it we have to list the type parameters of `fmap` explicitly...every time. This is not the convenient functional composability we were looking for.
+Here you can see we're able to call `fmap(Func<int,string>)` on `List<int>` and get back `List<string>`. However, in order to do it we have to list the type parameters of `fmap` explicitly...every time. This is not the convenient functional composability we were looking for. Further, whether we like it or not, what we're actually doing is explicitly telling `fmap()` what type of output container we would like it to create for us.
 
