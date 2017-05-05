@@ -1,6 +1,12 @@
 Irken supports records based on Row Polymorphism, a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem.
 
-Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no subtyping relationship is required. These fields can by any datatype, including functions and other records. 
+### Nominal, Structural, and Row Typing
+
+One of the most common forms of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and Haskell. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible. 
+
+Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. 
+
+Row Polymorphism is the method Irken uses to implement Structural Typing. In Row Polymorphism, records with a superset of fields are made type-compatible via a variable which holds the extra fields, possibly passing them through as a return result. This is an alternative to Structural Subtyping, which constrains a superset type down to the subset of fields, at which point the extra fields are inaccessible. 
 
 Consider the following example. Types are supplied in comments for clarity. They may be supplied explicitly, but the compiler does not require them.
 
@@ -62,7 +68,7 @@ What Row Polymorphism also allows us to do, is define functions which produce th
 
 ### What is the Loss-of-Information-Problem?
 
-The loss-of-information problem is something that happens when functions over Row types return a more constrained type than they received. Consider the following function:
+The loss-of-information problem is something that happens when functions over Row types return a more constrained type than they received. Consider the following function, which is written to emulate what happens in Structural Subtyping:
 
 ```scheme
 (define (rename pet new_name) : ({name=string ...} -> {name=string})
