@@ -13,7 +13,7 @@ Static type checking helps catch errors at compile time, producing more solid co
 
 Irken's global Type-Inference allows most type-declarations to be omitted. When combined with exhaustive pattern matching, it offers a very concise and safe programming model.
 
-Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy. Algebraic datatypes are nominally typed.
+Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy. Algebraic datatypes offer both nominal and structural typing.
 
 ### Immediate Types
 
