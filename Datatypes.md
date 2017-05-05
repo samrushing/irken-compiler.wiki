@@ -129,8 +129,9 @@ There's a type-theoretic flip side to polymorphic records: polymorphic variants 
 
 (define v0 (:pair 3 #t))
 (define v1 (:thingy 12))
-The constructor syntax is very similar to the normal datatype constructor; only that the name of the datatype is left off.
-
+```
+The constructor syntax is very similar to the normal datatype constructor; only the name of the datatype is left off:
+```
 (define fun
   (:pair n _) -> n
   (:thingy n) -> n
