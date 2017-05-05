@@ -1,0 +1,41 @@
+
+Two of the biggest differences between the languages, and which we'd like to call out first, is..
+
+* Go is mature, while Irken still in it's infancy with few programs written in it
+* Go has extensive libraries and documentation, while Irken is sparsely documented with few libraries
+
+#### Similarities
+
+Both languages:
+
+* Are Statically Typed, using Structural Typing
+* Compile to (relatively fast) native code
+* Have extremely lightweight co-routines (go-routines)
+* Are _Stackless_, with stack frames stored in the heap
+* Use Tracing Garbage Collection 
+* Are TypeSafe and Strongly Typed, forbidding direct access to pointers (except in Foreign Function Interfacing)
+
+
+#### Differences
+
+* Irken is a Scheme like s-expression language, while Go is a C-like syntax
+* Irken supports compile time macros, while Go does not
+* Irken has parametric typing, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))
+  * Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
+* Irken uses Row Polymorphism, so operations on Structural Types do not lose their full type
+  * Google Go uses Structural Subtyping, so operations on Structural Types are coerced to the reduced type
+* Irken has first class continuations, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
+* Irken has exceptions, while [Go does not](https://golang.org/doc/faq#exceptions) - though we use them sparingly
+* Go supports runtime dynamic casts, while Irken does not (though it also doesn't need them)
+* Go has a built in build and testing system, while Irken is just a compiler
+* Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
+* Go has a module and namespacing system, while currently Irken does not
+
+#### TODO:
+
+* compare FFIs
+* Implement Channels in Irken
+
+### References
+
+* [How to use Interfaces in Go](http://jordanorelli.com/post/32665860244/how-to-use-interfaces-in-go)
