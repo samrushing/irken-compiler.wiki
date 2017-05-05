@@ -91,48 +91,66 @@ In the ML family of languages, constructors are usually globally unique, so the 
 
 ### Polymorphic Records
 
-Irken supports records based on compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system), through Row Polymorphism. This means that a record is type-compatible with a record type if it contains a matching set of fields, no subtyping relationship is required. These fields can by any datatype, including functions and other records.
+Irken supports records based on [[Row Polymorphism]], a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem. 
 
-Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. Google Go interfaces are also based on Structural Typing. For the theory behind Row Polymorphism see the [slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). 
+Before we explain what that means, let's cover the basics of Structural Typing. This means that a record is type-compatible with a record type if it contains a matching set of fields, no subtyping relationship is required. These fields can by any datatype, including functions and other records. 
 
-Here's how you can create a record ('struct' in C parlance) in Irken:
-
-```scheme
-(include "lib/core.scm")
-
-(define my-record {f0=#t f1="stringy" f2=1234})
-
-(printn my-record.f0)
-(printn my-record.f1)
-```
-
-The brackets `{` and `}` surround the record literal. Each slot in the record is named with a label.
-
-When you run this file through the compiler, you'll see the type assigned to my-record:
+Let's start by defining a record. While you can declare record types, there is no need to. You can simply create records and use them.
 
 ```scheme
-my-record: {f2=int, f1=string, f0=bool}
+(define my-record {name="Fred" age=28 alive=#t})
 ```
 
-
-As far as the compiler is concerned, the ordering of these fields is arbitrary.
-
-Here's a function that will deal with that record:
+The brackets `{` and `}` surround the record literal. Each slot in the record is named with a label. When you run this file through the compiler, you'll see the type assigned to my-record:
 
 ```scheme
-(define (fun r)
-  (+ r.f2 34))
+my-record: {name=string age=int alive=bool}
 ```
 
-If you look at the type of `fun` as discovered by the compiler, you'll see that it is polymorphic on the field f2.:
+As far as the compiler is concerned, the ordering of these fields is arbitrary. Here's a function that will do something with that record:
 
 ```scheme
-fun: {f2=int, ...}
+(define (print-name rec) 
+    (printf rec.name))
 ```
 
-What this means is that `fun` will accept for its argument any record type containing an integer field named `f2`.
+Below we show the type of `print-name` as discovered by the compiler. This function is polymorphic on the field `name`, meaning it accepts any record with the field name. The ellipsis (`...`) means it is an open-record-type, meaning it will match records which also contain additional fields. 
 
-There is no need to declare record types, just use them. Here's an example of pattern matching on records:
+```scheme
+print-name: {name=string, ...}
+```
+
+Now let's look at a more complex example. Type signatures of our functions are provided in comments for clarity, as they are not needed by the compiler.
+
+```scheme
+(include "lib/basis.scm")
+
+(define (do_action a) (printf a "\n"))
+
+(define (fa x) (do_action x.a))     ;; ( {a=string ...} )
+(define (fb x) (do_action x.b))     ;; ( {b=string ...} )
+(define (fc x) (do_action x.c))     ;; ( {c=string ...} )
+(define (fea x) (do_action x.e.a))  ;; ( {e={a=string ...} ...} )
+
+(define data { a="1" 
+               b="2" 
+               e=  { a="5" 
+                     b="6" }
+             })
+
+(fa data)     (fb data)
+(fa data.e)   (fb data.e)
+(fea data)
+; (fc data) ;; type error
+; (fea data.e)  ;; type error
+#u
+```
+
+While our record creation resembles a hashtable initialization; and our code resembles what you might find in a dynamic language like Python, Ruby, or Clojure; our compiler is able to produce compile-time type errors when we access fields that are not present in our record type. Further, we're able to pass the root `data` and the sub-record `data.e` into both `fa` and `fb`, because they both contain `.a` and `.b` fields. 
+
+What is going on here? First our record is not a hashable. It's more like a C-struct. Each record is statically defined packed data which directly contains immediates and contains pointers to boxed types such as other records. Type inference allows us to omit our types, but type specifications are included for clarity. Each record type includes the required structure, and the ellipsis (`...`) indicates it is an open-record-type, which will match records with additional fields.
+
+Let's look at an example of pattern matching on records. When a literal appears in the pattern match clause, such as the `2` in `b=2`, it becomes a match constraint which must be satisfied for that clause to match. When a symbol name appears in a pattern match clause, such as the `x` in `a=x` it becomes a destructuring variable, and `x` will contain the value of the `a` field in that match expression. (Note that it's currently only possible to match against literals. In order to pattern match against variables or expressions, one needs [match guards](https://doc.rust-lang.org/book/patterns.html#guards) which Irken does not have. To do this you can use `if` and `cond` constructs instead.
 
 ```scheme
 (include "lib/core.scm")
@@ -147,6 +165,8 @@ There is no need to declare record types, just use them. Here's an example of pa
 (printn (thing {a=3 b=2}))
 (printn (thing {a=4 b=5}))
 ```
+
+Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. Google Go interfaces are based on Structural Typing. For the theory behind Row Polymorphism see the [slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). 
 
 ### Polymorphic Variants
 
