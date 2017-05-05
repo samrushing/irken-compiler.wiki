@@ -18,7 +18,7 @@ The C output relied critically on two gcc extensions: the ability to take the ad
 
 ### The Current Compiler
 
-The current compiler is written in Irken, and self-hosts with three backends.  In 2013, the C backend was redesigned to use [SSA](https://en.wikipedia.org/wiki/Static_single_assignment_form)-style output.  Rather than relying on the gcc 'address-of-label' extension, it now relies on proper tail call optimization.  This made an LLVM backend possible, which was finished in late 2016.  Early in 2017 a VM and bytecode backend were written.  All three backends share the same runtime.
+The current compiler is written in Irken, and self-hosts with three backends.  In 2013, the C backend was [redesigned](http://alien.nightmare.com/2013/03/c-backend-re-architected-to-ssa-form.html) to use [SSA](https://en.wikipedia.org/wiki/Static_single_assignment_form)-style output.  Rather than relying on the gcc 'address-of-label' extension, it now relies on proper tail call optimization.  This made an LLVM backend possible, which was finished in late 2016.  Early in 2017 a VM and bytecode backend were written.  All three backends share the same runtime.
 
 The LLVM backend is able to self-compile, but there is much work left to be done to take advantage of its features like intrinsics, overflow detection, JIT, etc.  At this time the performance of LLVM-compiled output is nearly identical to that of the C backend.
 
