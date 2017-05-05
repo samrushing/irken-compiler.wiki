@@ -79,21 +79,22 @@ As you can see, the returned record only contains `name`; we threw-away the `age
 
 #### Loss of information over sets
 
-A related loss of information problem occurs in functional transformation interfaces, such as C# LINQ .select(), which is defined as:
+A related loss of information problem occurs in functional transformation interfaces, such as in a C# interface like:
 
 ```C#
-public static IEnumerable<TResult> Select<TSource, TResult>(
-	this IEnumerable<TSource> source,
-	Func<TSource, TResult> selector
-)
+interface Functor<A> {
+   Functor<B> fmap<B>( Func<A,B> f);
+}
 ```
 
-As you can see, no matter what type of object you call `.Select()` on, what you get back an IEnumerable<TResult>, which means you lost access to the original objects real type and capabilities. In comparison, when you fmap() a list in Haskell, you get back a list; when you fmap() a tuple you get back a Tuple.
+As you can see, no matter what type of object you call `fmap()` on, you get back a `Functor<B>`, which means you lost access to the original objects real type and capabilities. In comparison, when you fmap() a list in Haskell, you get back a list; when you fmap() a tuple you get back a Tuple.
 
 TODO: implement fmap() in Irken
 
+### References
 
-
+* [What are Row Types Exactly?](https://www.reddit.com/r/haskell/comments/4f7fyn/what_are_row_types_exactly/d27z9zz/)
+* [Row Polymorphism isn't subtyping](https://brianmckenna.org/blog/row_polymorphism_isnt_subtyping)
 
 
 
