@@ -3,7 +3,7 @@ In Irken all expressions are statically typed, and unspecified types are inferre
 - immediates : `int bool string char symbol undefined` (floats coming soon!)
 - parametric typing : `(list 'a)` means a `list` of `'a`
 - static variants : discriminated unions, declared with `datatype` form
-- records, `{a=1 b=2}`, with Row Polymorphism (an advanced form of Structural Typing)
+- records, `{a=1 b=2}`, with Row Polymorphism (a form of Structural Typing)
 - polymorphic variants : declared implicitly, `(:thingy n)`
 
 
