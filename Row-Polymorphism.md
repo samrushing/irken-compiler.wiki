@@ -2,9 +2,9 @@ Irken supports records based on Row Polymorphism, a form of compile-time [Struct
 
 #### Background
 
-One of the most common forms of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and Haskell. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible. 
+The most common form of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and Haskell. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible, such as via keywords like `implements` or `extends`. 
 
-Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. 
+Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. C++ templates, Google Go interfaces, and Irken records offer static Structural Typing, though they use different methods to achieve it.
 
 Row Polymorphism is the method Irken uses to implement Structural Typing. In Row Polymorphism, records with a superset of fields are made type-compatible via a variable which holds the extra fields, possibly passing them through as a return result. This is an alternative to Structural Subtyping, which constrains a superset type down to the subset of fields, at which point the extra fields are inaccessible. 
 
