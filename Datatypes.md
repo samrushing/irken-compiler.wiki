@@ -62,7 +62,7 @@ In the ML family of languages, constructors are usually globally unique, so the 
 
 ### Polymorphic Records
 
-Irken supports polymorphic records based on rows. A great introduction to Row Polymorphism (especially to support object-oriented features) is a slide set from Neel Krishnaswami at CMU. Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features.
+Irken supports polymorphic records based on rows. A great introduction to Row Polymorphism (especially to support object-oriented features) is [a slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features.
 
 Ok, now in English/Tutorialese.
 
