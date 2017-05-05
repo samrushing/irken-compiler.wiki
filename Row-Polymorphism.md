@@ -1,7 +1,5 @@
 Irken supports records based on Row Polymorphism, a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem.
 
-### Nominal, Structural, and Row Typing
-
 One of the most common forms of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and Haskell. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible. 
 
 Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. 
