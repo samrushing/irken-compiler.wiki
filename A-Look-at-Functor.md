@@ -17,7 +17,7 @@ The type relationship we want can be specified in C#, but the syntax becomes muc
     }
 
     class MyList<A> : List<A>, Functor<A> {
-        public MyList<B> fmap<B,C>(Func<A,B> f) where C : MyList<B>, new() {
+        public C fmap<B,C>(Func<A,B> f) where C : MyList<B>, new() {
             var list = new C();
             foreach (var elem in this) {
                 list.Add(f(elem));
