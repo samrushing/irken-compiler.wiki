@@ -5,7 +5,7 @@ Before we get into the details, two of the biggest differences between the langu
 * Go is mature, while Irken still in it's infancy with few programs written in it
 * Go has extensive libraries and documentation, while Irken is sparsely documented with few libraries
 
-In other words, Irken is very much still a research project, while Google Go has lots of 'real things' written in it. 
+In other words, Irken is very much still a research project, while Google Go has lots of 'real things' written in it. With that disclaimer aside... 
 
 #### Similarities
 
