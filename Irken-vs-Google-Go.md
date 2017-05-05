@@ -1,4 +1,4 @@
-One way to understand a language is to compare it to its contemporaries. Since Google Go and Irken share many design elements, it's a good comparison to make to understand something about Irken. 
+One way to understand a language is to compare it to its contemporaries. Since Google Go and Irken both Structural Typing, and that is a fairly rare feature among languages, it's a good comparison to make to understand something about Irken. 
 
 Before we get into the details, two of the biggest differences between the languages, and which we'd like to call out first, are..
 
