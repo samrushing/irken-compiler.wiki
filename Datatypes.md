@@ -18,7 +18,7 @@ Irken's Type-Inference attempts to provide all of the brevity and most of the fl
 - `int` : `45`
 - `bool` : `#t` `#f`
 - `string` : `"abcd"`
-- `char` : `#\\C` `#\\h` `#\\a` `#\\r`
+- `char` : `#\C` `#\h` `#\a` `#\r`
 - `symbol` : `'symbol`
 - `undefined` : `#u`
 
