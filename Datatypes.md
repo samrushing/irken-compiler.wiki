@@ -24,7 +24,7 @@ Irken's Type-Inference attempts to provide all of the brevity and most of the fl
 
 ### Parametric Typing
 
-Irken has parametric typing, allowing types in functions and type specifications to be expressed as a type-variable. With type inference, type parameters are inferred automatically, though they may also be specified explicitly. Parametrics allow the compiler to assure the type `(list int)` is not confused with the type `(list string)`. They also allow parametric polymorphism, where we can define a statically checked `map` function over any list type.
+Irken has parametric typing, allowing types in functions and type specifications to be expressed as a type-variable. With type inference, type parameters are inferred automatically, though they may also be specified explicitly. Parametrics allow us to write one data-structure, such as `(list 'a)`, and safely use it over any datatype `'a`; they assure the type `(list int)` is not confused with the type `(list string)`; and they allow parametric polymorphism, where we can define functions which operate over parametric datatypes. 
 
 Here are two versions of the commonly used `map` function, one with inferred type parameters, and one with an explicit type signature and the type parameters `'a` and `'b`. 
 
@@ -40,8 +40,6 @@ Here are two versions of the commonly used `map` function, one with inferred typ
     () -> '()
     (hd . tl) -> (list:cons (fn hd) (map2 fn tl))))
 ```
-
-
 
 ### Static Variants
 
