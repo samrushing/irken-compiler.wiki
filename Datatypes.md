@@ -151,11 +151,13 @@ The constructor syntax above is very similar to the normal datatype constructor;
 
 The type for the function `fun` is:  `Σ{thingy='a pair=('a,'b)}`
 
-This means it'll accept any polymorphic variant of the following shape: 
+This means `fun` will accept any polymorphic variant of the following shape: 
 - a variant called `thingy` containing one object (of any type); or 
 - a variant named `pair` containing two objects (where the first one matches the type held by the thingy variant)
 
-Polymorphic variants are very handy; their ease of use, without declaration, anywhere, reminds me of a dynamically typed language like Python. They feel very Pythonic, yet have all the type safety you could ask for. In fact, I spent some months trying to get by in Irken with polymorphic variants as the main datatype abstraction. Two issues stopped me: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver given huge data structures (like parser tables) built using them.
+Polymorphic variants are very handy; their ease of use, without declaration, anywhere, feels like a dynamically typed language like Python, yet they come with strong compile-time type-safety. 
 
-[OCaml supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
+As an experiment, the early months of Irken were spent trying to get by with polymorphic variants as the main datatype abstraction. Two issues arose: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver when building huge data structures with them (like the Irken compiler's parser tables). 
+
+[OCaml also supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
