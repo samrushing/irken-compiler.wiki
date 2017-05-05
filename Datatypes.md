@@ -120,7 +120,9 @@ Below we show the type of `print-name` as discovered by the compiler. This funct
 print-name: {name=string, ...}
 ```
 
-Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. Google Go interfaces are based on Structural Typing. For the theory behind Row Polymorphism see the [slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). 
+Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. 
+
+To read more, see [[Row Polymorphism]].
 
 ### Polymorphic Variants
 
