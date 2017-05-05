@@ -91,9 +91,9 @@ In the ML family of languages, constructors are usually globally unique, so the 
 
 ### Polymorphic Records
 
-Irken supports polymorphic records based on rows. A great introduction to Row Polymorphism (especially to support object-oriented features) is [a slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features.
+Irken supports records based on compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system), through Row Polymorphism. This means that a record is type-compatible with a record type if it contains a matching set of fields, no subtyping relationship is required. These fields can by any datatype, including functions and other records.
 
-Ok, now in English/Tutorialese.
+Rows are a very powerful feature, one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. Google Go interfaces are also based on Structural Typing. For the theory behind Row Polymorphism see the [slide set from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf). 
 
 Here's how you can create a record ('struct' in C parlance) in Irken:
 
