@@ -1,16 +1,34 @@
 In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. The built-in type constructs are:
 
 - immediates : `int string symbol char bool undefined` (floats coming soon!)
-- type parametrics (Generics) : `(list 'a)` means a `list` of `'a`
+- parametric typing : `(list 'a)` means a `list` of `'a`
 - static variants : discriminated unions, declared with `datatype` form
+- records, `{a=1 b=2}`, with row-based polymorphism (i.e. Structural Typing)
 - polymorphic variants : declared implicitly, `(:thingy n)`
-- polymorphic records, like structs, but with row-based polymorphism (i.e. Structural Typing)
+
 
 ### Strong Static Typing, with Type-Inference
 
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, some static type-checking can be overly restrictive, requiring rigid conformance to typenames to match type compatibility. 
 
 Irken's Type-Inference attempts to provide all of the brevity and most of the flexibility of dynamic typed languages like Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Java, C#, C++, and Google Go. 
+
+### Parametric Typing
+
+Irken has parametric typing, which when combined with row-polymorphic records, is quite powerful. With type inference, type parameters are inferred automatically, though they may also be specified explicitly. Here are two ways to define the commonly used `map` function using pattern matching. `'a` and `'b` represent type parameters.
+
+```scheme
+(include "lib/basis.scm")
+
+(define map
+  fn () -> '()
+  fn (hd . tl) -> (list:cons (fn hd) (map fn tl)))
+
+(define (map2 fn l) : (('a -> 'b) (list 'a) -> (list 'b))
+  (match l with
+    () -> '()
+    (hd . tl) -> (list:cons (fn hd) (map2 fn tl))))
+```
 
 ### Static Variants
 
@@ -40,7 +58,7 @@ For example, the following declaration defines a type `thing`, which has three v
 (LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
 ```
 
-### Constructors
+#### Variant Constructors
 
 A constructor is an automatically generated function that creates an object based on one of the branches/variants of a datatype declaration. The name of a constructor function is formed from the names of the datatype and variant, delimited with a colon: <datatype>:<constructor>.
 
