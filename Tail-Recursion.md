@@ -1,4 +1,4 @@
-Like Scheme, Irken is properly tail recursive. Even imperative-style looping constructs, such as `loop`, are built from tail-recursion. The compiler detects tail-recursive calls and translates them into a goto (with the C back end, literally). For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
+Like Scheme, Irken is properly tail recursive. Even imperative-style looping constructs, such as `loop`, are built from tail-recursion. The compiler detects tail-recursive calls and translates them into a goto (with an older version of the C backend, literally). For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
 
 ```scheme
 (define length
@@ -18,9 +18,9 @@ This function is recursive, but it's not tail-recursive. Why? Look at the recurs
   (length2 l 0))
 ```
 
-Note here that the call to the + function is inside the recursive call (i.e., one of its arguments), rather than outside. This version of the length function is properly tail recursive, and will compute the length of a list in O(N) time and O(1) space; just like the loop you might have written in C. [It's called a tail call because it's the very last thing the function does]. Another thing: length2 takes two arguments, not one. Note how the acc variable passes through the pattern match untouched.
+Note here that the call to the `+` function is inside the recursive call (i.e., one of its arguments), rather than outside. This version of the `length` function is properly tail recursive, and will compute the length of a list in O(N) time and O(1) space; just like the loop you might have written in C. [It's called a tail call because it's the very last thing the function does]. Another thing: `length2` takes two arguments, not one. Note how the `acc` variable passes through the pattern match untouched.
 
-Notice the auxiliary function length3. It provides the same interface as the original function, and provides the initial value for the accumulator. You could hide the definition of length2 inside length3, like this:
+The auxiliary function `length3` It provides the same interface as the original function, and provides the initial value for the accumulator. You could hide the definition of `length2` inside `length3`, like this:
 
 ```scheme
 (define (length4 l)
