@@ -11,7 +11,9 @@ In Irken all expressions are statically typed, and unspecified types are inferre
 
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, [nominal type-checking](https://en.wikipedia.org/wiki/Nominal_type_system) can be overly restrictive, requiring rigid conformance to type-hierarchies for type compatibility. 
 
-Irken's Structural Typing and Type-Inference provide all of the brevity, and most of the flexibility of dynamic typed languages like Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Haskell, Java, C#, C++, and Google Go. 
+Irken's global Type-Inference allows most type-declarations to be omitted. When combined with exhaustive pattern matching, it offers a very concise and safe programming model.
+
+Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy.
 
 ### Immediate Types
 
