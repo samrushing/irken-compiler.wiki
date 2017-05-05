@@ -75,6 +75,55 @@ The tree/print function uses a helper for indenting its output. We've defined it
 
 The tree/print function itself takes two arguments - a depth argument d and the tree to print. It prints the left side of the tree first (indented by one step), the value of that node, then finally the right tree.
 
+### Complex Patterns
+
+Patterns can be nested, and consist of multiple datatypes.  This sample function is used to balance [red-black trees](https://github.com/samrushing/irken-compiler/blob/master/lib/frb.scm), and is based on Okasaki's "Purely Functional Data Structures":
+
+```scheme
+(define lbalance
+  (tree:red (tree:red A B k0 v0) C k1 v1) D k2 v2 -> (tree:red (tree:black A B k0 v0) (tree:black C D k2 v2) k1 v1)
+  (tree:red A (tree:red B C k1 v1) k0 v0) D k2 v2 -> (tree:red (tree:black A B k0 v0) (tree:black C D k2 v2) k1 v1)
+                                          A B k v -> (tree:black A B k v))
+```
+
+This function is from a parser for Python:
+```scheme
+(define p-for-stmt
+  ;; for_stmt: 'for' exprlist 'in' testlist ':' suite ['else' ':' suite]
+  (_ (item:nt _ _ vars) _ (item:nt _ _ src) _ (item:nt _ _ body) (item:nt _ _ else))
+    -> {t='for p=(params:none) subs=(LIST (p-testlist vars) (p-testlist src) (p-suite body) (p-else else)) range=NR}
+  x -> (perror "p-for-stmt" x)
+  )
+```
+
+Patterns can match against records:
+
+```scheme
+(define thing
+  {a=x b=2} -> x
+  {a=3 b=y} -> y
+  {a=m b=n} -> (+ m n)
+  )
+```
+
+and literals:
+
+```scheme
+(define xmas?
+  1 _         'partridge -> #t
+  2 "laying"  'geese     -> #t
+  3 "french"  'hens      -> #t
+  4 "collie"  'birds     -> #t
+  4 "calling" 'birds     -> #t
+  5 "golden"  'rings     -> #t
+  ...
+  _ _ _ -> #f
+  )
+```
+
+The underscore `_` in a pattern indicates a "don't care" item that is not bound to a variable.
+Patterns are checked in order, so place a more specific pattern before a more general one.
+
 ### The match special form
 
 Sometimes you want to pattern match somewhere other than the arguments to a defined function. The match special form facilitates this:
