@@ -1,5 +1,5 @@
 
-We'd like to define a composable functional mapping interface that works for any container object, such as the following:
+We'd like to define a composable functional mapping interface that works for any container object, such as the following C# interface:
 
 ```C#
    interface Functor<A> {
