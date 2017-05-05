@@ -1,6 +1,6 @@
 In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. The built-in type constructs are:
 
-- immediates : `int string symbol char bool undefined` (floats coming soon!)
+- immediates : `int bool string char symbol undefined` (floats coming soon!)
 - parametric typing : `(list 'a)` means a `list` of `'a`
 - static variants : discriminated unions, declared with `datatype` form
 - records, `{a=1 b=2}`, with row-based polymorphism (i.e. Structural Typing)
@@ -12,6 +12,15 @@ In Irken all expressions are statically typed, and unspecified types are inferre
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, some static type-checking can be overly restrictive, requiring rigid conformance to typenames to match type compatibility. 
 
 Irken's Type-Inference attempts to provide all of the brevity and most of the flexibility of dynamic typed languages like Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Java, C#, C++, and Google Go. 
+
+### Immediate Types
+
+- int : 45
+- bool : #t #f
+- string : "abcd"
+- char : #\\C #\\h #\\a #\\r
+- symbol : 'symbol
+- undefined : #u
 
 ### Parametric Typing
 
