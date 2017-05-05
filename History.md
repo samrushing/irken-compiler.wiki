@@ -18,4 +18,10 @@ The C output relies critically on two gcc extensions: the ability to take the ad
 
 ### The Current Compiler
 
-The current compiler is written in Irken, and self-hosts itself with three backends.
+The current compiler is written in Irken, and self-hosts with three backends.  In 2013, the C backend was redesigned to use [SSA](https://en.wikipedia.org/wiki/Static_single_assignment_form)-style output.  Rather than relying on the gcc 'address-of-label' extension, it now relies on proper tail call optimization.  This made an LLVM backend possible, which was finished in late 2016.  Early 2017 a VM and bytecode backend were written.  All three backends share the same runtime.
+
+The LLVM backend is able to self-compile, but there is much work left to be done to take advantage of its features like intrinsics, overflow detection, JIT, etc.  At this time the performance of LLVM-compiled output is nearly identical to that of the C backend.
+
+The VM/bytecode backend runs about 3-4 times slower than the others, but compile times are much faster.  The current plan is to implement features like profiling, heap profiling, debugger, etc. in the VM rather than trying to support those things in all 3 backends.
+
+The compiler now ships with a bytecode bootstrap image rather than a pre-compiled C bootstrap.
