@@ -41,7 +41,7 @@ Both languages:
 #### TODO:
 
 * compare FFIs
-* Implement Channels in Irken
+* code examples
 
 ### References
 
