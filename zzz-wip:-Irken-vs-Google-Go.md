@@ -10,11 +10,11 @@ Both languages:
 
 * Are Statically Typed, using Structural Typing
 * Compile to (relatively fast) native code
+* Are TypeSafe and Strongly Typed, forbidding direct access to pointers (except in Foreign Function Interfacing)
+* Use Tracing Garbage Collectors (both of which lag behind the state-of-the-art) 
+* Have non-overloaded function/method dispatch
 * Have extremely lightweight co-routines (go-routines)
 * Are _Stackless_, with stack frames stored in the heap
-* Use Tracing Garbage Collectors (both of which lag behind the state-of-the-art) 
-* Are TypeSafe and Strongly Typed, forbidding direct access to pointers (except in Foreign Function Interfacing)
-* Have non-overloaded function/method dispatch
 
 #### Differences
 
@@ -28,6 +28,8 @@ Both languages:
   * Google Go uses Structural Subtyping, so operations on Structural Types are coerced to the reduced type
 * Irken has first class continuations, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
 * Irken has exceptions, while [Go does not](https://golang.org/doc/faq#exceptions) - though we use them sparingly
+
+* Go has a structured concurrency design, while Irken's concurrency is still being flushed out 
 * Go supports runtime dynamic casts, while Irken does not (though it also doesn't need them)
 * Go has a built in build and testing system, while Irken is just a compiler
 * Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
