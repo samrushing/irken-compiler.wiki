@@ -33,5 +33,10 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 * No runtime reflection information. Though information can be built and saved by macros.
 * Currently no REPL loop. All programs are compiled. 
 
+#### References
+
+* [Scheme on Wikipedia](https://en.wikipedia.org/wiki/Scheme_(programming_language))
+* [R6RS - Revised 6 Report on the Algorithmic Language Scheme](http://www.r6rs.org/)
+
 
 Next: [[Simple Code Examples]]
