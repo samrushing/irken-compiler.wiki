@@ -1,8 +1,8 @@
 # The Irken Language
 
-Irken is a simplified, statically-typed dialect of Scheme. It uses an ML-like type system supporting parametric polymorphism (i.e., "let polymorphism") and algebraic datatypes. With type inference and a pattern-matching syntax, it could be considered ML with a lisp/scheme syntax.
+Irken is a simplified, statically-typed dialect of Scheme. It uses an ML-like type system supporting parametric polymorphism (i.e., "let polymorphism"), algebraic datatypes, and row types (structural types). With type inference and a pattern-matching syntax, it could be considered ML with a lisp/scheme syntax.
 
-Irken's Type-Inference and Structural Typing provide all of the brevity, and much of the flexibility of dynamic typed languages like Python, and Ruby; while also offering the compile time checking, performance, and type-documentation of static typed languages like Haskell, Java, C#, C++, and Google Go.
+Irken attempts to provide the brevity of dynamic typed languages like Python, Ruby, and Clojure; while also offering the compile time checking, performance, and type-documentation of static typed languages like Haskell, Java, C#, C++, and Google Go.
 
 The compiler and libraries are distributed under a simplified BSD License.
 
