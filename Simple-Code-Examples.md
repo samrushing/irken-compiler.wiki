@@ -62,3 +62,5 @@ This means, for example, it's not possible to write a single function which take
 ```scheme
 (printf (int 1) "two" (sym `three))
 ```
+
+Next: [[Datatypes]]
