@@ -76,3 +76,5 @@ And the much cleaner table definition
     (9 'nine)
     )))
 ```
+
+Next: [[Tail Recursion]]
