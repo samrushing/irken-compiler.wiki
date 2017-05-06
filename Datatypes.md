@@ -161,3 +161,4 @@ As an experiment, the early months of Irken were spent trying to get by with pol
 
 [OCaml also supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
+Next: [[Pattern Matching]]
