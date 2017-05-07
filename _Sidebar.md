@@ -5,6 +5,7 @@
 [[Pattern Matching]]<br>
 [[Macros]]<br>
 [[Tail Recursion]]<br>
+[[Exceptions]]<br>
 [[Runtime]]<br>
 [[History]]<br>
 [[References]]<br>
