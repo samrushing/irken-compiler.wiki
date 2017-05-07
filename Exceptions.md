@@ -1,4 +1,4 @@
-Irken's exceptions are polymorphic variants, and the syntax is a bit more like common imperative languages than like Scheme.
+Irken's exceptions are polymorphic variants, and the current syntax is a more like common imperative languages than like Scheme.
 
 One interesting gotcha about catching exceptions is that because everything is an expression and statically typed, the exception handler expressions all need to evaluate to the same type as the try block. In this case, the `try` block is an `int`, so we put a "2" at the end of our exception block to also return an `int`. If the exception handler `re-raises`, then the expression never exits and it isn't required to have a matching return value.
 
