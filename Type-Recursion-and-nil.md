@@ -54,3 +54,17 @@ This type is infinite, and thus invalid, because there is no way to construct a 
 })
 ```
 
+Invalid infinite type constructions are not limited to single types. Types can also be combined to form infinite and invalid type constructions. For example:
+
+```scheme
+(datatype container 'a
+   (:contains 'a))
+
+;; this is an invalid infinite type
+(datatype b
+   (:t container b))
+
+;; there is no way to terminate the construction...
+;; (b:t (container:contains (b:t (container:contains ...
+```
+
