@@ -35,7 +35,7 @@ One of the biggest departures from Scheme is that lists are statically typed and
 
 ### Static Variants
 
-If we wish to make a list that may contain ints or string or symbols, we can define a variant datatype, i.e. a differentiated union. Then we can make a list of those types. Colon is a reserved character, and used for datatype constructors. 
+If we wish to make a list that may contain ints or string or symbols, we can define a variant `datatype`, i.e. a differentiated union. Then we can make a list of those types. Colon is a reserved character, and used for datatype constructors. (See [[Datatypes]])
 
 ```scheme
 (datatype thing
