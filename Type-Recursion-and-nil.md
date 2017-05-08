@@ -45,30 +45,26 @@ There is no way to end the construction, because every `(nested:t ...)` must con
 This is why records in Irken can not be recursively defined. Consider the following record type:
 
 ```scheme
-(typealias nested {
-  next=nested 
-})
+(typealias nested { next=nested } )
 ```
 
 This type is _infinite_, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested type above. In order to create a valid type, we must introduce optionality to the recursion, as in:
 
 ```scheme
-(typealias nested {
-  next=(maybe nested)
-})
+(typealias nested { next=(maybe nested) } )
 ```
 
-Invalid infinite type constructions are not limited to single types. Parametric types can also be combined to form infinite and invalid type constructions. For example:
+Invalid infinite type constructions are not limited to single types. Parametric types can also be combined to form invalid infinite type constructions. For example:
 
 ```scheme
-;; parametric container
+;; valid parametric container
 (typealias container {contains='a})
 
 ;; invalid infinite type
 (typealias b {b=container b})
 ```
 
-The type above is infinite because it has no optionality to it's recursion. Every `b` must contain a `container b`, which must contain a `b`, and so on. The simplest way to avoid this is to use the `maybe` type to introduce optionality to the recursion.
+The type `b` is infinite because it has no optionality to it's recursion. Every `b` must contain a `container b`, which must contain a `b`, and so on. The simplest way to avoid this is to use the `maybe` type to introduce optionality to the recursion.
 
 ```scheme
 ;; parametric container
