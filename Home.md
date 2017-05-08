@@ -4,10 +4,10 @@ Irken is a simplified, statically-typed dialect of Scheme. It uses an ML-like ty
 
 We think Irken is cool because:
 
-* type-declarations are not required -- like in Python, Ruby, Javascript, or Clojure
-* type errors are reported at compile time  -- like in Haskell, Java, C#, or C++
-* structural typing allows dynamic style Duck Typing to be statically checked  -- like OCaml or Google Go
-* it is stackless -- like Scheme or Stackless Python
+* **type-declarations are not required** -- like in Python, Ruby, Javascript, or Clojure
+* **type errors are reported at compile time**  -- like in Haskell, Java, C#, or C++
+* **structural typing supports Duck Typing** -- like OCaml or Google Go
+* it is **stackless** -- like Scheme or Stackless Python
 
 Through these mechanisms, Irken attempts to provide the brevity and ad-hoc coding of dynamic typed languages like Python, Ruby, and Clojure; while also offering the compile time safety, performance, and type-documentation of static typed languages like Haskell, Java, C#, C++, and Google Go. 
 
