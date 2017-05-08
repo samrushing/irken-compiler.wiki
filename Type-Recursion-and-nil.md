@@ -64,7 +64,7 @@ Invalid infinite type constructions are not limited to single types. Parametric 
 (typealias b {b=container b})
 ```
 
-The type above is infinite because it has no optionality to it's recursion. The simplest way to avoid this is to use the type `(maybe 'a)`:
+The type above is infinite because it has no optionality to it's recursion. Every `b` must contain a `container b`, which must contain a `b`, and so on. The simplest way to avoid this is to use the `maybe` type to introduce optionality to the recursion.
 
 ```scheme
 ;; parametric container
