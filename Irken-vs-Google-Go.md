@@ -36,7 +36,7 @@ Both languages:
 * Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
 * Go has a module and namespacing system, while currently Irken does not
 
-#### Irken's Row Polymorphism vs Google Go's Structural Subtyping
+## Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
 One of the most unique things about both Irken and Golang, is their use of Structural Typing. This means that type-compatibility is not specified explicitly, as in Java's `class Foo implements Bar`, but instead an object is made compatible by giving it the same _structure_. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. However, the ways the two languages use Structural Typing is not the same. There are three main differences:
 
