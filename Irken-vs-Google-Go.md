@@ -58,7 +58,6 @@ Let's start with an example of their similar Structural Typing capabilities, fir
 ;;    whom = ( -> string ) 
 ;; } )
 
-;; define a function that 
 (define (say_hello to) ;; optional type of function : ( {whom=(->string) ...} -> #u )
     (printf "hello " (to.whom to) "\n") 
    )
