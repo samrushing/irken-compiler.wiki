@@ -53,16 +53,6 @@ Pattern matching makes operating on variant datatypes concise, and because patte
  )
 ```
 
-### No MultiMethods or Argument-Type Overloading
-
-One of the consequences of Irken's static typing, is that function arguments must have a (possibly parametric) static type. This means it's not possible to have a single function operate over different types. For example, (= a b) has the type-signature (int int -> bool). 
-
-This means, for example, it's not possible to write a single function which takes arguments of anytype. Instead, one can use macros with sublanguages to make using multiple types less inconvenient. For example, the `(format ...)` macro, also usable within `(printf ...)` enables printing of different types of immediate values.
-
-```scheme
-(printf (int 1) "two" (sym `three))
-```
-
 ### Structural Typing with Row Polymorphism
 
 One of the more unique things about Irken is Row Polymorphism. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
@@ -93,6 +83,17 @@ One of the more unique things about Irken is Row Polymorphism. In dynamic langua
 ```
 
 Obviously you can write this program in any dynamic language. However, in Irken this program is *_statically typed_*. If you remove one of the fields from the record creation, it's a compiler error. If you try to access a field that isn't present in the record, it's a compiler error.
+
+
+### No MultiMethods or Argument-Type Overloading
+
+One of the consequences of Irken's static typing, is that function arguments must have a (possibly parametric) static type. This means it's not possible to have a single function operate over different types. For example, (= a b) has the type-signature (int int -> bool). 
+
+This means, for example, it's not possible to write a single function which takes arguments of anytype. Instead, one can use macros with sublanguages to make using multiple types less inconvenient. For example, the `(format ...)` macro, also usable within `(printf ...)` enables printing of different types of immediate values.
+
+```scheme
+(printf (int 1) "two" (sym `three))
+```
 
 
 Next: [[Datatypes]]
