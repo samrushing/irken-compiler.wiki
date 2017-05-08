@@ -12,7 +12,8 @@ Irken is an isorecursive language, meaning that it requires explicit unfold oper
 (define (print_value x) : ( (maybe string) )
   (match x with
     (:yes x_value) -> (printf "yes: " x_value "\n")
-    (:no) -> (printf "no\n")))
+    (:no) -> (printf "no\n")
+  ))
 ```
 
 Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
