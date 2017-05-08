@@ -16,7 +16,7 @@ Irken is an isorecursive language like ML, meaning that it requires explicit unf
   ))
 ```
 
-Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
+We use `match` to unfold the possible values of `maybe`, and Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
 
 #### Type Recursion
 
