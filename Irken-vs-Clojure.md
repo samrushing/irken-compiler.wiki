@@ -24,7 +24,7 @@ Both languages:
 * Irken is statically type-checked at compile time, while Clojure is dynamically typed
 * Irken is compiled to native code or run on it's own VM, while Clojure runs on the JVM
 * Irken supports first-class continuations and lightweight threading, while Clojure and the JVM do not
-* Irken supports tail-call-optimization, while Clojure relies on the explicit `recur` primitive
+* Irken supports implicit tail-call-optimization, while Clojure relies on explicit `recur` form
 * Irken supports pattern matching with exhaustive checking, while Clojure does not
 * Irken does not allow null pointers, while Clojure has runtime null pointer exceptions
 * Clojure supports runtime type casts, while Irken does not (it uses [[Row Polymorphism]] instead)
@@ -42,24 +42,39 @@ Both languages:
 ;; Irken
 (define (foo a b) (+ a b))
 
-
+;; automatic tail recursion
 (define (some-join coll result)
   (if (= 1 (length coll)) (format result (car coll))
     (some-join (cdr coll) (format result (car coll) ", "))
   ))
 (some-join (LIST "hello" "world" "love" "coding") "Words: ")
 ;; -> "Words: hello, world, love, coding"
+
+
+;; automatic tail recursion and pattern matching
+(define sum-up
+    () result             -> result
+    (first . rest) result -> (sum-up rest (+ result first)))
+(sum-up (range 100000) 0)   
+;; --> 4999950000
+
 ```
 
 ```clojure
 ;; Clojure
 (defn foo [a b] (+ a b))
 
+;; explicit tail recursion
 (defn some-join [coll result]
         (if (= 1 (count coll)) (str result (first coll))
           (recur (rest coll) (str result (first coll) ", "))))
 (some-join ["hello" "world" "love" "coding"] "Words: ")
 ;; -> "Words: hello, world, love, coding"
 
+;; explicit tail recursion
+(defn sum-up-with-recur [coll result]
+        (if (empty? coll) result
+          (recur (rest coll) (+ result (first coll)))))
+(sum-up-with-recur (range 100000) 0)
 ```
 
