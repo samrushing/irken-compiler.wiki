@@ -22,7 +22,7 @@ Both languages:
 #### Differences
 
 * Irken is a Scheme like s-expression language, while Go is a C-like syntax
-* Irken supports global Type Inference using Hindley-Milner, allowing you to omit nearly all types, while Google Go only supports local type inference of assignment statements
+* Irken supports global Type Inference, allowing you to omit nearly all types, while Google Go only supports local type inference of assignment statements
 * Irken supports compile time macros, while Go does not
 * Irken has parametric typing, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))`, while Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
 * Irken uses [[Row Polymorphism]], so operations on Structural Types do not lose their full type, while Google Go uses Structural Subtyping, so operations on Structural Types are coerced to the reduced type
