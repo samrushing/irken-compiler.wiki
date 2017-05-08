@@ -40,24 +40,30 @@ Both languages:
 
 One of the most unique things about both Irken and Golang, is their use of Structural Typing. This means that type-compatibility is not specified explicitly, as in Java's `class Foo implements Bar`, but instead an object is made compatible by giving it the same _structure_. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. However, the ways the two languages use Structural Typing is not the same. There are three main differences:
 
-1. In Irken, all `record` data-structures are Structurally Typed, and `records` are Irken's equivalent to `structs`. In Google Go, only `interfaces` are Structurally Typed.
+1. In Irken, all `record` data-structures are Structurally Typed, and `records` are Irken's equivalent to both structs and interfaces. In Google Go, only `interfaces` are Structurally Typed, `structs` are not.
 2. In Irken, `record` structures can be inferred, while in Google Go, `structs` and `interfaces` must be declared.
-3. In Irken, `records` are [[Row Polymorphic|Row Polymorphism]], while in Goole Go `interfaces` use Structural Subtyping
+3. In Irken, `record`s are [[Row Polymorphic|Row Polymorphism]], while Google Go `interfaces` use a less flexible model called Structural Subtyping
 
-Let's start with a simple example, first in Irken:
+Let's start with a simple example, first in Irken:  (note: this example explicitly passes the `self` parameter in the expression `(to.whom to)`. This will be fixed when we finalize Irken's OO syntax.)
 
 ```scheme
 (include "lib/basis.scm")
 
 ;; define a function that 
 (define (say_hello to) 
-    (printf "hello " (to.whom) "\n") 
+    (printf "hello " (to.whom to) "\n") 
    )
 
-(define (world/whom) "world")
-(define (world/family) "family")
-(say_hello { whom=world/whom } )
-(say_hello { whom=world/family } )
+(define (world/whom w) "world")
+(define (world/www w) "another world method")
+(define (world/make) { whom=world/whom www=world/www })
+
+(define (family/whom f) "family")
+(define (family/fff f) "another family method")
+(define (family/make) { whom=family/whom fff=family/fff })
+
+(say_hello (world/make) )
+(say_hello (family/make) )
 ```
 
 And now in Google Go:
@@ -76,9 +82,11 @@ func say_hello(to Whomer) {
 
 type world struct {}
 func (w world) whom() string { return "world" }
+func (w world) www() string { return "another world method" }
 
 type family struct {}
 func (f family) whom() string { return "family" }
+func (f family) fff() string { return "another family method" }
 
 func main() {   
     say_hello(world{})  
@@ -86,7 +94,6 @@ func main() {
 }
 ```
 
-And now a more complex example:
 
 ```scheme
 (include "lib/basis.scm")
