@@ -65,7 +65,7 @@ This means, for example, it's not possible to write a single function which take
 
 ### Structural Typing with Row Polymorphism
 
-One of the more unique things about Irken is Row Polymorphism. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports static Duck Typing errors at compile time. Consider the following program: 
+One of the more unique things about Irken is Row Polymorphism. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
 
 ```scheme
 (include "lib/basis.scm")
