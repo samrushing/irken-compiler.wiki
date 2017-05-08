@@ -10,7 +10,7 @@ Let's begin with a simple Hello World...
 
 ### Type Inference
 
-Because of type-inference, types may usually be omitted, making Irken feel very scheme-like. They may also be stated explicitly if you prefer.
+Because of type-inference, types may usually be omitted, making Irken feel like dynamic languages such as Scheme, Python, Ruby, or Javascript. However, unlike those languages, the compiler performs static checks to be sure programs are valid. Types may also be stated explicitly if you prefer.
 
 ```scheme
 (define (addone x) 
@@ -19,6 +19,7 @@ Because of type-inference, types may usually be omitted, making Irken feel very 
     (+ y 10))
 (addone 30) ;; -> 31
 (addten 30) ;; -> 40
+(addone "cow") ;; -> compile time error
 ```
 
 ### Lists
