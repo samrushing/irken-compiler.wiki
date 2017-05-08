@@ -6,7 +6,7 @@ In Irken, types are not automatically allowed to be NULL. As a result, accidenta
   (:no))
 ```
 
-Irken is an isorecursive language, meaning that it requires explicit unfold operations to access type constructions. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
+Irken is an isorecursive language like ML, meaning that it requires explicit unfold operations to access potentially recursive type constructions. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
 
 ```scheme
 (define (print_value x) : ( (maybe string) )
@@ -74,4 +74,6 @@ The type above is infinite because it has no optionality to it's recursion. Ever
 (typealias b { b=(maybe (container b)) })
 ```
 
+#### References
 
+* [Cornell lecture on Infinite Types, isorecursion, and eqirecursion](https://www.cs.cornell.edu/courses/cs4110/2012fa/lectures/lecture27.pdf)
