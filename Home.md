@@ -9,8 +9,6 @@ We think Irken is cool because:
 * **structural typing supports Duck Typing** -- like OCaml or Google Go
 * it is **stackless** -- like Scheme or Stackless Python
 
-Through these mechanisms, Irken attempts to provide the brevity and ad-hoc coding of dynamic typed languages like Python, Ruby, and Clojure; while also offering the compile time safety, performance, and type-documentation of static typed languages like Haskell, Java, C#, C++, and Google Go. 
-
 The compiler and libraries are distributed under a simplified BSD License.
 
 ### Features
