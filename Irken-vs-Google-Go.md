@@ -22,19 +22,19 @@ Both languages:
 #### Differences
 
 * Irken is a Scheme like s-expression language, while Go is a C-like syntax
-* Irken supports **global Type Inference** using Hindley-Milner, allowing you to omit nearly all types, while Google Go only supports local type inference of assignment statements
-* Irken supports **compile time macros**, while Go does not
-* Irken has **parametric typing**, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))`, while Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
+* Irken supports global Type Inference using Hindley-Milner, allowing you to omit nearly all types, while Google Go only supports local type inference of assignment statements
+* Irken supports compile time macros, while Go does not
+* Irken has parametric typing, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))`, while Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
 * Irken uses [[Row Polymorphism]], so operations on Structural Types do not lose their full type, while Google Go uses Structural Subtyping, so operations on Structural Types are coerced to the reduced type
-* Irken has **first class continuations**, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
+* Irken has first class continuations, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
 * Irken has [[Exceptions]], while [Go does not](https://golang.org/doc/faq#exceptions) - though we use them sparingly
-* Irken **does not allow null pointers**, while Go allows any variable to be NULL
+* Irken does not allow null pointers, while Go allows any variable to be NULL
 
-* Go has a _structured concurrency pattern_ called Channels, while Irken's concurrency is still being flushed out 
-* Go supports _runtime dynamic casts_, while Irken does not (though it also doesn't need them)
-* Go has a _integrated in build and testing system_, while Irken is just a compiler
-* Go supports _value type arrays_, while in Irken arrays (Vectors) are a reference type
-* Go has a _module and namespacing system_, while currently Irken does not
+* Go has a structured concurrency pattern called Channels, while Irken's concurrency is still being flushed out 
+* Go supports runtime dynamic casts, while Irken does not (though it also doesn't need them)
+* Go has a _integrated in build and testing system, while Irken is just a compiler
+* Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
+* Go has a module and namespacing system, while currently Irken does not
 
 ## Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
