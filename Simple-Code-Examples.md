@@ -61,7 +61,7 @@ If we wish to make a list that may contain ints or string or symbols, we can def
 
 ### Structural Typing with Row Polymorphism
 
-One of the more unique things about Irken is [[Row Polymorphism]]. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
+One of the more unique things about Irken is [[Row Polymorphism]]. In dynamic languages, this is referred to as Duck Typing. Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
 
 ```scheme
 (include "lib/basis.scm")
