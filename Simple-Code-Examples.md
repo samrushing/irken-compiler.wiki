@@ -48,7 +48,7 @@ If we wish to make a list that may contain ints or string or symbols, we can def
 
 ### Pattern Matching
 
-[[Pattern matching]] makes operating on variant datatypes concise, and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
+Pattern matching makes operating on variant datatypes concise, and because [[pattern matching]] is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
 
 ```scheme
 (define print_things
