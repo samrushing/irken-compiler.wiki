@@ -20,7 +20,8 @@ The compiler and libraries are distributed under a simplified BSD License.
 * Parametric types (Generics) and Row Polymorphism (Structural Typing), see [[Datatypes]]
 * First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
 * [[Exceptions]]
-* No runtime NULL pointer exceptions, see [[Type Recursion and nil]]
+* No NULL pointer exceptions, see [[Type Recursion and nil]]
+* [[Exceptions]]
 
 ### Syntax
 
