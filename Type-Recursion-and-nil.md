@@ -20,7 +20,7 @@ We use `match` to unfold the possible values of `maybe`, and Irken's pattern mat
 
 #### Type Recursion
 
-Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be optionally non-recursive. For example, the following type construction is an invalid infinite type:
+Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be optionally non-recursive. For example, the following type construction is invalid, because it is an _infinite type_:
 
 ```scheme
 (datatype nested
