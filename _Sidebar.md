@@ -6,6 +6,7 @@
 [[Macros]]<br>
 [[Tail Recursion]]<br>
 [[Exceptions]]<br>
+[[Type Recursion]]<br>
 [[Runtime]]<br>
 [[History]]<br>
 [[References]]<br>
