@@ -48,7 +48,7 @@ If we wish to make a list that may contain ints or string or symbols, we can def
 
 ### Pattern Matching
 
-Pattern matching makes operating on variant datatypes concise, and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
+[[Pattern matching]] makes operating on variant datatypes concise, and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
 
 ```scheme
 (define print_things
@@ -61,7 +61,7 @@ Pattern matching makes operating on variant datatypes concise, and because patte
 
 ### Structural Typing with Row Polymorphism
 
-One of the more unique things about Irken is Row Polymorphism. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
+One of the more unique things about Irken is [[Row Polymorphism]]. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
 
 ```scheme
 (include "lib/basis.scm")
@@ -92,7 +92,7 @@ Obviously you can write this program in any dynamic language. However, in Irken 
 
 ### Exceptions
 
-Irken supports exceptions, which behave as you might expect from other languages. We use a syntax closer to Python than Scheme. 
+Irken supports [[exceptions]], which behave as you might expect from other languages. We use a syntax closer to Python than Scheme. 
 
 ```scheme
 (include "lib/basis.scm")
