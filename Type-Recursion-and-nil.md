@@ -1,0 +1,56 @@
+In Irken, types are not automatically allowed to be NULL. As a result, runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
+
+```scheme
+(datatype maybe 'a  
+  (:yes 'a)
+  (:no))
+```
+
+Irken is an isorecursive language, meaning that it requires explicit unfold operations to access type constructions. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
+
+```scheme
+(define (map fn lst) : ( ('a -> 'b) (list 'a) -> (list 'b) )
+  (match lst with 
+    (list:cons data next) -> (list:cons (fn data) (map fn next))
+    (list:nil) -> (list:nil)
+  ))
+```
+
+Irken's pattern matching requires us to handle every possibility of the union type `list`. If we had omitted the case for `(list:nil)`, it would be a compiler error. 
+
+#### Type Recursion
+
+Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be non-recursive. For example, the following type construction is not valid:
+
+```scheme
+(datatype nested
+  (:t nested))
+```
+
+There is no way to construct a finite version of the above type, because every construction must contain another construction! To see why this is the case, try to write a finite construction of the type.
+
+```scheme
+(nested:t (nested:t (nested:t ...
+```
+There is no way to end the construction, because every (nested:t ...) must contain another one. There is no optionality to the recursion. Compare that to (list int) where the non-recursive (list:nil) variant allows us to end the construction.
+
+```scheme
+(list:cons 1 (list:cons 2 (list:cons 3 (list:nil))))
+```
+
+This is why records in Irken can not be recursively defined. Consider the following record type:
+
+```scheme
+(typealias nested {
+  next=nested 
+})
+```
+
+This type is infinite, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested type above. In order to create a valid type, we must introduce optionality to the recursion, as in:
+
+```scheme
+(typealias nested {
+  next=(maybe nested)
+})
+```
+
