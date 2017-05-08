@@ -11,14 +11,14 @@ In other words, Irken is very much still a research project, while Clojure has l
 
 Both languages:
 
-* are based on an s-expression syntax
+* use an s-expression syntax
+* use Tracing Garbage Collection (though Irken's is much simpler and less performant)
 * keep functions and data in the same namespace (like Scheme and Lisp-1)
 * have compile time macros
-* use Tracing Garbage Collection (though Irken's is much simpler and less performant)
 * have [[Exceptions]] 
 * may be written with or without type specifications
-* allow functional and imperative programming (though Clojure prefers functional)
-* both support tail-recursion optimization (though Clojure requires explicit `recur`, while Irken's TCO is automatic)
+* support functional and imperative programming (though Clojure prefers functional)
+* support tail-recursion optimization (though Clojure requires explicit `recur`, while Irken's TCO is automatic)
 
 #### Differences
 
