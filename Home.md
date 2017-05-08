@@ -21,7 +21,8 @@ The compiler and libraries are distributed under a simplified BSD License.
 * First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
 * [[Exceptions]]
 * No NULL pointer exceptions, see [[Type Recursion and nil]]
-* [[Exceptions]]
+
+
 
 ### Syntax
 
