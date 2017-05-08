@@ -18,13 +18,13 @@ Both languages:
 * have [[Exceptions]] 
 * may be written with or without type specifications
 * allow functional and imperative programming (though Clojure prefers functional)
+* both support tail-recursion optimization (though Clojure requires explicit `recur`, while Irken's TCO is automatic)
 
 #### Differences
 
 * Irken is statically type-checked at compile time, while Clojure is dynamically typed
 * Irken is compiled to native code or run on it's own VM, while Clojure runs on the JVM
 * Irken supports first-class continuations and lightweight threading, while Clojure and the JVM do not
-* Irken supports implicit tail-call-optimization, while Clojure relies on explicit `recur` form
 * Irken supports pattern matching with exhaustive checking, while Clojure does not
 * Irken does not allow null pointers, while Clojure has runtime null pointer exceptions
 * Clojure supports runtime type casts, while Irken does not (it uses [[Row Polymorphism]] instead)
