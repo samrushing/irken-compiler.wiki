@@ -32,9 +32,13 @@ There is no way to construct a finite version of the above type, because every c
 ```scheme
 (nested:t (nested:t (nested:t ...
 ```
-There is no way to end the construction, because every (nested:t ...) must contain another one. There is no optionality to the recursion. Compare that to (list int) where the non-recursive (list:nil) variant allows us to end the construction.
+There is no way to end the construction, because every `(nested:t ...)` must contain another one. There is no optionality to the recursion. Compare that to `(list 'a)` where the non-recursive `(list:nil)` variant allows us to end the construction.
 
 ```scheme
+(datatype list 
+  (list:cons 'a (list 'a))
+  (list:nil))
+
 (list:cons 1 (list:cons 2 (list:cons 3 (list:nil))))
 ```
 
@@ -46,7 +50,7 @@ This is why records in Irken can not be recursively defined. Consider the follow
 })
 ```
 
-This type is infinite, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested type above. In order to create a valid type, we must introduce optionality to the recursion, as in:
+This type is _infinite_, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested type above. In order to create a valid type, we must introduce optionality to the recursion, as in:
 
 ```scheme
 (typealias nested {
