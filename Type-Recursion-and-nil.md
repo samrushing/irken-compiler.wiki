@@ -1,4 +1,4 @@
-In Irken, types are not automatically allowed to be NULL. As a result, runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
+In Irken, types are not automatically allowed to be NULL. As a result, accidental runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
 
 ```scheme
 (datatype maybe 'a  
@@ -9,14 +9,13 @@ In Irken, types are not automatically allowed to be NULL. As a result, runtime n
 Irken is an isorecursive language, meaning that it requires explicit unfold operations to access type constructions. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
 
 ```scheme
-(define (map fn lst) : ( ('a -> 'b) (list 'a) -> (list 'b) )
-  (match lst with 
-    (list:cons data next) -> (list:cons (fn data) (map fn next))
-    (list:nil) -> (list:nil)
-  ))
+(define (print_value x) : ( (maybe string) )
+  (match x with
+    (:yes x_value) -> (printf "yes: " x_value "\n")
+    (:no) -> (printf "no\n")))
 ```
 
-Irken's pattern matching requires us to handle every possibility of the union type `list`. If we had omitted the case for `(list:nil)`, it would be a compiler error. 
+Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
 
 #### Type Recursion
 
