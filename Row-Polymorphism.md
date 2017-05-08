@@ -2,7 +2,7 @@ Irken supports records based on Row Polymorphism, a form of compile-time [Struct
 
 #### Background
 
-The most common form of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and C++. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible, such as via keywords like `implements` or `extends`. Irken's static variants are nominally typed.
+The most common form of static typing is [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). This is the type found in Java, C#, and C++. In a nominal type system, a type Foo is only type compatible with type Bar if an explicit declaration makes them compatible during class definition, such as via Java's keywords `implements` and `extends`. 
 
 Structural Typing means a record is type-compatible with a record type if it contains a matching set of fields, no explicit declaration is required. C++ templates, Google Go interfaces, and Irken records offer static Structural Typing, though they use different methods to achieve it.
 
