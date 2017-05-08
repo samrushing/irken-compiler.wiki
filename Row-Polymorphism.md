@@ -1,4 +1,4 @@
-Irken supports records based on Row Polymorphism, a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem.
+Irken supports records based on Row Polymorphism, a form of compile-time Structural Typing (1) which solves the loss of information problem.
 
 #### Background
 
@@ -103,6 +103,8 @@ As you can see, no matter what type of object you call `fmap()` on, you get back
 TODO: show example Functor / fmap() in Irken
 
 ### References
+
+1. [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system)
 
 * [What are Row Types Exactly?](https://www.reddit.com/r/haskell/comments/4f7fyn/what_are_row_types_exactly/d27z9zz/)
 * [Row Polymorphism isn't subtyping](https://brianmckenna.org/blog/row_polymorphism_isnt_subtyping)
