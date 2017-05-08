@@ -1,7 +1,7 @@
 Irken includes a simplified version of Scheme's `syntax-rules` macro facility. The main purpose of macros in Irken is for syntax extension, not for inlining of functions (the compiler already inlines aggressively).
 
 The macro facility is of the 'macro by example' variety. The syntax superficially resembles normal pattern matching in Irken, but it's important to remember that you are manipulating source code, before it gets to the compiler.
-Here's the definition of the `and` special form (see "lib/derived.scm"):
+Here's the definition of the `and` special form (see "`lib/derived.scm`"):
 
 ```scheme
 (defmacro and
