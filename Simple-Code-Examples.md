@@ -7,6 +7,9 @@ Let's begin with a simple Hello World...
   )
 (main)
 ```
+
+#### Type Inference
+
 Because of type-inference, types may usually be omitted, making Irken feel very scheme-like. They may also be stated explicitly if you prefer.
 
 ```scheme
