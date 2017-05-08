@@ -7,7 +7,7 @@ We think Irken is cool because:
 * **type-declarations are not required** -- like in Python, Ruby, Javascript, or Clojure
 * **type errors are reported at compile time**  -- like in Haskell, Java, C#, or C++
 * **structural typing supports Duck Typing** -- like OCaml or Google Go
-* it is **stackless** -- like Scheme or Stackless Python
+* it is **stackless** -- like Scheme, Google Go, or Stackless Python
 
 The compiler and libraries are distributed under a simplified BSD License.
 
