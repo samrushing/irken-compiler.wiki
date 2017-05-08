@@ -61,7 +61,14 @@ Pattern matching makes operating on variant datatypes concise, and because [[pat
 
 ### Structural Typing with Row Polymorphism
 
-One of the more unique things about Irken is [[Row Polymorphism]]. In dynamic languages, this is referred to as Duck Typing. Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
+One of the more unique things about Irken is [[Row Polymorphism]] for records.
+
+```scheme
+(define (fn record)  ;; compiler infers type  : ( {a=int ...} -> int)
+   (+ record.a 1))
+```
+
+This means that because this function accesses `record.a` expecting an `int`, it is compatible with any record containing an `a=int` field. In dynamic languages, this is referred to as Duck Typing. Unlike dynamic languages, Irken reports Structural Typing errors at compile time. Consider the following program: 
 
 ```scheme
 (include "lib/basis.scm")
