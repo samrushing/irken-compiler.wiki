@@ -13,8 +13,10 @@ Let's begin with a simple Hello World...
 Because of type-inference, types may usually be omitted, making Irken feel very scheme-like. They may also be stated explicitly if you prefer.
 
 ```scheme
-(define (addone x) (+ x 1))
-(define (addten y) : (int -> int) (+ y 10))
+(define (addone x) 
+    (+ x 1))
+(define (addten y) : (int -> int) 
+    (+ y 10))
 (addone 30) ;; -> 31
 (addten 30) ;; -> 40
 ```
