@@ -1,4 +1,4 @@
-Let's begin with a simple Hello World...
+Let's begin with a simple Hello World. At it's core, Irken is an s-expression language like Scheme and Clojure.
 
 ```scheme
 (include "lib/basis.scm")
