@@ -24,11 +24,11 @@ Both languages:
 * Irken is a Scheme like s-expression language, while Go is a C-like syntax
 * Irken supports global Type Inference using Hindley-Milner, allowing you to omit nearly all types, while Google Go only supports local type inference of assignment statements
 * Irken supports compile time macros, while Go does not
-* Irken has parametric typing, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))`, while Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
+* Irken has *parametric typing*, allowing the creation of generic data structures such as `(list 'a)`, and generic functions such as `(map fn lst) : (('a -> 'b) (list 'a) -> (list 'b))`, while Google Go has [no Generics](https://golang.org/doc/faq#generics), only the parametric built in types [Array, Slice, and Map](https://www.golang-book.com/books/intro/6) 
 * Irken uses [[Row Polymorphism]], so operations on Structural Types do not lose their full type, while Google Go uses Structural Subtyping, so operations on Structural Types are coerced to the reduced type
-* Irken has first class continuations, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
-* Irken has exceptions, while [Go does not](https://golang.org/doc/faq#exceptions) - though we use them sparingly
-* Irken prevents accidental runtime null pointer exceptions, by requiring explicit exhaustive unfold during pattern matching, while Go allows any variable to be NULL
+* Irken has *first class continuations*, while [Go does not](http://stackoverflow.com/questions/1713907/is-it-possible-to-do-a-call-cc-in-go-golang-org)
+* Irken has [[Exceptions]], while [Go does not](https://golang.org/doc/faq#exceptions) - though we use them sparingly
+* Irken *does not allow null pointers*, while Go allows any variable to be NULL
 
 * Go has a structured concurrency design, while Irken's concurrency is still being flushed out 
 * Go supports runtime dynamic casts, while Irken does not (though it also doesn't need them)
