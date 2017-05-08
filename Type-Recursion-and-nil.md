@@ -54,17 +54,24 @@ This type is infinite, and thus invalid, because there is no way to construct a 
 })
 ```
 
-Invalid infinite type constructions are not limited to single types. Types can also be combined to form infinite and invalid type constructions. For example:
+Invalid infinite type constructions are not limited to single types. Parametric types can also be combined to form infinite and invalid type constructions. For example:
 
 ```scheme
-(datatype container 'a
-   (:contains 'a))
+;; parametric container
+(typealias container {contains='a})
 
-;; this is an invalid infinite type
-(datatype b
-   (:t container b))
-
-;; there is no way to terminate the construction...
-;; (b:t (container:contains (b:t (container:contains ...
+;; invalid infinite type
+(typealias b {b=container b})
 ```
+
+The type above is infinite because it has no optionality to it's recursion. The simplest way to avoid this is to use the type `(maybe 'a)`:
+
+```scheme
+;; parametric container
+(typealias container {contains='a})
+
+;; invalid infinite type
+(typealias b { b=(maybe (container b)) })
+```
+
 
