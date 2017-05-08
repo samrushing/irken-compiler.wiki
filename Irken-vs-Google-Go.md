@@ -11,7 +11,7 @@ In other words, Irken is very much still a research project, while Google Go has
 
 Both languages:
 
-* Are Statically Typed, using Structural Typing
+* Are Statically Typed, using a combination of Nominal and Structural Typing
 * Compile to (relatively fast) native code
 * Are TypeSafe and Strongly Typed, forbidding direct access to pointers (except in Foreign Function Interfacing)
 * Use Tracing Garbage Collectors (both of which lag behind the state-of-the-art) 
