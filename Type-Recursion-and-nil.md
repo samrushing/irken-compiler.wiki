@@ -20,7 +20,7 @@ Irken's pattern matching requires us to handle every possibility. If we had omit
 
 #### Type Recursion
 
-Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be non-recursive. For example, the following type construction is not valid:
+Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be optionally non-recursive. For example, the following type construction is an invalid infinite type:
 
 ```scheme
 (datatype nested
