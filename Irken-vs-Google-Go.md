@@ -17,6 +17,7 @@ Both languages:
 * Have non-overloaded function/method dispatch
 * Have extremely lightweight co-routines (go-routines)
 * Are _Stackless_, with stack frames stored in the heap
+* are functional imperative hybrids
 
 #### Differences
 
