@@ -36,10 +36,82 @@ Both languages:
 * Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
 * Go has a module and namespacing system, while currently Irken does not
 
-#### TODO:
+#### Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
-* compare FFIs
-* code examples
+One of the most unique things about both Irken and Golang, is their use of Structural Typing. This means that type-compatibility is not specified explicitly, as in Java's `class Foo implements Bar`, but instead an object is made compatible by giving it the same _structure_. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. However, the ways the two languages use Structural Typing is not the same. There are three main differences:
+
+1. In Irken, all `record` data-structures are Structurally Typed, and `records` are Irken's equivalent to `structs`. In Google Go, only `interfaces` are Structurally Typed.
+2. In Irken, `record` structures can be inferred, while in Google Go, `structs` and `interfaces` must be declared.
+3. In Irken, `records` are [[Row Polymorphic|Row Polymorphism]], while in Goole Go `interfaces` use Structural Subtyping
+
+Let's start with a simple example, first in Irken:
+
+```scheme
+(include "lib/basis.scm")
+
+;; define a function that 
+(define (say_hello to) 
+    (printf "hello " (to.whom) "\n") 
+   )
+
+(define (world/whom) "world")
+(define (world/family) "family")
+(say_hello { whom=world/whom } )
+(say_hello { whom=world/family } )
+```
+
+And now in Google Go:
+
+```golang
+package main
+import "fmt"
+
+type Whomer interface {
+   whom() string
+}
+
+func say_hello(to Whomer) {
+   fmt.Println("Hello " + to.whom())
+}
+
+type world struct {}
+func (w world) whom() string { return "world" }
+
+type family struct {}
+func (f family) whom() string { return "family" }
+
+func main() {   
+    say_hello(world{})  
+    say_hello(family{})
+}
+```
+
+And now a more complex example:
+
+```scheme
+(include "lib/basis.scm")
+
+(define (fa x) 
+   (begin 
+       (printf x.a) 
+       x
+    ))
+
+(define (fb x) 
+   (begin 
+       (printf x.b) 
+       x
+    ))
+(define (fc x) 
+   (begin 
+       (printf x.c) 
+       x
+    ))
+
+(fc (fb (fa {a="1" b="2" c="3"})))
+;; prints "123"
+```
+
 
 ### References
 
