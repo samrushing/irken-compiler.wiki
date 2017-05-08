@@ -63,4 +63,36 @@ This means, for example, it's not possible to write a single function which take
 (printf (int 1) "two" (sym `three))
 ```
 
+### Structural Typing with Row Polymorphism
+
+One of the more unique things about Irken is Row Polymorphism. In dynamic languages, this is referred to as [Duck Typing](https://en.wikipedia.org/wiki/Duck_typing). Unlike dynamic languages, Irken reports static Duck Typing errors at compile time. Consider the following program: 
+
+```scheme
+(include "lib/basis.scm")
+
+(define (fa x) 
+   (begin 
+       (printf x.a) 
+       x
+    ))
+
+(define (fb x) 
+   (begin 
+       (printf x.b) 
+       x
+    ))
+(define (fc x) 
+   (begin 
+       (printf x.c) 
+       x
+    ))
+
+(fc (fb (fa {a="1" b="2" c="3"})))
+;; prints "123"
+;; (fc (fb (fa {a="1" b="2"})))   ;; << would be a compiler error, because c is missing
+```
+
+Obviously you can write this program in any dynamic language. However, in Irken this program is *_statically typed_*. If you remove one of the fields from the record creation, it's a compiler error. If you try to access a field that isn't present in the record, it's a compiler error.
+
+
 Next: [[Datatypes]]
