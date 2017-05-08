@@ -11,8 +11,8 @@ Irken is an isorecursive language, meaning that it requires explicit unfold oper
 ```scheme
 (define (print_value x) : ( (maybe string) )
   (match x with
-    (:yes x_value) -> (printf "yes: " x_value "\n")
-    (:no) -> (printf "no\n")
+    (:yes x_value) ->  (printf "yes: " x_value "\n")
+    (:no)          ->  (printf "no\n")
   ))
 ```
 
