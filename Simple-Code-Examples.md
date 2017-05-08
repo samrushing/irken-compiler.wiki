@@ -90,6 +90,24 @@ One of the more unique things about Irken is Row Polymorphism. In dynamic langua
 
 Obviously you can write this program in any dynamic language. However, in Irken this program is *_statically typed_*. If you remove one of the fields from the record creation, it's a compiler error. If you try to access a field that isn't present in the record, it's a compiler error.
 
+### Exceptions
+
+```scheme
+(include "lib/basis.scm")
+
+(define (a)
+   (raise (:mySillyException "yo"))
+   1)
+
+ (try
+     (a)
+  except
+     (:mySillyException e) ->
+        (begin (printf "caught exception: " e "\n")
+               2 ;; we have to result in the same type as the try expression
+        )
+  )
+```
 
 ### No MultiMethods or Argument-Type Overloading
 
