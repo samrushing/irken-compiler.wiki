@@ -6,7 +6,7 @@ In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not a
   (:no))
 ```
 
-Irken is an isorecursive language like ML, meaning that it requires explicit unfold operations to access potentially recursive type constructions. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
+Working with potentially recursive union types like `maybe` is safe because it requires an explicit unfold operation. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
 
 ```scheme
 (define (print_value x) : ( (maybe string) )
