@@ -1,4 +1,4 @@
-Irken supports records based on Row Polymorphism, a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem.
+Irken supports record type compatibility based on Row Polymorphism, a form of compile-time [Structural Typing](https://en.wikipedia.org/wiki/Structural_type_system) which solves the loss of information problem.
 
 #### Background
 
