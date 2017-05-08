@@ -44,6 +44,8 @@ One of the most unique things about both Irken and Golang, is their use of Struc
 2. In Irken, `record` structures can be inferred, while in Google Go, `structs` and `interfaces` must be declared.
 3. In Irken, `record`s are [[Row Polymorphic|Row Polymorphism]], while Google Go `interfaces` use a less flexible model called Structural Subtyping
 
+#### Examples
+
 Let's start with an example of their similar Structural Typing capabilities, first in Irken:
 
 (note: this example explicitly passes the `self` parameter in the expression `(to.whom to)`. This will be fixed when we finalize Irken's OO syntax.)
@@ -51,8 +53,13 @@ Let's start with an example of their similar Structural Typing capabilities, fir
 ```scheme
 (include "lib/basis.scm")
 
+;; optional declaration of interface
+;; (typealias Whomer { 
+;;    whom = ( -> string ) 
+;; } )
+
 ;; define a function that 
-(define (say_hello to) 
+(define (say_hello to) ;; optional type of function : ( {whom=(->string) ...} -> #u )
     (printf "hello " (to.whom to) "\n") 
    )
 
@@ -96,6 +103,7 @@ func main() {
 }
 ```
 
+The two examples above are essentially the same. Both `world` and `family` define a `whom()` method which they structurally share in common. Google Go requires we declare the `Whomer` interface, while in Irken that declaration is optional.
 
 ```scheme
 (include "lib/basis.scm")
