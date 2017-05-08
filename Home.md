@@ -12,7 +12,8 @@ The compiler and libraries are distributed under a simplified BSD License.
 * Garbage Collected, currently with a [Cheney two-space copying collector](https://en.wikipedia.org/wiki/Cheney%27s_algorithm)
 * Parametric types (Generics) and Row Polymorphism (Structural Typing), see [[Datatypes]]
 * First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
-* Exceptions, [built from Continuations](https://github.com/samrushing/irken-compiler/blob/master/lib/core.scm#L430)
+* [[Exceptions]]
+* No runtime NULL pointer exceptions, see [[Type Recursion and nil]]
 
 ### Syntax
 
