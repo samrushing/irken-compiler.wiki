@@ -92,6 +92,8 @@ Obviously you can write this program in any dynamic language. However, in Irken 
 
 ### Exceptions
 
+Irken supports exceptions, which behave as you might expect from other languages. We use a syntax closer to Python than Scheme. 
+
 ```scheme
 (include "lib/basis.scm")
 
