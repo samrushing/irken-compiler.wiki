@@ -33,7 +33,6 @@ Both languages:
 * Go has a structured concurrency pattern called Channels, while Irken's concurrency is still being flushed out 
 * Go supports runtime dynamic casts, while Irken does not (though it also doesn't need them)
 * Go has a _integrated in build and testing system, while Irken is just a compiler
-* Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
 * Go has a module and namespacing system, while currently Irken does not
 
 ## Irken only Features
@@ -64,6 +63,23 @@ Irken supports [[Exceptions]].
         )
   )
 ```
+
+## Golang Only Features
+
+Golang supports a structure concurrency communication mechanism known as [channels](https://gobyexample.com/channels).
+
+```golang
+package main
+import "fmt"
+
+func main() {
+    messages := make (chan string)      // define the channel message type
+    go func() { messages <- "ping" }()  // create a goroutine to send data into the channel
+    msg := <-messages                   // receive data out of the channel
+    fmt.Println(msg)
+}
+```
+
 
 ## Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
