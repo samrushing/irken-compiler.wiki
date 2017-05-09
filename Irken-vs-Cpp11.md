@@ -26,7 +26,7 @@ Both languages:
 * Irken supports global type-inference, while C++11 supports inference over expressions and parametric functions
 * Irken uses a tracing Garbage Collector for automatic memory management, while C++11 relies on manual memory management and reference counted smart pointers
 * Irken structural typing is runtime Row Polymorphic, while C++11 templates are compiled parametric not runtime polymorphic
-* Irken has variants with exhaustive match, while C++11 does not (though they are available through libraries like [boost::variant](http://www.boost.org/doc/libs/1_61_0/doc/html/variant.html))
+* Irken has built-in variants with exhaustive match, while C++11 relies on libraries like [boost::variant](http://www.boost.org/doc/libs/1_61_0/doc/html/variant.html))
 * Irken has pattern matching, while C++11 does not
 * Irken is stackless with stack frames in the heap, while C++11 uses a class C-stack, as a result..
   * Irken has extremely lightweight co-routines, while C++11 does not
