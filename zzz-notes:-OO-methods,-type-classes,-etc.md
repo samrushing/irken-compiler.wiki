@@ -30,7 +30,7 @@ For this to scale reasonably, we need a method-table per-class, not per instance
 
 ;; neither of these lines will pass the typecheker
 
-; (for-each (lambda (x) (printf (int x.c) " ")) a_list)
+(for-each (lambda (x) (printf (int x.c) " ")) a_list)
 ; (for-each foo                                 a_list)
 
 ;; should print --> 3 4
