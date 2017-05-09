@@ -8,7 +8,7 @@ We think Irken is cool because:
 
 * **type-declarations are not required** -- like in Python, Ruby, Javascript, or Clojure
 * **type errors are reported at compile time**  -- like in Haskell, Java, C#, or C++
-* **structural typing supports Duck Typing** -- like OCaml or Google Go
+* **objects are compatible because of their structure, not inheritence** -- like OCaml or Google Go
 * **null values are not allowed** -- like in Haskell, ML/OCaml, or Rust
 * it has **exhaustive pattern matching** -- like Haskell, ML/OCaml, or Rust
 * it uses **heap allocated stack frames** -- like Scheme, Google Go, or Stackless Python
