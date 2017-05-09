@@ -15,7 +15,7 @@ Both languages:
 * Can be compiled to native code
 * Support structural typing (though C++ has no polymorphic structural typing)
 * Support both functional and imperative programming
-* Support parametric types, and parametric instantiation
+* Support parametric types and parametric instantiation
 * Support type inference (though C++ is not global type inference)
 * Support [[Exceptions]]
 * Support compile time macro expansion 
