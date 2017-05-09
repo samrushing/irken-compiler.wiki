@@ -1,12 +1,18 @@
 by Sam Rushing
 
-Why have I written this compiler? The compiler's original purpose was to **compile a high-performance VM** for a python-like language. The continuation-passing design in combination with the address-of-label extension just happens to generate code identical to what someone would write by hand when implementing a [threaded virtual machine](http://en.wikipedia.org/wiki/Threaded_code). At some point, I hope to write a high-performance VM in Irken directly. Look [here](http://dark.nightmare.com/rushing/irken/irken/vm/vm.scm.html) to get an idea what the VM code will look like.
+Why have I written this compiler? 
 
-The other motivation is **scalable concurrency**. Both the VM (for a python-like language) and its low-level runtime (written in Irken) will support full-blown continuations. This will enable the design of massively scalable systems built on [user/green/non-preemptive threads](http://en.wikipedia.org/wiki/Green_threads). The engineering goal is to support 100,000+ threads. This goal cannot be efficiently reached with a runtime that uses pre-allocated C stacks for each thread, so we avoid using the C stack completely.
+Through my experience with [Stackless Python](http://www.stackless.com/) and **scalable concurrency**, I've learned a green-threaded VM and a dynamic language is not enough to build world-class systems. There are often performance critical sections that dictate dropping down into a fast natively compiled language to escape the dynamic overhead of python. Writing C in continuation-passing style is not a job for mortals; and to write CPS code in C without introducing bugs that impact stability and security is even harder... a job for the Gods themselves.
 
-It has been my experience that a green-threaded VM like [Stackless Python](http://www.stackless.com/) is not enough to build world-class systems. Usually there is a requirement for performance that dictates dropping down into a natively compiled language without the dynamic overhead of python. Writing C in continuation-passing style is not a job for mortals. To write CPS code in C without introducing bugs that impact stability and security is even harder... a job for the gods themselves.
+As a result, Irken's original purpose was to **write a high performance VM** for a Python-like language, and drop down into Irken for extra performance when needed. Irken's continuation-passing design generates code nearly identical to what someone would write by hand when implementing a [threaded virtual machine](http://en.wikipedia.org/wiki/Threaded_code). Look [here](http://dark.nightmare.com/rushing/irken/irken/vm/vm.scm.html) to get an idea what an Irken coded VM would look like.
 
-The plan is thus to drop down to Irken when extra performance is needed, and this will be much safer than C. It will also be possible to push performance-critical networking code down to the Irken layer.
+_Along the way, Irken has become and more and more interesting language in it's own right._
+
+Irken supports full-blown continuations. This enables the design of massively scalable systems built on [user/green/non-preemptive threads](http://en.wikipedia.org/wiki/Green_threads). The engineering goal is to support 100,000+ threads. This goal cannot be efficiently reached with a runtime that uses pre-allocated C stacks for each thread, so we avoid using the C stack completely.
+
+Irken's typesafe garbage collection, type-inference, and [[row polymorphism]] enable a Pythonic coding style, while also providing compile time static type checking, optional type declarations, and close-to-C compiled performance. This offers the possibility to efficiently write the entire system in Irken. 
+
+I'm busy working on fleshing out the pieces to make that happen. FFI, socket libraries, better compiler errors, an OO programming model, and debugging support are all on the very long list of things to do. With luck, we'll get there.
 
 ### The First Compiler
 
