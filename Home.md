@@ -42,6 +42,7 @@ Irken's syntax is nearly identical to Scheme's. The main differences are:
 * Lists are monomorphic, all elements must be of the same type
 * No function overloading or multi-methods. Each function has a single type signature. 
 * No runtime dynamic casting. It's not possible for a function to take any type.
+* No unified type system. Immediate types such as number, char, and string are not objects.
 * (Currently) No runtime reflection information. Information can be built and saved by macros.
 * (Currently) No REPL loop. All programs are compiled. 
 
