@@ -34,7 +34,7 @@ Both languages:
 * C++11 has argument-type overloaded function dispatch, while Irken does not
 * C++11 has runtime dynamic casts, while Irken does not
 * C++11 has a module and namespacing system, while Irken does not
-* C++11 vtable dispatch is always optimal, while Irken's Row Polymorphism can require an extra indirection
+* C++11 vtable virtual method dispatch is always optimal, while Irken's Row Polymorphism can require an extra indirection
 
 ## Type Inferenced Structural Typing over Parametrics
 
