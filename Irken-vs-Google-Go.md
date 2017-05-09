@@ -48,7 +48,7 @@ One of the most unique things about both Irken and Golang, is their use of Struc
 
 Let's start with an example of their similar Structural Typing capabilities, first in Irken:
 
-(note: this example explicitly passes the `self` parameter in the expression `(to.whom to)`. This will be fixed when we finalize Irken's OO syntax.)
+(note: Irken's OO model is still being finalized. This is just enough code to demonstrate structural type dispatch.)
 
 ```scheme
 (include "lib/basis.scm")
