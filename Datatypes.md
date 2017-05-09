@@ -6,6 +6,8 @@ In Irken all expressions are statically typed, and unspecified types are inferre
 - records, `{a=1 b=2}`, with Row Polymorphism (a form of Structural Typing)
 - polymorphic variants : declared implicitly, `(:thingy n)`
 
+The type system is not unified. This means that there is no common type compatibility between numbers, strings, variants,
+ or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system) 
 
 ### Strong Static Typing, with Type-Inference
 
