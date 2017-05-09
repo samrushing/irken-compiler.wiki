@@ -11,8 +11,9 @@ In other words, Irken is very much still a research project, while C++11 has lot
 
 Both languages:
 
-* Are strong static typed, and support some structural typing (though C++ has no polymorphic structural typing)
+* Are strong static typed
 * Can be compiled to native code
+* Support some structural typing (though C++ has no polymorphic structural typing)
 * Support both functional and imperative programming
 * Support parametric types, and parametric instantiation
 * Support type inference (though C++ is not global type inference)
