@@ -1,4 +1,4 @@
-Irken has a very lisp/scheme-like runtime. It uses runtime type tagging to enable the garbage collector to work without needing extra data from the compiler on the composition of the stack. This simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. Do not underestimate the importance of this! However, there is nothing in the language that requires runtime type tagging. At some point in the future, a tagless, unboxed runtime could be designed (similar to OCaml or MLton), that would cut down on some of the heap and runtime overhead.
+Irken currently has a very Scheme-like runtime. It uses runtime type tagging to enable the garbage collector to work without needing extra data from the compiler on the composition of the stack. This simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. Do not underestimate the importance of this! However, there is nothing in the language that requires runtime type tagging. At some point in the future, a tagless, unboxed runtime could be designed (similar to OCaml, MLton, or CLR), that would cut down on some of the heap and runtime overhead.
 
 ### Continuation Passing Style
 
@@ -10,7 +10,7 @@ Integers are tagged with a single bit, the least significant. This allows the ru
 
 ### Other immediate types
 
-Characters, `#t`, `#f`, `#undefined`, `nil`, enum types, etc... are all represented with the second bit set and lowest bit cleared (i.e., multiples of 2, but not 4). A datatype declaration with an empty variant constructor is also represented from this code space. This allows all these values to be stored in a single word, and thus in a register.
+Characters, `#t`, `#f`, `#u` (i.e. undefined, void), `nil`, enum types, etc... are all represented with the second bit set and lowest bit cleared (i.e., multiples of 2, but not 4). A datatype declaration with an empty variant constructor is also represented from this code space. This allows all these values to be stored in a single word, and thus in a register.
 
 ### Pointer Types
 
