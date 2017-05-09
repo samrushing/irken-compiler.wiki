@@ -100,7 +100,12 @@ interface Functor<A> {
 As you can see, no matter what type of object you call `fmap()` on, you get back a `Functor<B>`, which means you lost access to the original objects real type and capabilities. To preserve the original object's type in C# substantially complicates the code (see [[A Look at Functor]]). Haskell solves this loss-of-information problem with Type-Classes. When you `fmap()` on a list in Haskell, you get back a list; when you `fmap()` on a tuple you get back a Tuple.
 
 
-TODO: show example Functor / fmap() in Irken
+### TODO: 
+
+* show example Functor / fmap() in Irken
+* Compile-Time Parametrics vs Runtime Row Polymorphism 
+  * [Existential vs Universally Quantified Types in Haskell](http://stackoverflow.com/questions/14299638/existential-vs-universally-quantified-types-in-haskell)
+
 
 ### References
 
@@ -112,7 +117,5 @@ TODO: show example Functor / fmap() in Irken
 * Other Row Polymorphic Languages include [PureScript](http://www.purescript.org/), [Roy](http://roy.brianmckenna.org/), and MLPolyR.
 
 
-* Compile-Time Parametrics vs Runtime Row Polymorphism 
-  * [Existential vs Universally Quantified Types in Haskell](http://stackoverflow.com/questions/14299638/existential-vs-universally-quantified-types-in-haskell)
 
 
