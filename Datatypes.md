@@ -22,7 +22,7 @@ Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing rec
 - `string` : `"abcd"`
 - `char` : `#\C` `#\h` `#\a` `#\r`
 - `symbol` : `'symbol`
-- `undefined` : `#u` `#undefined`
+- `undefined` : `#u`
 
 ### Parametric Typing
 
