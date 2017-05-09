@@ -96,7 +96,7 @@ Runtime Error, halting: "type error"
 
 
 
-#### Seems to work, but has a method-table per instance
+#### WORKING, but method-table per instance
 
 ```scheme
 ;; implement the polymorphic shapes example from
