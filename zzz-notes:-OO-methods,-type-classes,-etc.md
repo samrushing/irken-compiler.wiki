@@ -39,7 +39,57 @@ We have two non-working in-progress examples in Irken. First the simple one:
     (LIST {a=1 b=2 c=3} {c=4})
 )
 
-;; prints --> 3 4
+;; should print --> 3 4
+;; instead is a compiler error....
+
+ubuntu@ip-172-30-1-159:~/irken-test$ irken exten_typing.scm
+read...
+transform...
+opt1...
+opt2...
+depgraph...
+typing...
+  6449    1  100                       varref i_703_i77 : int
+  6450    6 1101                   call : undefined
+  6451    1  100                     varref $loop1_702_i77 : (int -> undefined)
+  6452    3  100                     cexp (int int -> int) %0+%1 : int
+  6453    1  100                       varref i_703_i77 : int
+  2913    1  100                       literal 1 : int
+  6454    3                  call : undefined
+  6455    1  100               varref $loop1_702_i77 : (int -> undefined)
+  2921    1  100               literal 0 : int
+  5988   19 1100     call : ?
+  5970    1  100       varref for-each_120 : ((t351 -> t350) (list t351) -> undefined)
+  5971    1  100       varref foo_236 : ({c=int ...} -> undefined)
+  6479   18  100       let (arg0_18_i30 arg0_18_i32 arg1_19_i33 arg1_19_i31) : ?
+  5979    7  100         primapp %rextend a : {a=int b=int c=int }
+  5977    5  100           primapp %rextend b : {b=int c=int }
+  5975    3  100             primapp %rextend c : {c=int }
+  5973    1  100               primapp %rmake #f : {}
+  5974    1  100               literal 3 : int
+  5976    1  100             literal 2 : int
+  5978    1  100           literal 1 : int
+  5983    3  100         primapp %rextend c : {c=int }
+  5981    1  100           primapp %rmake #f : {}
+  5982    1  100           literal 4 : int
+  6468    1  100         primapp %dtcon list:nil : (list {c=int })
+  6462    3  100         primapp %dtcon list:cons : (list {c=int })
+  6465    1  100           varref arg0_18_i32 : {c=int }
+  6466    1  100           varref arg1_19_i33 : (list {c=int })
+  6456    3  100         primapp %dtcon list:cons : ?
+  6459    1  100           varref arg0_18_i30 : {c=int }
+  6460    1  100           varref arg1_19_i31 : (list {c=int })
+node id=6460
+
+Type Error:
+        abs
+        (pre int)
+
+***
+Runtime Error, halting: "type error"
+-1
+
+
 ```
 
 Now that OO one:
