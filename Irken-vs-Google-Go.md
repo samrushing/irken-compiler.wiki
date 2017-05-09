@@ -149,9 +149,9 @@ func main() {
 
 The two examples above are demonstrating essentially the same structural dispatch. Both `world` and `family` define a `whom()` method which they structurally share in common. Google Go requires we declare the `Whomer` interface, while in Irken that declaration is optional.
 
-#### Differences
+#### Compile Time Parametric Polymorphism
 
-Let's now look at an example where Irken's Parametric Row Polymorphism is more flexible than Google Go's Structural Subtyping. First in Irken:
+Let's now look at an example of Irken's Compile Time Parametric Row Polymorphism. 
 
 ```scheme
 (include "lib/basis.scm")
@@ -176,6 +176,10 @@ Let's now look at an example where Irken's Parametric Row Polymorphism is more f
 (fc (fb (fa {a="1" b="2" c="3"})))
 ;; prints "123"
 ```
+
+#### TODO:
+
+* add "Runtime Row Polymorphism" - aka heterogeneous lists
 
 
 ### References
