@@ -2,7 +2,7 @@ by Sam Rushing
 
 Why have I written this compiler? 
 
-Through my experience with [Stackless Python](http://www.stackless.com/) and **scalable concurrency**, I've learned a green-threaded VM and a dynamic language is not enough to build world-class systems. There are often performance critical sections that dictate dropping down into a fast natively compiled language to escape the dynamic overhead of Python. Writing C in continuation-passing style is not a job for mortals; and to write CPS code in C without introducing bugs that impact stability and security is even harder... a job for the Gods themselves.
+Through my experience with [Stackless Python](http://www.stackless.com/) and **scalable concurrency**, I've learned a green-threaded VM and a dynamic language is not enough to build world-class systems. There are often performance critical sections that dictate dropping down into a fast natively compiled language to escape the dynamic overhead of Python. Writing C Stackless Python extensions in continuation-passing style is not a job for mortals; and to write CPS code in C without introducing bugs that impact stability and security is even harder... a job for the Gods themselves.
 
 As a result, Irken's original purpose was to **write a high performance VM** for a Python-like language, and drop down into Irken for extra performance when needed. Irken's continuation-passing design generates code nearly identical to what someone would write by hand when implementing a [threaded virtual machine](http://en.wikipedia.org/wiki/Threaded_code). Look [here](http://dark.nightmare.com/rushing/irken/irken/vm/vm.scm.html) to get an idea what an Irken coded VM would look like.
 
