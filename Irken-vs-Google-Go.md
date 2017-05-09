@@ -36,6 +36,35 @@ Both languages:
 * Go supports value type arrays, while in Irken arrays (Vectors) are a reference type
 * Go has a module and namespacing system, while currently Irken does not
 
+## Irken only Features
+
+Irken support parametric user defined [[datatypes]]. For example, here is the declaration for the parametric list datatype `'a` represents a type parameter which may be instantiated to any type. 
+
+```scheme
+(datatype list
+  (:cons 'a (list 'a))
+  (:nil))
+```
+
+Irken supports [[Exceptions]].
+
+```scheme
+(include "lib/basis.scm")
+
+(define (a)
+   (raise (:mySillyException "yo"))
+   1)
+
+ (try
+     (a)
+  except
+     (:mySillyException e) ->
+        (begin (printf "caught exception: " e "\n")
+               2 ;; we have to result in the same type as the try expression
+        )
+  )
+```
+
 ## Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
 One of the most unique things about both Irken and Golang, is their use of Structural Typing. This means that type-compatibility is not specified explicitly, as in Java's `class Foo implements Bar`, but instead an object is made compatible by giving it the same _structure_. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. However, the ways the two languages use Structural Typing is not the same. There are three main differences:
@@ -44,7 +73,7 @@ One of the most unique things about both Irken and Golang, is their use of Struc
 2. In Irken, `record` structures can be inferred, while in Google Go, `structs` and `interfaces` must be declared.
 3. In Irken, `record`s are [[Row Polymorphic|Row Polymorphism]], while Google Go `interfaces` use a less flexible model called Structural Subtyping
 
-#### Examples
+#### Similarities
 
 Let's start with an example of their similar Structural Typing capabilities, first in Irken:
 
@@ -102,7 +131,11 @@ func main() {
 }
 ```
 
-The two examples above are essentially the same. Both `world` and `family` define a `whom()` method which they structurally share in common. Google Go requires we declare the `Whomer` interface, while in Irken that declaration is optional.
+The two examples above are demonstrating essentially the same structural dispatch. Both `world` and `family` define a `whom()` method which they structurally share in common. Google Go requires we declare the `Whomer` interface, while in Irken that declaration is optional.
+
+#### Differences
+
+Let's now look at an example where Irken's Parametric Row Polymorphism is more flexible than Google Go's Structural Subtyping. First in Irken:
 
 ```scheme
 (include "lib/basis.scm")
