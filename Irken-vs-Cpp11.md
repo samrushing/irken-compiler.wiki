@@ -107,7 +107,7 @@ Like Rust, Irken does not allow NULL pointers. Instead, values which may not be 
 
 (define (do_something x)
    (match x with
-     (:yes a) -> (something_with a)
+     (:yes a) -> (something_with a)   ;; the pattern match binds 'a' to the value in the matching data
      (:no) -> (something_because_x_was_missing)
      ;; it is an error to omit the "no" case
    ))
@@ -115,7 +115,7 @@ Like Rust, Irken does not allow NULL pointers. Instead, values which may not be 
 
 ## Irken has Pattern Matching
 
-We already saw an example of pattern matching in handling our maybe type above. However, it can do more. For example, it can match on specific literal values, again assuring there are no unhandled cases. Also, functions may be written in dense pattern matching form, where their arguments are implicitly present in the pattern arguments. For example:
+We already saw an example of pattern matching in handling our maybe type above. However, it can do more. For example, it can match on specific literal values, again assuring there are no unhandled cases. Also, functions may be written in dense pattern matching form, where their arguments are implicitly present in the pattern arguments. An underscore (`_`) is used for elements whose value we don't care about and don't want to bind. For example:
 
 ```scheme
 
@@ -136,7 +136,6 @@ We already saw an example of pattern matching in handling our maybe type above. 
 
 ### TODO:
 
-* add Irken pattern matching
-* add C++ function overloading example
+* add C++ function argument overloading example
 * add Existentially Quantified Row Polymorphism vs Interface Subtyping
-* 
+* add Boost pattern matching example
