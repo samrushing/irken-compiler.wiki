@@ -6,10 +6,11 @@ This is the cornerstone of OO style programming, whether Python dynamic Duck Typ
 
 For this to scale reasonably, we need a method-table per-class, not per instance.
 
-#### Non working simple existential type iteration
+#### BROKEN simple existential type iteration
 
 ```scheme
 (include "lib/basis.scm")
+
 
 ; simple flat list
 ; (for-each (lambda (x) (printf (int x) " ")) (LIST 1 2 3 4))
@@ -23,53 +24,59 @@ For this to scale reasonably, we need a method-table per-class, not per instance
      #u
     ))
 
-(for-each
- ;   (lambda (x) (printf (int x.c) " "))
-    foo
-    (LIST {a=1 b=2 c=3} {c=4})
-)
+(define a_list : (list {c=int ...})
+    (LIST {a=1 b=2 c=3} {c=4})) ;; we want a list of {c=int ...}
+
+
+;; neither of these lines will pass the typecheker
+
+; (for-each (lambda (x) (printf (int x.c) " ")) a_list)
+; (for-each foo                                 a_list)
 
 ;; should print --> 3 4
-;; instead is a compiler error....
+0
+
+;; instead it's a compiler error...
 
 ubuntu@ip-172-30-1-159:~/irken-test$ irken exten_typing.scm
 read...
 transform...
+user type in expression: (list {c=int ...})
 opt1...
 opt2...
 depgraph...
 typing...
-  6449    1  100                       varref i_703_i77 : int
-  6450    6 1101                   call : undefined
-  6451    1  100                     varref $loop1_702_i77 : (int -> undefined)
-  6452    3  100                     cexp (int int -> int) %0+%1 : int
-  6453    1  100                       varref i_703_i77 : int
-  2913    1  100                       literal 1 : int
-  6454    3                  call : undefined
-  6455    1  100               varref $loop1_702_i77 : (int -> undefined)
-  2921    1  100               literal 0 : int
-  5988   19 1100     call : ?
-  5970    1  100       varref for-each_120 : ((t351 -> t350) (list t351) -> undefined)
-  5971    1  100       varref foo_236 : ({c=int ...} -> undefined)
-  6479   18  100       let (arg0_18_i30 arg0_18_i32 arg1_19_i33 arg1_19_i31) : ?
-  5979    7  100         primapp %rextend a : {a=int b=int c=int }
-  5977    5  100           primapp %rextend b : {b=int c=int }
-  5975    3  100             primapp %rextend c : {c=int }
-  5973    1  100               primapp %rmake #f : {}
-  5974    1  100               literal 3 : int
-  5976    1  100             literal 2 : int
-  5978    1  100           literal 1 : int
-  5983    3  100         primapp %rextend c : {c=int }
-  5981    1  100           primapp %rmake #f : {}
-  5982    1  100           literal 4 : int
-  6468    1  100         primapp %dtcon list:nil : (list {c=int })
-  6462    3  100         primapp %dtcon list:cons : (list {c=int })
-  6465    1  100           varref arg0_18_i32 : {c=int }
-  6466    1  100           varref arg1_19_i33 : (list {c=int })
-  6456    3  100         primapp %dtcon list:cons : ?
-  6459    1  100           varref arg0_18_i30 : {c=int }
-  6460    1  100           varref arg1_19_i31 : (list {c=int })
-node id=6460
+  5968    3  100         primapp %rextend c : {c=int }
+  5966    1  100           primapp %rmake #f : {}
+  5967    1  100           literal 3 : int
+  5969    1  100         literal 2 : int
+  5971    1  100       literal 1 : int
+  5976    3  100     primapp %rextend c : {c=int }
+  5974    1  100       primapp %rmake #f : {}
+  5975    1  100       literal 4 : int
+  6441    1  100     primapp %dtcon list:nil : (list {c=int })
+  6435    3  100     primapp %dtcon list:cons : (list {c=int })
+  6438    1  100       varref arg0_18_i28 : {c=int }
+  6439    1  100       varref arg1_19_i29 : (list {c=int })
+  6429    3  100     primapp %dtcon list:cons : ?
+  6432    1  100       varref arg0_18_i26 : {c=int }
+  6433    1  100       varref arg1_19_i27 : (list {c=int })
+  6017   24 1000   sequence : ?
+  6442   38          let (v_701_i76) : ?
+  6443    1  100       cexp (vector symbol) (object *) pxll_internal_symbols : ?
+  6444   34            sequence : ?
+  6445    3  100         varset the-symbol-table_253 : ?
+  6446    1  100           primapp %dtcon tree:empty : ?
+  6447   30              let ($n0_702_i76) : ?
+  6448    2  100           cexp ((vector t10) -> int) (%0 == (object*) TC_EMPTY_VECTOR) ? 0 : GET_TUPLE_LENGTH(*%0) : ?
+  6449    1  100             varref v_701_i76 : ?
+  6450   25                fix ($loop1_703_i76)  : ?
+  6451   20                  function $loop1_703_i76 (i_704_i76)  : ?
+  6452   18 1000               conditional : ?
+  6453    3  100                 cexp (int int -> bool) %0==%1 : ?
+  6454    1  100                   varref i_704_i76 : ?
+  6455    1  100                   varref $n0_702_i76 : ?
+node id=6433
 
 Type Error:
         abs
