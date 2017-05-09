@@ -63,7 +63,7 @@ Let's look at the Irken code:
 
 And now C++11:
 
-```C++11
+```C++
 #include <iostream>
 
 auto fa = [] (auto x) {
