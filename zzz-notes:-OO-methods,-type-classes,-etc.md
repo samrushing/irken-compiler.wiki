@@ -16,7 +16,7 @@
 
 This is the cornerstone of OO style programming, whether Python dynamic Duck Typing, or C++/Java Class/Interface programming.
 
-We have two non-working in-progress examples in Irken. First the simple one:
+#### Non working simple existential type iteration
 
 ```scheme
 (include "lib/basis.scm")
@@ -92,7 +92,14 @@ Runtime Error, halting: "type error"
 
 ```
 
-Now that OO one:
+
+
+
+
+
+
+
+#### Seems to work, but has a method-table per instance
 
 ```scheme
 ;; implement the polymorphic shapes example from
