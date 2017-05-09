@@ -35,7 +35,7 @@ Both languages:
 
 Let's start with an example both languages handle somewhat similarly, Type-Inferenced Structural Typing over Parametrics. Whew, that was a mouthful. That means, both languages can parametrically instantiate functions in an expression, to the types in the expression, without type declarations, and match field access 'structurally' over those types (without a conforming super type). 
 
-Let's look at the Irken code:
+Let's look at the Irken code. What this does is define a structure with fields (a b c), and calls structurally parametric functions which individually access those fields. 
 
 ```scheme
 (include "lib/basis.scm")
@@ -57,11 +57,12 @@ Let's look at the Irken code:
        x
     ))
 
-(fc (fb (fa {a="1" b="2" c="3"})))
-;; prints "123"
+(fc (fb (fa {a="1" b="2" c="3"})))  ;; prints "123"
+(fc {c="4"}) ;; prints "4"
+
 ```
 
-And now C++11:
+C++11 can do the same trick, using `auto` and template functions. 
 
 ```C++
 #include <iostream>
@@ -88,17 +89,5 @@ int main(int argc, char **argv) {
   struct G { int c; };
   fc(G({3}));
 }
-
-Note the structs are declared inline to main. It will error correctly if you try to use "G" with fa and fb:
-
-test_auto.cc:4:18: error: no member named 'a' in 'G'
-  std::cout << x.a;
-               ~ ^
-test_auto.cc:23:11: note: in instantiation of function template specialization '(anonymous class)::operator()<G>'
-      requested here
-  fc(fb(fa(G({3}))));
-          ^
-test_auto.cc:9:18: error: no member named 'b' in 'G'
-  std::cout << x.b;
 ```
 
