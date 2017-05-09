@@ -4,6 +4,8 @@
 
 This is the cornerstone of OO style programming, whether Python dynamic Duck Typing, or C++/Java Class/Interface programming.
 
+For this to scale reasonably, we need a method-table per-class, not per instance.
+
 #### Non working simple existential type iteration
 
 ```scheme
