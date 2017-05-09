@@ -104,7 +104,7 @@ As you can see, no matter what type of object you call `fmap()` on, you get back
 
 * show example Functor / fmap() in Irken
 * Compile-Time Parametrics vs Runtime Row Polymorphism 
-  * [Existential vs Universally Quantified Types in Haskell](http://stackoverflow.com/questions/14299638/existential-vs-universally-quantified-types-in-haskell)
+  * [Existentially Quantified Types in Haskell](https://en.wikibooks.org/wiki/Haskell/Existentially_quantified_types)
 
 
 ### References
