@@ -31,3 +31,5 @@ The LLVM backend is able to self-compile, but there is much work left to be done
 The VM/bytecode backend runs about 3-4 times slower than the others, but compile times are much faster.  The current plan is to implement features like profiling, heap profiling, debugger, etc. in the VM rather than trying to support those things in all 3 backends.
 
 The compiler now ships with a bytecode bootstrap image rather than a pre-compiled C bootstrap.
+
+If you made it this far, you might be interested in reading some of the entries on my blog, http://alien.nightmare.com/.
