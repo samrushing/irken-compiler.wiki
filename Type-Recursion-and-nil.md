@@ -1,4 +1,4 @@
-In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not automatically allowed to be NULL. As a result, accidental runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
+In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not automatically allowed to be nil or NULL. As a result, accidental runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
 
 ```scheme
 (datatype maybe 'a  
