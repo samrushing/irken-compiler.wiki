@@ -109,7 +109,10 @@ TODO: show example Functor / fmap() in Irken
 * [Structural vs Nominal Typing](https://medium.com/@thejameskyle/type-systems-structural-vs-nominal-typing-explained-56511dd969f4)
 * [Why Not Use Structural Subtyping](http://whiley.org/2010/12/13/why-not-use-structural-subtyping/)
 * [Theory of Row Polymorphism slides from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf)
+* Other Row Polymorphic Languages include [PureScript](http://www.purescript.org/), [Roy](http://roy.brianmckenna.org/), and MLPolyR.
 
-Other Row Polymorphic Languages include [PureScript](http://www.purescript.org/), [Roy](http://roy.brianmckenna.org/), and MLPolyR.
+
+* Compile-Time Parametrics vs Runtime Row Polymorphism 
+  * [Existential vs Universally Quantified Types in Haskell](http://stackoverflow.com/questions/14299638/existential-vs-universally-quantified-types-in-haskell)
 
 
