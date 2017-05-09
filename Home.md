@@ -6,12 +6,12 @@ If you prefer to jump right to the action, skip to the [[Simple Code Examples]]
 
 We think Irken is cool because:
 
-* **type-declarations are not required** -- like in Python, Ruby, Javascript, or Clojure
-* **type errors are reported at compile time**  -- like in Haskell, Java, C#, or C++
-* **objects are compatible because of their structure** -- like OCaml or Google Go
-* **null values are not allowed** -- like in Haskell, ML, OCaml, or Rust
-* it has **exhaustive pattern matching** -- like Haskell, ML, OCaml, or Rust
-* it uses **heap allocated stack frames** -- like Scheme, Google Go, or Stackless Python
+* **type-declarations are not required** -- like in Python, Ruby, Javascript, Clojure
+* **type errors are reported at compile time**  -- like in Haskell, Java, C#, C++
+* **objects are compatible because of their structure** -- like OCaml, Google Go
+* **null values are not allowed** -- like in Haskell, ML, OCaml, Rust
+* it has **exhaustive pattern matching** -- like Haskell, ML, OCaml, Rust
+* it uses **heap allocated stack frames** -- like Scheme, Google Go, Stackless Python
 
 The compiler and libraries are distributed under a simplified BSD License.
 
