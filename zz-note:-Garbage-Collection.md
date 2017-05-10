@@ -1,6 +1,6 @@
 The current Irken garbage collector is a very simple Cheney two-space copying collector. It consists of 153 lines of C. 
 
-A simple optimization is to allocate large individual data-object with no pointers, such as large buffers or vectors, outside the GC heap. (See [CLR large object heap](http://stackoverflow.com/questions/8951836/why-large-object-heap-and-why-do-we-care))
+A simple optimization is to allocate large individual data-objects with no pointers, such as large buffers or vectors, outside the GC heap. (See [CLR large object heap](http://stackoverflow.com/questions/8951836/why-large-object-heap-and-why-do-we-care))
 
 The next step is a generational collector. 
 
