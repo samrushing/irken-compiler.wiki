@@ -36,6 +36,44 @@ Both languages:
 * C++11 has a module and namespacing system, while Irken does not
 * C++11 vtable virtual method dispatch is always optimal, while Irken's Row Polymorphism can require an extra indirection
 
+## Irken has no NULL pointer exceptions
+
+Like Rust, Irken does not allow `NULL` pointers. Instead, values which may not be present are represented by an explicit Option Variant Datatype. In Irken, variants must be unfolded using [[pattern matching]], which exhaustively checks to make sure you handle all the cases. When the unfold of types is explicit, it is known as having isorecursive datatypes and is the source of Irken's safety from NULL pointer exceptions. Of course if for some reason you _like_ NULL pointer exceptions, you can always make a function that unwraps and raises one if `:no`.
+
+```scheme
+(datatype maybe   ;; Irken's option type
+ (:yes 'a)
+ (:no))
+
+(define (do_something x)
+   (match x with
+     (:yes a) -> (something_with a)   ;; the pattern match binds 'a' to the value in the matching data
+     (:no) -> (something_because_x_was_missing)
+     ;; it is an error to omit the "no" case
+   ))
+```
+
+## Irken has Pattern Matching
+
+We already saw an example of pattern matching in handling our maybe type above. However, it can do more. For example, it can match on specific literal values. In this case as well, the compiler will report an `incomplete match` error if there are any unhandled cases. Also, functions may be written in dense pattern matching form, where their arguments are implicitly present in the pattern arguments. An underscore (`_`) is used for elements whose value we don't care about and don't want to bind. For example:
+
+```scheme
+
+;; normal "match" form...
+(define (if_a_then_b_else_c a b c)
+  (match a b c with
+    #t b _ -> b
+    #f _ c -> c
+  )
+)
+
+;; dense pattern matching...
+(define if_a_then_b_else_c  
+    #t b _ -> b
+    #f _ c -> c 
+)
+```
+
 ## Type Inferenced Structural Typing over Parametrics
 
 Let's start with an example both languages handle somewhat similarly, Type-Inferenced Structural Typing over Parametrics. Whew, that was a mouthful. That means, both languages can parametrically instantiate functions in an expression, to the types in the expression, without type declarations, and match field access 'structurally' over those types (without a conforming super type). 
@@ -95,44 +133,6 @@ int main(int argc, char **argv) {
   fc(G({3}));
 }
 ```
-
-## Irken has no NULL pointer exceptions
-
-Like Rust, Irken does not allow NULL pointers. Instead, values which may not be present are represented by an explicit Option Variant Datatype. In Irken, variants must be unfolded using [[pattern matching]], which exhaustively checks to make sure you handle all the cases. When the unfold of types is explicit, it is known as having isorecursive datatypes and is the source of Irken's safety from NULL pointer exceptions. Of course if for some reason you _like_ NULL pointer exceptions, you can always make a function that unwraps and raises one if `:no`.
-
-```scheme
-(datatype maybe   ;; Irken's option type
- (:yes 'a)
- (:no))
-
-(define (do_something x)
-   (match x with
-     (:yes a) -> (something_with a)   ;; the pattern match binds 'a' to the value in the matching data
-     (:no) -> (something_because_x_was_missing)
-     ;; it is an error to omit the "no" case
-   ))
-```
-
-## Irken has Pattern Matching
-
-We already saw an example of pattern matching in handling our maybe type above. However, it can do more. For example, it can match on specific literal values, again assuring there are no unhandled cases. Also, functions may be written in dense pattern matching form, where their arguments are implicitly present in the pattern arguments. An underscore (`_`) is used for elements whose value we don't care about and don't want to bind. For example:
-
-```scheme
-
-(define (if_a_then_b_else_c a b c)
-  (match a b c with
-    #t b _ -> b
-    #f _ c -> c
-  )
-)
-
-;; also may be written...
-(define if_a_then_b_else_c  
-    #t b _ -> b
-    #f _ c -> c 
-)
-```
-
 
 ### TODO:
 
