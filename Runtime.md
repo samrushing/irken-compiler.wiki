@@ -10,7 +10,7 @@ Integers are tagged with a single bit, the least significant. This allows the ru
 
 ### Other immediate types
 
-Characters, `#t`, `#f`, `#u` (i.e. undefined, void), `nil`, enum types, etc... are all represented with the second bit set and lowest bit cleared (i.e., multiples of 2, but not 4). A datatype declaration with an empty variant constructor is also represented from this code space. This allows all these values to be stored in a single word, and thus in a register.
+Characters, Booleans(`#t`, `#f`), Undefined (`#u`) `list:nil`, variant types, etc... are all represented with the second bit set and lowest bit cleared (i.e., multiples of 2, but not 4). A datatype declaration with an empty variant constructor is also represented from this code space. This allows all these values to be stored in a single word, and thus in a register.
 
 ### Pointer Types
 
