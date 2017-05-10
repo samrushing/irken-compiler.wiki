@@ -7,6 +7,8 @@ The next step is a generational collector.
 * [C4: The Continuously Concurrent Compacting Collector](http://www.azulsystems.com/sites/default/files/images/c4_paper_acm.pdf)
 
 
-### Other Papers
+
+
+### Other Notes
 
 * [a collection of gc papers](http://www.cs.ucsb.edu/~ckrintz/racelab/gc/papers/)
