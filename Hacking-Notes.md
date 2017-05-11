@@ -14,3 +14,4 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 #### On Scheme
 
 * [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
+* [Shenlanguage](https://realworldocaml.org/v1/en/html/imperative-programming-1.html#the-value-restriction)
