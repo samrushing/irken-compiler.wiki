@@ -14,10 +14,10 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 Three possible options for debugging:
 
 1. Add debugging support to the VM, teach the compiler to output debugging symbols for bytecode
-2. adding [#line directives](https://gcc.gnu.org/onlinedocs/cpp/Line-Control.html) to the C output (does clang also transfer these to the debug info like gdb?)
-3. add an LLVM backend, using LLVMs debugging directives
+2. adding [#line directives](https://gcc.gnu.org/onlinedocs/cpp/Line-Control.html) to the C output
+3. add an LLVM backend, using [LLVMs debugging directives](http://llvm.org/docs/SourceLevelDebugging.html#llvm-dbg-declare)
 
-For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. This means it won't be able to properly report Irken's stack. It might be possible to overcome this with a frontend over gdb. 
+For 2/3, gdb can be extended to support language specific commands. See [Google Go GDB extensions](https://golang.org/doc/gdb#Go_Extensions)
 
 
 * [DWARF debugger symbol table format](https://en.wikipedia.org/wiki/DWARF)
