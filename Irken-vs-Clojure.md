@@ -110,36 +110,8 @@ If the structure of this data is static and won't change during the program, the
 (my_function my_data)
 ```
 
-We can also define a static data-structure we expect, and parse JSON data into this structure. Then work with the structure with static type checking.
 
-```scheme
-;; Irken
-(typealias json_structure {pretty=bool eggplant=(list int)})
+#### TODO:
 
-;; given json_string = { "pretty": true, "eggplant" : [ 1,2,3] }
-
-(json-fill-record json_string json_structure) 
-   ;; -> runtime error if it doesn't match structure
-```
-
-If, however, the structure of the data is truly dynamic, such as if this is the result of parsing an arbitrary JSON blob, then the different possible types need to be explicit. For example, our JSON library would define an 'atom' type for the possible types of json values, and after parsing our JSON, it would return a tree of atoms:
-
-```scheme
-;; Irken
-(datatype atom
-    (:list (list 'a))
-    (:string string)
-    (:number float)
-    (:dict hashmap)
-    (:bool bool)
-)
-;; once we json parse our data, it would have the following structure
-;;
-;; (atom:hashmap 
-;;   (hashmap 
-;;      :pretty   (atom:bool true) 
-;;      :eggplant (atom:list (list (atom:number 1) (atom:number 2) (atom:number 3)))))
-```
-
-This resulting data-structure contains the dynamic type information that Clojure's data-structures always carry.
+* add examples similar to [Clojure JSON](https://github.com/dakrone/cheshire)
 
