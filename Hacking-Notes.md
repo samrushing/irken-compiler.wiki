@@ -9,7 +9,25 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: self brain surgery]]
 * [[zz-note: Garbage Collection]]
 
+### Debugger Support
 
+Three options for debugging:
+
+1. Add debugging support to the VM, teach the compiler to output debugging symbols for bytecode
+2. Add debugging directives to the C output
+3. add an LLVM backend, using LLVMs debugging directives
+
+For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. 
+
+
+* [DWARF debugger symbol table format](https://en.wikipedia.org/wiki/DWARF)
+* [VS Code example debugger](https://code.visualstudio.com/docs/extensions/example-debuggers)
+* [VS Code debugger protocol json schema](https://github.com/Microsoft/vscode-debugadapter-node/blob/master/debugProtocol.json)
+* [Source Level Debugging with LLVM](http://llvm.org/docs/SourceLevelDebugging.html)
+* [GDB/MI command interface](http://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI.html)
+
+* [Go and GDB](https://golang.org/doc/gdb)
+* 
 
 #### On Scheme
 
