@@ -122,7 +122,7 @@ We can also define a static data-structure we expect, and parse JSON data into t
    ;; -> runtime error if it doesn't match structure
 ```
 
-If, however, the structure of the data is truly dynamic, such as if this is the result of parsing an arbitrary JSON blob, then we need to make a data-structure which makes the different possible types explicit. For example, by defining an 'atom' type for the type of a json value, and then making a tree of atoms:
+If, however, the structure of the data is truly dynamic, such as if this is the result of parsing an arbitrary JSON blob, then the different possible types need to be explicit. For example, our JSON library would define an 'atom' type for the possible types of json values, and after parsing our JSON, it would return a tree of atoms:
 
 ```scheme
 ;; Irken
