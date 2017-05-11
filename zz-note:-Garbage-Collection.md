@@ -15,7 +15,8 @@ One option is a generational collector known as Beltway. It's a flexible model f
 Another option is to use a __concurrent__ collector. [Google Go has gone this route](https://blog.golang.org/go15gc) and is having great success -- with pause times under 10ms even on 20GB heaps. They are using a fairly simple early concurrent design, from 1978. This effectively gives up GC throughput for lower latency, which is a reasonable choice to make in a world of huge heaps and lots of cores. One of the biggest drawbacks of this approach is that it also requires at least 100% memory overhead, for a huge copy-to space. 
 
 * [On-the-Fly Garbage Collection: An Exercise in Cooperation, Dijkstra, 1978](http://lamport.azurewebsites.net/pubs/garbage.pdf)
-#### C4
+
+#### C4 : The Continuously Concurrent Compacting Collector
 
 The state of the art in pauseless concurrent collectors is C4. 
 
