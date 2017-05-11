@@ -11,3 +11,15 @@ Here's one way to do it:
 1. cd ..
 1. $ /usr/local/bin/clang -Itmphead/ self/compile.c -o self/compile.new
 
+Using the VM
+------------
+
+Now that there's a VM, self-neurosurgery can be done a little more safely by switching between the C and bytecode compilers.  (Unless you're messing with the runtime, if so see the above).
+
+```shell
+$ self/compile self/compile.scm -b
+$ vm/irkvm self/compile.byc self/compile.scm -b
+```
+You can continue to make 'dangerous' changes to the bytecode-compiled compiler, and then when you're feeling lucky, compile to C.
+
+Also note that the Makefile target 'make safe' is careful to keep the last ten copies of the C binary.
