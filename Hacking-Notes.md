@@ -29,7 +29,11 @@ For 2/3, gdb can be extended to support language specific commands. See [Google 
 * [Go and GDB](https://golang.org/doc/gdb)
 
 
-### V8, EcmaScript 6, and TCO
+### JIT VMs with Tail Call Optimization
+
+CLR supports Tail Call Optimization.
+
+LuaJIT supports Tail Call Optimization.
 
 EcmaScript 6 requires proper tail call optimization. When [TCO is implemented in Google V8](https://bugs.chromium.org/p/v8/issues/detail?id=457), it could be an interesting backend target, because of its aggressive JIT, and support for [Source Map](https://docs.google.com/document/d/1U1RGAehQwRypUTovF1KRlpiOFze0b-_2gc6fAH0KY0k/edit), which is like debugging symbols for javascript transpilers.
 
