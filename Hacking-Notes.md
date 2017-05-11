@@ -11,11 +11,11 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 
 ### Debugger Support
 
-Three options for debugging:
+Three possible options for debugging:
 
 1. Add debugging support to the VM, teach the compiler to output debugging symbols for bytecode
-2. Add debugging directives to the C output
-3. add an LLVM backend, using LLVMs debugging directives
+2. add an LLVM backend, using LLVMs debugging directives
+3. ?? Does adding #line directives to the C output end up in the debug symbol table??
 
 For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. This means it won't be able to properly report Irken's stack. It might be possible to overcome this with a frontend over gdb. 
 
@@ -29,9 +29,9 @@ For 2/3, gdb can be extended to support additional language specific commands. H
 * [Go and GDB](https://golang.org/doc/gdb)
 
 
-### EcmaScript 6 and TCO
+### V8, EcmaScript 6, and TCO
 
-EcmaScript 6 requires proper tail call optimization. When this is implemented in Google V8, it could be an interesting backend target, because of its aggressive JIT.
+EcmaScript 6 requires proper tail call optimization. When [TCO is implemented in Google V8](https://bugs.chromium.org/p/v8/issues/detail?id=457), it could be an interesting backend target, because of its aggressive JIT, and support for [Source Map](https://docs.google.com/document/d/1U1RGAehQwRypUTovF1KRlpiOFze0b-_2gc6fAH0KY0k/edit), which is like debugging symbols for javascript transpilers.
 
 * [EcmaScript 6 compatibility chart](https://kangax.github.io/compat-table/es6/)
 
