@@ -25,7 +25,7 @@ C4 is a collector available in the commercial Azul Zing JVM. One advantage of C4
 * [C4: The Continuously Concurrent Compacting Collector](http://www.azulsystems.com/sites/default/files/images/c4_paper_acm.pdf) 2011
   * [The Pauseless GC Algorithm](https://www.usenix.org/legacy/events/vee05/full_papers/p46-click.pdf)
   * note: the C4 paper discusses linux MMU kernel extensions, but their current product uses a different strategy which runs on regular kernels
-
+* [Azul Zing JVM](https://www.azul.com/products/zing/) - a commercial JVM with C4
 
 ### Other Notes
 
