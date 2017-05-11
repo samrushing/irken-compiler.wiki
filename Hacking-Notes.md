@@ -8,3 +8,9 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz note: memory size]]
 * [[zz-note: self brain surgery]]
 * [[zz-note: Garbage Collection]]
+
+
+
+#### On Scheme
+
+* [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
