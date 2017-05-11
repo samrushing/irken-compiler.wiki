@@ -25,7 +25,7 @@ Both languages:
 * Irken is statically type-checked at compile time, while Clojure is dynamically typed
 * Irken is compiled to native code or run on it's own VM, while Clojure runs on the JVM
 * Irken supports first-class continuations, while Clojure and the JVM do not
-* Irken code natively supports lightweight threading, while Clojure has [core.async](https://github.com/clojure/core.async) to explicitly convert some code into CPS form (like C# async)
+* Irken supports lightweight threading, while Clojure has [core.async](https://github.com/clojure/core.async) to explicitly convert some code into continuation passing form (like C# async)
 * Irken supports pattern matching with exhaustive checking, while Clojure does not
 * Irken does not allow null pointers, while Clojure has runtime null pointer exceptions
 * Clojure supports runtime type casts, while Irken does not (it uses [[Row Polymorphism]] instead)
