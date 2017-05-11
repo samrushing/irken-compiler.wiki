@@ -79,3 +79,64 @@ Both languages:
 (sum-up-with-recur (range 100000) 0)
 ```
 
+### Static vs Dynamic Typing
+
+Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, even without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static typechecking, and truly dynamic programs are a bit more explicit in Irken.
+
+Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
+
+```clojure
+;; Clojure
+[1 "two" 3]
+{:pretty true :eggplant [1 2 3]}
+```
+
+Irken's type system will not accept these data-structures exactly as expressed, because in Irken all datatypes are monomorphic. This means the list can't contain both int and string, and the hashmap can't be a map from symbol-to-bool and symbol-to-list at the same time. In order to properly express this data in Irken, we need to decide if it should be static or dynamic. 
+
+If the structure of this data is static and won't change during the program, then perhaps it should be expressed as an Irken record (which is like a C struct). By using a record, we will get type checking over all users of the data, and if any code tries to access a field which is not present, or not of the expected type, we will get a compiler error. For example:
+
+```scheme
+;; Irken
+(define my_data { pretty=true eggplant=(list 1 2 3) } )
+
+(define (my_function my_foo)
+   (begin 
+       my_data.pretty ;; -> bool : true
+       my_data.eggplant ;; -> list : (1 2 3)
+       my_data.foo   ;; compiler error
+  )
+)
+
+(my_function my_data)
+```
+
+We can also define a static data-structure we expect, and parse JSON data into this structure. Then work with the structure with static type checking.
+
+```scheme
+(typealias json_structure {pretty=bool eggplant=(list int)})
+
+;; given json_string = { "pretty": true, "eggplant" : [ 1,2,3] }
+
+(json-fill-record json_string json_structure) ;; -> runtime error if it doesn't match structure
+```
+
+If, however, the structure of the data is truly dynamic, such as if this is the result of parsing an arbitrary JSON blob, then we need to make a data-structure which makes the different possible types explicit. For example, by defining an 'atom' type for the type of a json value, and then making a tree of atoms:
+
+```scheme
+(datatype atom
+    (:list (list 'a))
+    (:string string)
+    (:number float)
+    (:dict hashmap)
+    (:bool bool)
+)
+;; once we json parse our data, it would have the following structure
+;;
+;; (atom:hashmap 
+;;   (hashmap 
+;;      :pretty   (atom:bool true) 
+;;      :eggplant (atom:list (list (atom:number 1) (atom:number 2) (atom:number 3)))))
+```
+
+
+
