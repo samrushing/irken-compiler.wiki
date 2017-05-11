@@ -1,6 +1,8 @@
 ### Type Inference
 
-Irken uses a constraint-based type inference algorithm, based directly on Chapter 10 of "Advanced Topics in Types and Programming Languages". An extended version of the chapter is available online. Currently, the type solver does not support subtyping (it uses equality where a subtype rule would apply), but this should be relatively easy to change when the time is right.
+Irken originally used a constraint-based type inference algorithm, based directly on Chapter 10 of "Advanced Topics in Types and Programming Languages". An extended version of the chapter is available online.
+
+It currently uses a simpler, classic Hindley-Milner solver, but the constraint-based algorithm may be brought back, since it is more flexible.
 
 ### References
 
