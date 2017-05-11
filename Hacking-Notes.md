@@ -28,6 +28,13 @@ For 2/3, gdb can be extended to support additional language specific commands. H
 
 * [Go and GDB](https://golang.org/doc/gdb)
 
+
+### EcmaScript 6 and TCO
+
+EcmaScript 6 requires proper tail call optimization. When this is implemented in Google V8, it could be an interesting backend target, because of its aggressive JIT.
+
+* [EcmaScript 6 compatibility chart](https://kangax.github.io/compat-table/es6/)
+
 ### On Scheme
 
 * [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
