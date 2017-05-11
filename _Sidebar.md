@@ -1,6 +1,7 @@
 [[Home]]<br>
 [[Simple Code Examples]]<br>
 [[Datatypes]]<br>
+...[[Immediates]]<br>
 ...[[Row Polymorphism]]<br>
 [[Pattern Matching]]<br>
 [[Macros]]<br>
