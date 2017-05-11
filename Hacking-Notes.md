@@ -14,8 +14,8 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 Three possible options for debugging:
 
 1. Add debugging support to the VM, teach the compiler to output debugging symbols for bytecode
-2. add an LLVM backend, using LLVMs debugging directives
-3. ?? Does adding #line directives to the C output end up in the debug symbol table??
+2. adding [#line directives](https://gcc.gnu.org/onlinedocs/cpp/Line-Control.html) to the C output (does clang also transfer these to the debug info like gdb?)
+3. add an LLVM backend, using LLVMs debugging directives
 
 For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. This means it won't be able to properly report Irken's stack. It might be possible to overcome this with a frontend over gdb. 
 
