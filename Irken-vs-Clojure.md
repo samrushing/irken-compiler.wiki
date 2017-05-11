@@ -81,7 +81,7 @@ Both languages:
 
 ### Static vs Dynamic Typing
 
-Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, even without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static typechecking, and truly dynamic programs are a bit more explicit in Irken.
+Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, often without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static type-checking; and truly dynamic programs are a bit more explicit in Irken.
 
 Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
 
@@ -141,5 +141,5 @@ If, however, the structure of the data is truly dynamic, such as if this is the 
 ;;      :eggplant (atom:list (list (atom:number 1) (atom:number 2) (atom:number 3)))))
 ```
 
-
+This resulting data-structure contains the dynamic type information that Clojure's data-structures always carry.
 
