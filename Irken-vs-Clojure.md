@@ -113,16 +113,19 @@ If the structure of this data is static and won't change during the program, the
 We can also define a static data-structure we expect, and parse JSON data into this structure. Then work with the structure with static type checking.
 
 ```scheme
+;; Irken
 (typealias json_structure {pretty=bool eggplant=(list int)})
 
 ;; given json_string = { "pretty": true, "eggplant" : [ 1,2,3] }
 
-(json-fill-record json_string json_structure) ;; -> runtime error if it doesn't match structure
+(json-fill-record json_string json_structure) 
+   ;; -> runtime error if it doesn't match structure
 ```
 
 If, however, the structure of the data is truly dynamic, such as if this is the result of parsing an arbitrary JSON blob, then we need to make a data-structure which makes the different possible types explicit. For example, by defining an 'atom' type for the type of a json value, and then making a tree of atoms:
 
 ```scheme
+;; Irken
 (datatype atom
     (:list (list 'a))
     (:string string)
