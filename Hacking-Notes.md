@@ -27,9 +27,8 @@ For 2/3, gdb can be extended to support additional language specific commands. H
 * [GDB/MI command interface](http://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI.html)
 
 * [Go and GDB](https://golang.org/doc/gdb)
-* 
 
-#### On Scheme
+### On Scheme
 
 * [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
 * [Shenlanguage](http://www.shenlanguage.org/) - an explicitly typed scheme variant
