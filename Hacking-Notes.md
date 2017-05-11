@@ -17,7 +17,7 @@ Three options for debugging:
 2. Add debugging directives to the C output
 3. add an LLVM backend, using LLVMs debugging directives
 
-For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. 
+For 2/3, gdb can be extended to support additional language specific commands. However, it won't understand or translate the continuation passing style well. This means it won't be able to properly report Irken's stack. It might be possible to overcome this with a frontend over gdb. 
 
 
 * [DWARF debugger symbol table format](https://en.wikipedia.org/wiki/DWARF)
