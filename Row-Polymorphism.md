@@ -116,6 +116,8 @@ As you can see, no matter what type of object you call `fmap()` on, you get back
 * [Why Not Use Structural Subtyping](http://whiley.org/2010/12/13/why-not-use-structural-subtyping/)
 * [Theory of Row Polymorphism slides from Neel Krishnaswami at CMU](http://www.cs.cmu.edu/~neelk/rows.pdf)
 * Other Row Polymorphic Languages include [PureScript](http://www.purescript.org/), [Roy](http://roy.brianmckenna.org/), and MLPolyR.
+* [Row Polymorphism in Ocaml](https://www.cl.cam.ac.uk/teaching/1415/L28/rows.pdf)
+
 
 
 
