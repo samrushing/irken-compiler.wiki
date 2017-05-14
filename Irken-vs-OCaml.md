@@ -15,7 +15,7 @@ Both languages:
 * Are Garbage Collected
 * Compile to native code
 * Have Global Type-Inference using Hindley-Milner extended with Row Polymorphism
-* Have Static and Polymorphic Variants
+* Have immutable Static and Polymorphic Variants
 * Have Compile time macro expansion
 * Have pattern matching
 * Have a functional programming bias, yet support imperative side effects
@@ -25,6 +25,7 @@ Both languages:
 * Irken uses a Scheme inspired syntax with a few postfix operators, while OCaml syntax is a functional currying syntax
 * Irken does not allow type specifications in as many places as OCaml does
 * Irken records are row polymorphic, while OCaml records are not (instead OCaml object methods are row polymorphic)
+* Irken records fields are mutable, while OCaml record fields are immutable unless specifically declared mutable
 * OCaml variant forms exist in a global namespace, while Irken variant forms must be qualified with their type
 * OCaml uses currying (int -> int -> int) , while Irken applications have n-arity (int int -> int)
 * OCaml has a partial revelation system called signatures, Irken does not
