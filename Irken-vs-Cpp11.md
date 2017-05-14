@@ -15,7 +15,7 @@ Both languages:
 * Can be compiled to native code
 * Support structural typing (though C++ has no polymorphic structural typing)
 * Support both functional and imperative programming
-* Support parametric types and parametric instantiation
+* Support parametric types 
 * Support type inference (though C++ is not global type inference)
 * Support [[Exceptions]]
 * Support compile time macro expansion 
@@ -35,6 +35,7 @@ Both languages:
 * C++11 has runtime dynamic casts, while Irken does not
 * C++11 has a module and namespacing system, while Irken does not
 * C++11 vtable virtual method dispatch is always optimal, while Irken's Row Polymorphism can require an extra indirection
+
 
 ## Irken has no NULL pointer exceptions
 
