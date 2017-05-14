@@ -19,6 +19,7 @@ Both languages:
 * Have Compile time macro expansion
 * Have pattern matching
 * Have a functional programming bias, yet support imperative side effects
+* Have [[Exceptions]]
 
 ### Differences
 
@@ -34,7 +35,7 @@ Both languages:
 * OCaml has an object mixin-style implementation inheritance system, Irken (currently) does not
 * OCaml has a REPL, while Irken (currently) does not
 
-### Variants
+### Static Variants
 
 ```ocaml
   type color_name = Black | Red | Green | Yellow | Blue | Magenta | Cyan | White 
@@ -60,7 +61,7 @@ Both languages:
 (list (color:RGB 250 70 70) (color:Basic (color_name:Green) (weight:Regular))
 ```
 
-#### Pattern Matching
+### Pattern Matching
 
 ```ocaml
 let host_info_to_string 
@@ -74,7 +75,7 @@ let host_info_to_string
 
 ```
 
-#### Records
+### Records
 
 OCaml Records are non-polymorphic. The `get_session_id` function below must be for a specific record type. If a type declaration is not supplied, OCaml picks the most recent record type with a matching field name. Two functions are required, as one function can't get the session id out of different types of records. (to get Row Polymorphism in OCaml, one must use OCaml objects)
 
@@ -109,3 +110,16 @@ In Irken, records are row-polymorphic. The type `{session_id=string ..}` means a
 (define get_session_id t -> t.session_id )  ;; function is ( {sesssion_id=string ...} -> string )
 ```
 
+### Polymorphic Variants
+
+Polymorphic variants are a bit like static variants, except they don't belong to a named type. For example, here we see polymorphic variants put into a list in OCaml:
+
+```ocaml
+[ `Int 3 ; `Float 4. ; `Not_a_number ]
+```
+
+Here is the same code in Irken:
+
+```scheme
+(list (:Int 3) (:Float 4.) (:Not_a_number))
+```
