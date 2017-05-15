@@ -34,7 +34,8 @@ Research that might one day make it into Irken.
 
 #### Garbage Collection
 
-* [Beltway: Getting Around Garbage Collection Gridlock](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.139.6002&rep=rep1&type=pdf)
+* Dijkstra, [On-the-fly Garbage Collection](http://lamport.azurewebsites.net/pubs/garbage.pdf), 1978
+* [Beltway: Getting Around Garbage Collection Gridlock](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.139.6002&rep=rep1&type=pdf), 
 * [C4: The Continuously Concurrent Compacting Collector](http://www.azulsystems.com/sites/default/files/images/c4_paper_acm.pdf)
 
 #### Type Inference 
