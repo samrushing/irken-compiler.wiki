@@ -26,7 +26,7 @@
          )
  )
 
-{ RED=int BLUE=string }  ;; open row type
+{ RED=int BLUE=string ... }  ;; open row type
 
 (type:pred 'rproduct (list 
        (type:pred 'rlabel (list 
