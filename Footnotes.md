@@ -30,9 +30,15 @@ The following books have the additional advantage of being available online for 
 
 Research that might one day make it into Irken.
 
+#### Garbage Collection
+
 * [Beltway: Getting Around Garbage Collection Gridlock](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.139.6002&rep=rep1&type=pdf)
 * [C4: The Continuously Concurrent Compacting Collector](http://www.azulsystems.com/sites/default/files/images/c4_paper_acm.pdf)
+
+#### Type Inference 
+
 * [Polymorphic Type Inference for Languages with Overloading and Subtyping](http://users.cis.fiu.edu/~smithg/papers/thesis91.pdf)
 * [Coercion as Homomorphism: Type Inference
 in a System with Subtyping and Overloading](http://uhra.herts.ac.uk/bitstream/handle/2299/6625/900920.pdf?sequence=1)
 * [Coercion and Type Inference](http://dl.acm.org/citation.cfm?id=800529)
+* [Type Reconstruction for Variable-Arity Procedures](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.40.3560&rep=rep1&type=pdf)
