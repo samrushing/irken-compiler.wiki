@@ -26,7 +26,9 @@ The following books have the additional advantage of being available online for 
 
 [XXX: I have a stack of 20 or so papers that should also be listed here]
 
-### Aspirational References
+***
+
+## Future Directions
 
 Research that might one day make it into Irken.
 
