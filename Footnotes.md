@@ -17,6 +17,7 @@ Other critical references:
 * Pierce, "[Types and Programming Languages](http://www.amazon.com/dp/0262162091)".
 * Pierce, "[Advanced Topics in Types and Programming Languages](http://www.amazon.com/dp/0262162288)".
 * Okasaki, "[Purely Functional Data Structures](http://www.amazon.com/dp/0521663504)".
+* Pottier, Rémy, [Chapter 10: The Essence of ML Type Inference](http://gallium.inria.fr/~fpottier/publis/emlti-final.pdf)
 
 The following books have the additional advantage of being available online for free. Many thanks to the authors!
 
