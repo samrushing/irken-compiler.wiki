@@ -41,6 +41,7 @@ Research that might one day make it into Irken.
 #### Type Inference 
 
 * Smith, [Polymorphic Type Inference for Languages with Overloading and Subtyping](http://users.cis.fiu.edu/~smithg/papers/thesis91.pdf), 1991
+  * is this the same as Type Classes? it sounds similar.
 * [Coercion as Homomorphism: Type Inference
 in a System with Subtyping and Overloading](http://uhra.herts.ac.uk/bitstream/handle/2299/6625/900920.pdf?sequence=1)
 * [Coercion and Type Inference](http://dl.acm.org/citation.cfm?id=800529)
