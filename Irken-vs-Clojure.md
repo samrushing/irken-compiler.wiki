@@ -39,14 +39,14 @@ Both languages:
 
 ## Some simple differences
 
-```scheme
-;; Irken
-(define (foo a b) (+ a b))
-```
-
 ```clojure
 ;; Clojure
 (defn foo [a b] (+ a b))
+```
+
+```scheme
+;; Irken
+(define (foo a b) (+ a b))
 ```
 
 
