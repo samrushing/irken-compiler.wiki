@@ -70,7 +70,7 @@ In Clojure, it is idiomatic to use vectors (or lists) as tuples. However, semant
 (sort < vec3d)            ;; Clojure allows, but it destroys our vector -> (2 3 4)
 ```
 
-In Irken, we represent tuples as a `variant`. A variant is a tagged set of values, created with the colon(:) constructor. These take the form `[datatype]:[variant]`. If a datatype name is present, the type is a static variant and must match the datatype definition. If the datatype is absent, the type is a polymorphic variant which has no declaration, but which must match the type of other occurrences of the same polymorphic variant _along the same code path_. Further, the variant name may be the empty name, as in `(: 1 2 3)`. Let's look at our code above in Irken:
+In Irken, we represent tuples as a `variant`. A variant is a tagged set of values, created with the colon(:) constructor. These take the form `[datatype]:[variant]`. If a datatype name is present, the type is a static variant and must match the datatype definition. If the datatype is absent, the type is a polymorphic variant which has no declaration, but which must match the type of other occurrences of the same polymorphic variant _along the same code path_. Further, the variant name may be the empty name, as in `(: 1 2 3)`. Let's look at our code in Irken:
 
 ```scheme
 ;; Irken
@@ -79,6 +79,17 @@ In Irken, we represent tuples as a `variant`. A variant is a tagged set of value
 (sort < list_of_numbers)         ;; makes sense  -> (1 2 22 34 109)
 (sort < vec3d)                   ;; compiler error 
 ```
+
+The emphasized flexibility _along the same code path_ is an important one. This allows polymorphic variants of the same name to be used in different places in the program, with different tuple types, without colliding. For example, the following code is entirely valid:
+
+```scheme
+;; Irken
+(match (: 1 2) with  (: a b) -> (do_with_int a b))   ;;   inferred as (: int int)
+(match (: "1") with  (: x)   -> (do_with_string x))  ;;   inferred as (: string)
+```
+
+Here are variants carry the empty name and different types. Because they are not used on the same code path, there is no type error.
+
 
 ### Tuple Destructuring
 
