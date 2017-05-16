@@ -11,21 +11,22 @@ In other words, Irken is very much still a research project, while C++11 has lot
 
 Both languages:
 
-* Are strong static typed
+* Are staticly typed, with parametric types
 * Can be compiled to native code
 * Support structural typing (though C++ has no polymorphic structural typing)
 * Support both functional and imperative programming
-* Support parametric types 
-* Support type inference (though C++ is not global type inference)
+* Support type inference (though Irken supports global type inference, while C++11 does not)
 * Support [[Exceptions]]
 * Support compile time macro expansion 
 
 #### Differences
 
 * Irken is a Scheme like s-expression language, C++11 is a C-like syntax
+* Irken is strongly typed (no implicit type conversions), C++11 supports implicit type conversions
 * Irken supports global type-inference, while C++11 supports inference over expressions and parametric functions
+* Irken is memory-safe and type-safe, C++11 is neither
 * Irken uses a tracing Garbage Collector for automatic memory management, while C++11 relies on manual memory management and reference counted smart pointers
-* Irken structural typing is runtime Row Polymorphic, while C++11 templates are compiled parametric not runtime polymorphic
+* Irken structural typing is runtime row-polymorphic, while C++11 template structural typing is compiled parametric 
 * Irken has built-in variants with exhaustive match, while C++11 relies on libraries like [boost::variant](http://www.boost.org/doc/libs/1_61_0/doc/html/variant.html)
 * Irken has pattern matching, while C++11 does not
 * Irken is stackless with stack frames in the heap, while C++11 uses a class C-stack, as a result..
@@ -34,8 +35,7 @@ Both languages:
 * C++11 has argument-type overloaded function dispatch, while Irken does not
 * C++11 has runtime dynamic casts, while Irken does not
 * C++11 has a module and namespacing system, while Irken does not
-* C++11 vtable virtual method dispatch is always optimal, while Irken's Row Polymorphism can require an extra indirection
-
+* C++11 runtime polymorphism uses subtyping and a vtable, while Irken's Row Polymorphism uses a hashed lookup table
 
 ## Irken has no NULL pointer exceptions
 
