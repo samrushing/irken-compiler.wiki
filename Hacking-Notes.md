@@ -9,6 +9,7 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: self brain surgery]]
 * [[zz-note: Garbage Collection]]
 * [[zz-note: inference predicate type args]]
+* [[zz-node: heterogeneous lists of maps]]
 
 ### Debugger Support
 
