@@ -42,7 +42,19 @@ Both languages:
 ```scheme
 ;; Irken
 (define (foo a b) (+ a b))
+```
 
+```clojure
+;; Clojure
+(defn foo [a b] (+ a b))
+```
+
+
+### Tail Recursion
+
+Irken supports automatic tail-recursion optimization. Any call in the tail position of a function is tail recursive. This allows mutual tail recursion.
+
+```scheme
 ;; automatic tail recursion
 (define (some-join coll result)
   (if (= 1 (length coll)) (format result (car coll))
@@ -58,13 +70,11 @@ Both languages:
     (first . rest) result -> (sum-up rest (+ result first)))
 (sum-up (range 100000) 0)   
 ;; --> 4999950000
-
 ```
 
-```clojure
-;; Clojure
-(defn foo [a b] (+ a b))
+Clojure is limited by running on the JVM, which does not support tail recursion. As a result, clojure has an explicit tail recursion construct called `recur`. This allows Clojure programs to achieve optimized tail-recursion for single function recursion only. It can not support TCO on mutual tail recursion.
 
+```clojure
 ;; explicit tail recursion
 (defn some-join [coll result]
         (if (= 1 (count coll)) (str result (first coll))
