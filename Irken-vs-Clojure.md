@@ -122,7 +122,7 @@ Another important capability of polymorphic variants, is their type only need to
 (match (: "1") with  (: x)   -> (do_with_string x))  ;;   inferred as (: string)
 ```
 
-Here our variants carry the empty name and different types. Because they are not used on the same code path, there is no type error. In most cases variant names help readability, but if those extra names bother your dynamic typing sensibilities, by all means, omit them. In most cases Irken can still typecheck your program.
+Here our variants carry the empty name and different types. Because they are not used on the same code path, there is no type error. In most cases variant names help readability, but if those extra names bother your dynamic typing sensibilities, by all means, omit them. Irken can still typecheck your program.
 
 ### Irken Records vs Clojure Maps
 
