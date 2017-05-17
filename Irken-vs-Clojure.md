@@ -64,7 +64,7 @@ In Clojure, like Lisp, tuples are represented as lists. However, the semantics o
 (1 2 3 4 5 2 3 4)      ;; a list of numbers
 ```
 
-In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may just be used ad-hoc. 
+In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. 
 
 ```scheme
 (:vec3d  x y z)              ;; a 3d vector tuple
@@ -168,7 +168,7 @@ Here is a simple Clojure macro, which both prints the value of an expression and
         'result))
 ```
 
-Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You just write the shape of the input form on the left, and the output form on the right. 
+Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You write the shape of the input form on the left, and the output form on the right. 
 
 ```clojure
 ;; Irken
