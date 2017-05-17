@@ -157,7 +157,7 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 
 Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting.
 
-Here is a simple Clojure macro, which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Many of the symbols need to be quoted, so creating the defmacro doesn't try to resolve them.
+Here is a simple Clojure macro, which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Because of the way Clojure macros are evaluted, we need to explicitly make `list`s for the output forms, and quote symbols we don't want defmacro to resolve.
 
 ```clojure
 ;; clojure
@@ -176,6 +176,29 @@ Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/bl
   (my-print expr) ->  (let ((result expr))
                         (printn result)
                          result))
+```
+
+Let's look at an example with multiple pattern cases. Here is an example of Clojure's `or` macro:
+
+```clojure
+;; Clojure
+(defmacro or
+  ([] nil)
+  ([x] x)
+  ([x & next]
+      `(let [or# ~x]
+         (if or# or# (or ~@next)))))
+```
+
+Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for hygenic alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `~@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Clojure requires syntax quoting the output expression with back-tick, while Irken does not.
+
+```scheme
+;; Irken
+(defmacro or
+   (or ()) -> '()
+   (or x)  -> x
+   (or x rest ...) -> (let (($or x))
+                        (if $or $or (or rest ...))))
 ```
 
 #### TODO:
