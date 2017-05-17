@@ -1,6 +1,15 @@
 Irken includes a simplified version of Scheme's `syntax-rules` macro facility. The main purpose of macros in Irken is for syntax extension, not for inlining of functions (the compiler already inlines aggressively).
 
 The macro facility is of the 'macro by example' variety. The syntax superficially resembles normal pattern matching in Irken, but it's important to remember that you are manipulating source code, before it gets to the compiler.
+
+In additional to normal pattern matching syntax, macros support a few additional forms:
+
+`...` attaches to the name before it in the source pattern, acting like a regex `*`. When placed in the output next to the same symbol, reproduces the set of matched values.
+
+`<literal>` in a source pattern requires matching that literal symbol, instead of creating a variable.
+
+`$symbol` in a pattern expression will alpha rename symbol throughout the macro to make it hygienic, so it does not collide with occurrences of the same symbol in the surrounding scope. 
+
 Here's the definition of the `and` special form (see "lib/derived.scm"):
 
 ```scheme
@@ -76,5 +85,37 @@ And the much cleaner table definition
     (9 'nine)
     )))
 ```
+
+### ...
+
+
+### <literals>
+
+```scheme
+
+
+```
+
+### $symbol hygiene
+
+```scheme
+;; local x shadows x outside the macro
+(defmacro ret-local-x
+  (ret-local-x)   -> (let ((x 1)) x))
+(let ((x 10))  (ret-local-x))    ;; --> 1
+
+;; local x renamed, returns x from containing closure
+(defmacro ret-global-x
+  (ret-global-x)   -> (let (($x 1)) x))
+(let ((x 10))  (ret-global-x))   ;; --> 10
+
+;; hygenic macro, x fully renamed, both local x and global x are visible
+(defmacro ret-hygenic
+  (ret-hygenic)   -> (let (($x 1)) (+ $x x)))
+(let ((x 10))  (ret-hygenic))   ;; --> 11
+
+
+```
+
 
 Next: [[Tail Recursion]]
