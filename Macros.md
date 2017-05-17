@@ -84,9 +84,9 @@ And the much cleaner table definition
     )))
 ```
 
-### \<literals\>
+### ... and \<literals\>
 
-If you wish for a macro to match against a literal symbol in the input, then you place it in the match surrounded with `<>`s, as in `<then>` and `<else>` in the following macro:
+If you wish for a macro to match against a literal symbol in the input, then you place it in the match surrounded with `<>`s, as in `<then>` and `<else>` in the following macro. Also note the use of both `body ...` and `body2 ...` to catch whatever is inside the provided lists.
 
 ```scheme
 (defmacro iff
