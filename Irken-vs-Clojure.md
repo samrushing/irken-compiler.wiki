@@ -72,35 +72,33 @@ In Irken, tuples and lists are represented by different data-structures. Lists a
 (list 1 2 3 4 5 2 3 4)       ;; a list of numbers
 ```
 
-### Static vs Dynamic Typing
+### Clojure Maps vs Irken Records
 
-Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, often without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static type-checking; and truly dynamic programs are a bit more explicit in Irken.
-
-Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
+Another way to represent aggregate data in Clojure is using Maps. Fields of a map are accessed by name, offering readability benefits for code. However, as Clojure is dynamic typed, attempts to access missing fields are not caught until runtime. This can make larger codebases fragile, and increase the number of tests you need to write and run to verify the code is working correctly after a change.
 
 ```clojure
 ;; Clojure
-[1 "two" 3]
-{:pretty true :eggplant [1 2 3]}
+(def my-data {:firstName "John" :lastName "Smith"} )
+(defn my-function [person]
+   (do
+       (:firstName person)    ;; -> "John"
+       (:last person)         ;; runtime error, missing :last in map
+   ))
+(my-function my-data)
 ```
 
-Irken's type system will not accept these data-structures exactly as expressed, because in Irken all datatypes are monomorphic. This means the list can't contain both int and string, and the hashmap can't be a map from symbol-to-bool and symbol-to-list at the same time. In order to properly express this data in Irken, we need to decide if it should be static or dynamic. 
-
-If the structure of this data is static and won't change during the program, then perhaps it should be expressed as an Irken record (which is like a C struct). By using a record, we will get type checking over all users of the data, and if any code tries to access a field which is not present, or not of the expected type, we will get a compiler error. For example:
+Irken `records` are a static typed data structure akin to a type-inferred C-struct. While they don't need to be explicitly declared, their structure is known at compile time, and allowing code to be typechecked. Also their in-memory representation is close to a C-struct 
 
 ```scheme
 ;; Irken
-(define my_data { pretty=true eggplant=(list 1 2 3) } )
+(define my-data { firstName="John" lastName="Smith" } )
 
-(define (my_function my_foo)
+(define (my-function person)
    (begin 
-       my_data.pretty ;; -> bool : true
-       my_data.eggplant ;; -> list : (1 2 3)
-       my_data.foo   ;; compiler error
-  )
-)
-
-(my_function my_data)
+       person.firstName ;; -> "John"
+       person.last      ;; compile time error, "last" is not a field in record
+   ))
+(my-function my-data)
 ```
 
 ### Clojure Metadata
