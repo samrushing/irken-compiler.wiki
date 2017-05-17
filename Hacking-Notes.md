@@ -53,6 +53,7 @@ Research that might one day make it into Irken.
 
 #### Type Inference 
 
+* [Polymorphism, Subtyping, and Type Inference in MLsub](http://www.cl.cam.ac.uk/~sd601/papers/mlsub-preprint.pdf)
 * Smith, [Polymorphic Type Inference for Languages with Overloading and Subtyping](http://users.cis.fiu.edu/~smithg/papers/thesis91.pdf), 1991
   * is this the same as Type Classes? it sounds similar.
 * [Coercion as Homomorphism: Type Inference
