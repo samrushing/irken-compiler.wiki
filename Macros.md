@@ -90,10 +90,18 @@ And the much cleaner table definition
 
 
 ### <literals>
+If you wish for a macro to match against a literal symbol in the input, then you place it in the match surrounded with `<>`s, as in `<then>` and `<else>` in the following macro:
 
 ```scheme
+(defmacro iff
+   (iff expr <then> (body ...) <else> (body2 ...) ) ->
+     (match expr with
+        #t -> (begin body  ...)
+        #f -> (begin body2 ...)
+     )
+   )
 
-
+(iff #t then (1) else (2))
 ```
 
 ### $symbol hygiene
