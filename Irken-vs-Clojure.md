@@ -100,18 +100,6 @@ Irken `records` are a static typed data structure akin to a type-inferred C-stru
    ))
 (my-function my-data)
 ```
-
-### Clojure Metadata
-
-Clojure has a really great facility for attaching metadata to symbols and collections. One way this is used is docstrings. For example:
-
-```clojure
-(def ^{:doc "Number of executions required"
-       :dynamic true} *sample-count* 60)
-```
-
-Irken currently has no such facility.
-
 ### Tail Recursion
 
 Irken supports automatic tail-recursion optimization. Any call in the tail position of a function is tail recursive. This allows mutual tail recursion.
@@ -200,6 +188,18 @@ Below we see the same macro in Irken. It's easy to see the similarities, but it'
 ```
 
 For more detail, see Irken's [[macros]] documentation.
+
+### Clojure Metadata
+
+Clojure has a really great facility for attaching metadata to symbols and collections. One way this is used is docstrings. For example:
+
+```clojure
+(def ^{:doc "Number of executions required"
+       :dynamic true} *sample-count* 60)
+```
+
+Irken currently has no such facility.
+
 
 #### TODO:
 
