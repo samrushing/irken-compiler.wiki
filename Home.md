@@ -57,3 +57,5 @@ Next: [[Simple Code Examples]]
 * [Scheme on Wikipedia](https://en.wikipedia.org/wiki/Scheme_(programming_language))
 * [R6RS - Revised 6 Report on the Algorithmic Language Scheme](http://www.r6rs.org/)
 * [Racket PLAI Typed](https://www.eecs.northwestern.edu/~robby/courses/321-2011-winter/plai-typed/) - another type-inference based scheme variant
+* [Shenlanguage](http://www.shenlanguage.org/) - an explicitly typed scheme variant
+
