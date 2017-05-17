@@ -67,9 +67,32 @@ In Clojure, like Lisp, tuples are represented as lists. However, the semantics o
 In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. Here we will consider only polymorphic variants, since they are closer to programming in Clojure. For more information about type declarations, see [[Datatypes]].
 
 ```scheme
-(:vec3d  x y z)              ;; a 3d vector tuple
-(:user   username password)  ;; a user tuple
+(:vec3d  x y z)              ;; a variant tagged :vec3d
+(:user   username password)  ;; a variant tagged :user
 (list 1 2 3 4 5 2 3 4)       ;; a list of numbers
+```
+
+Irken variants get their safety from type-inference and exhaustive pattern matching, which assures the type of a polymorphic variant is always the same _along the same code path_. 
+
+### Pattern Matching
+
+In Clojure we might destructure and print a 3d vector using pattern matching. We can call this function with any arguments, and only at runtime will we be given an error if it receives an argument which isn't a three tuple of floats. 
+
+```clojure
+(def vec3d [3 2 4])
+(defn print-vec3d [vec3d]
+   (match [vec3d]
+      [x y z] (print "(%f,%f,%f)\n" x y z)))
+(print-vec3d vec3d)
+```
+
+In Irken, pattern matching is type-inferred and statically checked at compile time. If the shape of our pattern match isn't the same as the shape of our data, it's a compile time error. If we somehow hand a different type of variant to this function, it's a compile time error.
+
+```scheme
+(define vec3d (:vec3d 3 2 4))
+(define print-vec3d 
+  (:vec3d x y z) -> (printf "(" (float x) "," (float y) "," (float z) ")\n"))
+(print-vec3d vec3d)
 ```
 
 ### Clojure Maps vs Irken Records
