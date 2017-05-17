@@ -84,9 +84,6 @@ And the much cleaner table definition
     )))
 ```
 
-### ...
-
-
 ### \<literals\>
 
 If you wish for a macro to match against a literal symbol in the input, then you place it in the match surrounded with `<>`s, as in `<then>` and `<else>` in the following macro:
