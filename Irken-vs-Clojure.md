@@ -178,7 +178,7 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 
 ### Macros
 
-Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting.
+Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting. Clojure `defmacro` is based on Lisp macros or Scheme `syntax-case`, which run code at compile time, while Irken `defmacro` is based on scheme `syntax-rules` which perform pattern based substitutions at compile time.
 
 Here is a simple Clojure macro, which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Because of the way Clojure macros are evaluted, we need to explicitly make `list`s for the output forms, and quote symbols we don't want defmacro to resolve.
 
