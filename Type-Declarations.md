@@ -25,5 +25,6 @@ Here are some other type examples:
 (:vec int string)             ;; a polymorphic variant with an int and string
 color                         ;; a static variant type
 |a=int|                       ;; a polymorphic variant row matching (:a int)
-|a=int b=(int string)|        ;; a polymorphic variant row matching either (:a int) or (:b int string)
+|a=int b=(int string)|        ;; a polymorphic variant row matching either (:a int) 
+                              ;;         or (:b int string)
 ```
