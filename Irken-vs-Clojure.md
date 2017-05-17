@@ -97,7 +97,7 @@ In Irken, pattern matching is type-inferred and statically checked at compile ti
 (print-vec (:vec3d 2 1))    ;; compile time error
 ```
 
-We might intend to use 2d vectors as well, in which case we can name them with their own variant-name, and extend our pattern match:
+We might intend to use 2d vectors as well, in which case we can name them with their own variant type, and extend our pattern match:
 
 ```scheme
 ;; Irken
