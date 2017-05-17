@@ -63,3 +63,7 @@ in a System with Subtyping and Overloading](http://uhra.herts.ac.uk/bitstream/ha
 #### Syntax
 
 * [Macros that Compose](http://okmij.org/ftp/Scheme/Macros-talk.pdf)
+
+#### Fun References
+
+* [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
