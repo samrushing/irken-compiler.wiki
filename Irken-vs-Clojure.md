@@ -224,7 +224,7 @@ Below we see the same macro in Irken. It's easy to see the similarities, but it'
                         (if $or $or (or rest ...))))
 ```
 
-For more detail, see Irken's [[macros]] documentation.
+For more detail, see Irken's [[macro|macros]] documentation.
 
 ### Clojure Metadata
 
