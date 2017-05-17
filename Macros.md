@@ -4,11 +4,9 @@ The macro facility is of the 'macro by example' variety. The syntax superficiall
 
 In additional to normal pattern matching syntax, macros support a few additional forms:
 
-`...` attaches to the name before it in the source pattern, acting like a regex `*`. When placed in the output next to the same symbol, reproduces the set of matched values.
-
-`<literal>` in a source pattern requires matching that literal symbol, instead of creating a variable.
-
-`$symbol` in a pattern expression will alpha rename symbol throughout the macro to make it hygienic, so it does not collide with occurrences of the same symbol in the surrounding scope. 
+* `...` attaches to the name before it in the source pattern, acting like a regex `*`. When placed in the output next to the same symbol, reproduces the set of matched values.
+* `<literal>` in a source pattern requires matching that literal symbol, instead of creating a variable.
+* `$symbol` in a pattern expression will alpha rename symbol throughout the macro to make it hygienic, so it does not collide with occurrences of the same symbol in the surrounding scope. 
 
 Here's the definition of the `and` special form (see "lib/derived.scm"):
 
