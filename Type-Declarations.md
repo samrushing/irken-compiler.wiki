@@ -1,4 +1,4 @@
-Type declarations are optional in Irken. Currently they are allowed only on define forms.
+Type declarations are optional in Irken. Currently they are allowed only on `define` forms.
 
 Here is an example of a function which takes two parameters of type `int`, and returns a `string`.
 
@@ -18,8 +18,10 @@ If you wish to return multiple arguments you can use a variant. Here we use a po
 Here are some other type examples:
 
 ```scheme
-{a=int b=string ...}          ;; an open record, matches any record with an integer "a" field and string "b" field
-{a=int b=string}              ;; a closed record, matches any record with exactly an a and b field
+{a=int b=string ...}          ;; an open record, matches any record with an integer "a"
+                              ;;         field and string "b" field
+{a=int b=string}              ;; a closed record, matches any record with exactly an a
+                              ;;         and b field
 (:vec int string)             ;; a polymorphic variant with an int and string
 color                         ;; a static variant type
 |a=int|                       ;; a polymorphic variant row matching (:a int)
