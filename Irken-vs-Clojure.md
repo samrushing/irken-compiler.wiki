@@ -213,7 +213,7 @@ Let's look at an example with multiple pattern cases. Here is an example of Cloj
          (if or# or# (or ~@next)))))
 ```
 
-Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for hygenic alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `~@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Clojure requires syntax quoting the output expression with back-tick, while Irken does not.
+Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for hygenic alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Clojure requires syntax quoting the output expression with back-tick `\``, and then un-quoting variables with tilde `~`, while Irken does not.
 
 ```clojure
 ;; Irken
