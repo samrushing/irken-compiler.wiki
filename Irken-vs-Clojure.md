@@ -72,6 +72,47 @@ In Irken, tuples and lists are represented by different data-structures. Lists a
 (list 1 2 3 4 5 2 3 4)       ;; a list of numbers
 ```
 
+### Static vs Dynamic Typing
+
+Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, often without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static type-checking; and truly dynamic programs are a bit more explicit in Irken.
+
+Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
+
+```clojure
+;; Clojure
+[1 "two" 3]
+{:pretty true :eggplant [1 2 3]}
+```
+
+Irken's type system will not accept these data-structures exactly as expressed, because in Irken all datatypes are monomorphic. This means the list can't contain both int and string, and the hashmap can't be a map from symbol-to-bool and symbol-to-list at the same time. In order to properly express this data in Irken, we need to decide if it should be static or dynamic. 
+
+If the structure of this data is static and won't change during the program, then perhaps it should be expressed as an Irken record (which is like a C struct). By using a record, we will get type checking over all users of the data, and if any code tries to access a field which is not present, or not of the expected type, we will get a compiler error. For example:
+
+```scheme
+;; Irken
+(define my_data { pretty=true eggplant=(list 1 2 3) } )
+
+(define (my_function my_foo)
+   (begin 
+       my_data.pretty ;; -> bool : true
+       my_data.eggplant ;; -> list : (1 2 3)
+       my_data.foo   ;; compiler error
+  )
+)
+
+(my_function my_data)
+```
+
+### Clojure Metadata
+
+Clojure has a really great facility for attaching metadata to symbols and collections. One way this is used is docstrings. For example:
+
+```clojure
+(def ^{:doc "Number of executions required"
+       :dynamic true} *sample-count* 60)
+```
+
+Irken currently has no such facility.
 
 ### Tail Recursion
 
@@ -112,36 +153,6 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 (sum-up-with-recur (range 100000) 0)
 ```
 
-### Static vs Dynamic Typing
-
-Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, often without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static type-checking; and truly dynamic programs are a bit more explicit in Irken.
-
-Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
-
-```clojure
-;; Clojure
-[1 "two" 3]
-{:pretty true :eggplant [1 2 3]}
-```
-
-Irken's type system will not accept these data-structures exactly as expressed, because in Irken all datatypes are monomorphic. This means the list can't contain both int and string, and the hashmap can't be a map from symbol-to-bool and symbol-to-list at the same time. In order to properly express this data in Irken, we need to decide if it should be static or dynamic. 
-
-If the structure of this data is static and won't change during the program, then perhaps it should be expressed as an Irken record (which is like a C struct). By using a record, we will get type checking over all users of the data, and if any code tries to access a field which is not present, or not of the expected type, we will get a compiler error. For example:
-
-```scheme
-;; Irken
-(define my_data { pretty=true eggplant=(list 1 2 3) } )
-
-(define (my_function my_foo)
-   (begin 
-       my_data.pretty ;; -> bool : true
-       my_data.eggplant ;; -> list : (1 2 3)
-       my_data.foo   ;; compiler error
-  )
-)
-
-(my_function my_data)
-```
 
 
 #### TODO:
