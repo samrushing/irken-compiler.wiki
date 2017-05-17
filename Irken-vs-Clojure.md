@@ -38,6 +38,8 @@ Both languages:
 
 ## Lots of surface similarity
 
+Because Irken and Clojure are both s-expression languages based on Lisp and Scheme, lots of code looks incredibly similar.
+
 ```clojure
 ;; Clojure
 (defn add_one [x] (+ x 1))
