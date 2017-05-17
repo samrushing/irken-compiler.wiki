@@ -218,7 +218,7 @@ Below we see the same macro in Irken. It's easy to see the similarities, but it'
 ```clojure
 ;; Irken
 (defmacro or
-   (or ()) -> '()
+   (or ()) -> #f
    (or x)  -> x
    (or x rest ...) -> (let (($or x))
                         (if $or $or (or rest ...))))
