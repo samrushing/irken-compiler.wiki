@@ -41,12 +41,6 @@ EcmaScript 6 requires proper tail call optimization. When [TCO is implemented in
 
 * [EcmaScript 6 compatibility chart](https://kangax.github.io/compat-table/es6/)
 
-### On Scheme
-
-* [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
-* [Shenlanguage](http://www.shenlanguage.org/) - an explicitly typed scheme variant
-
-
 ### Future Directions
 
 Research that might one day make it into Irken.
