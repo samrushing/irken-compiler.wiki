@@ -38,7 +38,7 @@ Both languages:
 
 ## Lots of surface similarity
 
-Because Irken and Clojure are both s-expression languages based on Lisp and Scheme, lots of code looks incredibly similar.
+Because Irken and Clojure are both s-expression languages based on Lisp and Scheme, lots of code looks incredibly similar. As you consider the examples below, pay attention to how much similarity between the languages there is, given that Irken can type-infer and statically type-check programs at compile time.
 
 ```clojure
 ;; Clojure
