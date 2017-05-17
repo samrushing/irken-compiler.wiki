@@ -64,7 +64,7 @@ In Clojure, like Lisp, tuples are represented as lists. However, the semantics o
 (1 2 3 4 5 2 3 4)      ;; a list of numbers
 ```
 
-In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. 
+In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. Here we will consider only polymorphic variants, since they are closer to programming in Clojure. For more information about type declarations, see [[Datatypes]].
 
 ```scheme
 (:vec3d  x y z)              ;; a 3d vector tuple
