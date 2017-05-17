@@ -178,9 +178,9 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 
 ### Macros
 
-Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting. Clojure `defmacro` is based on Lisp macros or Scheme `syntax-case`, which run code at compile time, while Irken `defmacro` is based on scheme `syntax-rules` which perform pattern based substitutions at compile time.
+Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting. Clojure macros are based on Lisp `defmacro` and are similar to Scheme `syntax-case`, which runs arbitrary code at compile time. Irken macros are based are based on [Scheme `syntax-rules`](http://www.willdonnelly.net/blog/scheme-syntax-rules/) which doesn't run arbitrary code, but instead performs pattern based substitutions at compile time. This makes Irken macros easier to write, but also less powerful. A future version of Irken could support `syntax-case` style macros.
 
-Here is a simple Clojure macro, which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Because of the way Clojure macros are evaluted, we need to explicitly make `list`s for the output forms, and quote symbols we don't want defmacro to resolve.
+Here is a simple Clojure macro which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Because of the way Clojure macros are evaluated, we need to explicitly make `list`s for the output forms, and quote symbols we don't want defmacro to resolve.
 
 ```clojure
 ;; clojure
@@ -191,7 +191,7 @@ Here is a simple Clojure macro, which both prints the value of an expression and
         'result))
 ```
 
-Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You write the shape of the input form on the left, and the output form on the right. 
+Irken's macros are based on , modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You write the shape of the input form on the left, and the output form on the right. 
 
 ```clojure
 ;; Irken
@@ -213,7 +213,7 @@ Let's look at an example with multiple pattern cases. Here is an example of Cloj
          (if or# or# (or ~@next)))))
 ```
 
-Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for hygenic alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Clojure requires syntax quoting the output expression with back-tick, and then selectively un-quoting variables with tilde `~`, while Irken does not.
+Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Because the Clojure macro body is running code at compile time, returning code requires syntax quoting the output expression with back-tick, and then selectively un-quoting variables with tilde `~`. Irken's result form is a pattern substitution which does not run at compile time.
 
 ```clojure
 ;; Irken
