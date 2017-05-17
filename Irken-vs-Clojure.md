@@ -36,116 +36,36 @@ Both languages:
 * Clojure's focus is lazy functional programming with immutable data-structures, while Irken is more hybrid
 * Clojure has thread-local `var`s and STM datatypes for concurrency, Irken doesn't yet have a concurrency story
 
-## Mostly Similar Syntax
-
-Because Irken and Clojure are both descendants of Lisp and Scheme, much of their syntax is very similar. They both use s-expressions and prefix notation. They both have first class functions. They both support syntax macros. Here are some examples of similar code fragments:
+## Some simple differences
 
 ```clojure
 ;; Clojure
-(defn add_one [x] (+ x 1))
-(map add_one '(1 2 3))
+(defn foo [a b] (+ a b))
 ```
 
 ```scheme
 ;; Irken
-(define (add_one x) (+ x 1))
-(map add_one '(1 2 3))
+(define (foo a b) (+ a b))
 ```
 
-## Static vs Dynamic Checking
+### Tuples
 
-Irken is statically typed, where Clojure is Dynamically typed. Irken uses type-inference to determine the types of all variables at compile time, whereas in Clojure every variable is a dynamic type that can hold any value, and only at runtime does it know what type of value appeared. 
-
-Static type-checking offers many benefits to performance and program correctness. In most static languages, those benefits come with great cost to program flexibility and code size. Irken, however, minimizes those costs. The few places where type-names are required, they need not be declared ahead of time. This means data can be used ad-hoc, just like in Clojure, and yet the Irken compiler can statically infer their types.
-
-### Tuples : Vectors vs Variants
-
-In Clojure, it is idiomatic to use vectors (or lists) as tuples. However, semantically tuples are very different from lists. A list is a variable length, possibly ordered, set of values where the position in the list has no meaning. For example, the list of numbers (1 22 34 2 109). A tuple is a fixed-size set of values, where the position has meaning, such as the 3d vector (x y z). Sorting a list has meaning. Sorting a tuple destroys it's meaning. Yet Clojure makes no distinction between them. 
+In Clojure, like Lisp, tuples are represented as lists. However, the semantics of tuples and lists are very different. Tuples are of fixed size where position has meaning, while (unsorted) lists are of variable size where position has no meaning. Here are some tuples and lists in Clojure
 
 ```clojure
-;; Clojure
-(def list_of_numbers `(1 22 34 2 109))
-(def vec3d [3 4 2])
-(sort < list_of_numbers)  ;; makes sense  -> (1 2 22 34 109)
-(sort < vec3d)            ;; Clojure allows, but it destroys our vector -> (2 3 4)
+(x y z)                ;; a 3d vector tuple
+(username password)    ;; a username and password tuple 
+(1 2 3 4 5 2 3 4)      ;; a list of numbers
 ```
 
-In Irken, we represent tuples as a `variant`. A variant is a tagged set of values, created with the colon(:) constructor. These take the form `[datatype]:[variant]`. If a datatype name is present, the type is a static variant and must match the datatype definition. If the datatype is absent, the type is a polymorphic variant which has no declaration, but which must match the type of other occurrences of the same polymorphic variant _along the same code path_. Further, the variant name may be the empty name, as in `(: 1 2 3)`. Let's look at our code in Irken:
+In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may just be used ad-hoc. 
 
 ```scheme
-;; Irken
-(define list_of_numbers '(1 22 34 2 109))
-(define vec3d (:vec3d 3 4 2))    ;; we've named this variant vec3d
-(sort < list_of_numbers)         ;; makes sense  -> (1 2 22 34 109)
-(sort < vec3d)                   ;; compiler error 
+(:vec3d  x y z)              ;; a 3d vector tuple
+(:user   username password)  ;; a user tuple
+(list 1 2 3 4 5 2 3 4)       ;; a list of numbers
 ```
 
-### Tuple Destructuring
-
-A typical way to unpack tuples is with a destructuring pattern match. Pattern matching is a way to match an input set against a shape, and destructuring is a way of assigning parts of a matching input set to local variables. In Clojure, we can destructure our 3d vector using `match`. However, once we write this function, Clojure can only report a runtime error if values do not match the pattern. 
-
-```Clojure
-(defn print-vec3d [vec]
-  (match [vec]
-    [x y z] (format "(%d,%d,%d)" x y z)))
-(print-vec3d [3 4 2])
-(print-vec3d [3 4 5 2 3])  ;; runtime error
-```
-
-In Irken, our destructuring pattern match is similar, but it takes a specific polymorphic variant type, and produces a compiler error if it doesn't match. Further, it's also a compiler error to supply a variant type for which there is no implemented match.
-
-```Scheme
-;; Irken
-(define print-vec3d   ;; type of function is ( |vec3d=(int int int)| -> string )
-   (:vec3d x y z) -> (format "(" (int x) "," (int y) "," (int z) ")"))
-(print-vec3d (:vec3d 3 4 2))
-(print-vec3d '(3 4 5 2 3))            ;; compile error, (list int) != |vec3d=(int int int)|
-(print-vec3d (:user "Fred" "Jones")   ;; compile error, |user=(string string)|  != |vec3d=(int int int)|
-```
-
-If we wish for our function to handle our `:user` variant, we merely need to add the case:
-
-`scheme
-;; Irken
-(define print-stuff
-  (:vec3d x y z)     -> (format "vec3d (" (int x) "," (int y) "," (int z) ")")
-  (:user first last) -> (format "user " first " " last))
-(print-stuff (:vec3d 3 4 2))           ;; -> "vec3d (3,4,2)"
-(print-stuff (:user "Fred" "Jones"))   ;; -> "user Fred Jones"
-```
-
-Another important capability of polymorphic variants, is their type only need to match _along the same code path_. This allows polymorphic variants of the same name to be used in different places in the program, with different tuple types, without colliding. For example, the following code is entirely valid:
-
-```scheme
-;; Irken
-(match (: 1 2) with  (: a b) -> (do_with_int a b))   ;;   inferred as (: int int)
-(match (: "1") with  (: x)   -> (do_with_string x))  ;;   inferred as (: string)
-```
-
-Here our variants carry the empty name and different types. Because they are not used on the same code path, there is no type error. In most cases variant names help readability, but if those extra names bother your dynamic typing sensibilities, by all means, omit them. Irken can still typecheck your program.
-
-### Irken Records vs Clojure Maps
-
-Another common way to represent tuples of data is in records, in which each field has a name. This is sometimes more convenient than elements only being available by position. In Clojure this is most commonly done with `maps`, though it may also be done with `defrecord`. For now we're focus on maps.
-
-The following Clojure code uses a map as a structure, and handles it in a simple function. This code will throw a runtime exception, because we've mistakenly referenced a field with `:last` instead of `:lastName`:
-
-```clojure
-;; Clojure
-
-(defn make-full-name [person_record]
-   (format "%s %s" (:firstName person_record) (:last person_record))) ;; runtime error on :last
-
-(make-full-name  {:firstName "Sam" :lastName "Rushing" } )
-```
-
-In Irken, `records` are statically typechecked. This means if you access a field not present in the record, it's a compiler error. Because of type inference and row polymorphism, no type declaration is required.
-
-```Irken
-(define (make-full-name person_record)
-  (format person_record.firstName person_record.last))               ;; compile error on .last
-(make-full-name {firstName="Sam" lastName="Rushing"} )
-```
 
 ### Tail Recursion
 
@@ -186,6 +106,36 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 (sum-up-with-recur (range 100000) 0)
 ```
 
+### Static vs Dynamic Typing
+
+Irken's type inference allows you omit most type declarations, and yet it can static typecheck your program. This comes with a set of benefits and a set of tradeoffs. The benefits are that you get static type-checking for function arguments, datatypes, and records, often without declarations. The tradeoffs are that some programs are expressed differently, to benefit from static type-checking; and truly dynamic programs are a bit more explicit in Irken.
+
+Let's look at some examples. The following Clojure code creates some dynamic lists and hashmaps:
+
+```clojure
+;; Clojure
+[1 "two" 3]
+{:pretty true :eggplant [1 2 3]}
+```
+
+Irken's type system will not accept these data-structures exactly as expressed, because in Irken all datatypes are monomorphic. This means the list can't contain both int and string, and the hashmap can't be a map from symbol-to-bool and symbol-to-list at the same time. In order to properly express this data in Irken, we need to decide if it should be static or dynamic. 
+
+If the structure of this data is static and won't change during the program, then perhaps it should be expressed as an Irken record (which is like a C struct). By using a record, we will get type checking over all users of the data, and if any code tries to access a field which is not present, or not of the expected type, we will get a compiler error. For example:
+
+```scheme
+;; Irken
+(define my_data { pretty=true eggplant=(list 1 2 3) } )
+
+(define (my_function my_foo)
+   (begin 
+       my_data.pretty ;; -> bool : true
+       my_data.eggplant ;; -> list : (1 2 3)
+       my_data.foo   ;; compiler error
+  )
+)
+
+(my_function my_data)
+```
 
 
 #### TODO:
