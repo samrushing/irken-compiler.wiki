@@ -79,21 +79,35 @@ Irken variants get their safety from type-inference and exhaustive pattern match
 In Clojure we might destructure and print a 3d vector using pattern matching. We can call this function with any arguments, and only at runtime will we be given an error if it receives an argument which isn't a three tuple of floats. 
 
 ```clojure
-(def vec3d [3 2 4])
-(defn print-vec3d [vec3d]
+;; Clojure
+(defn print-vec [vec3d]
    (match [vec3d]
       [x y z] (print "(%f,%f,%f)\n" x y z)))
-(print-vec3d vec3d)
+(print-vec [3 2 4])
+(print-vec [3 2])   ;; runtime error
 ```
 
-In Irken, pattern matching is type-inferred and statically checked at compile time. If the shape of our pattern match isn't the same as the shape of our data, it's a compile time error. If we somehow hand a different type of variant to this function, it's a compile time error.
+In Irken, pattern matching is type-inferred and statically checked at compile time. If the shape of our pattern match isn't the same as the shape of our data, it's a compile time error. If we somehow hand a different type of variant to this function, it's a compile time error. If we missed a case that can occur at our pattern match, it's a compile time error.
 
 ```scheme
-(define vec3d (:vec3d 3 2 4))
-(define print-vec3d 
+;; Irken
+(define print-vec
   (:vec3d x y z) -> (printf "(" (float x) "," (float y) "," (float z) ")\n"))
-(print-vec3d vec3d)
+(print-vec (:vec3d 3 2 4))
+(print-vec (:vec3d 2 1))    ;; compile time error
 ```
+
+We might intend to use 2d vectors as well, in which case we can name them with their own variant-name, and extend our pattern match:
+
+```scheme
+;; Irken
+(define print-vec
+  (:vec3d x y z) -> (printf "vec3d (" (float x) "," (float y) "," (float z) ")\n")
+  (:vec2d x y)   -> (printf "vec2d (" (float x) "," (float y) ")\n"))
+(print-vec (:vec3d 3 2 4))
+(print-vec (:vec2d 2 1)) 
+```
+
 
 ### Clojure Maps vs Irken Records
 
