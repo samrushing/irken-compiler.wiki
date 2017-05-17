@@ -170,7 +170,7 @@ Here is a simple Clojure macro, which both prints the value of an expression and
 
 Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You just write the shape of the input form on the left, and the output form on the right. 
 
-```Irken
+```scheme
 ;; Irken
 (defmacro my-print
   (my-print expr) ->  (let ((result expr))
