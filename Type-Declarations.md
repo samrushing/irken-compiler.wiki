@@ -1,4 +1,4 @@
-Type declarations are optional in Irken. Currently they are allowed only on `define` forms.
+All types in Irken are inferred, making Type declarations optional. However, there are many situations where type declarations can improve readability.
 
 Here is an example of a function which takes two parameters of type `int`, and returns a `string`.
 
@@ -15,9 +15,18 @@ If you wish to return multiple arguments you can use a variant. Here we use a po
 (match (my-function 1) with (: a b) -> (printf (int a) " - " (int b)))
 ```
 
+Parametric type parameters are preceded by a single quote (`'`), as in `'a`.
+
+```scheme
+(define (my-function x) : ('a -> 'a) 
+      x)
+```
+
 Here are some other type examples:
 
 ```scheme
+(list 'a)                     ;; the parametric list type
+(list int)                    ;; a list of int
 (int -> #u)                   ;; a function taking one int and returning nothing (void)
 {a=int b=string ...}          ;; an open record, matches any record with an integer "a"
                               ;;         field and string "b" field
