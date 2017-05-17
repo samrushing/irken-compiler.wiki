@@ -33,7 +33,7 @@ Here are some other type examples:
 {a=int b=string}              ;; a closed record, matches any record with exactly an a
                               ;;         and b field
 (:vec int string)             ;; a polymorphic variant with an int and string
-color                         ;; a static variant type
+color                         ;; a static variant type (must match a datatype name)
 |a=int|                       ;; a polymorphic variant row matching (:a int)
 |a=int b=(int string)|        ;; a polymorphic variant row matching either (:a int) 
                               ;;         or (:b int string)
