@@ -18,6 +18,7 @@ If you wish to return multiple arguments you can use a variant. Here we use a po
 Here are some other type examples:
 
 ```scheme
+(int -> #u)                   ;; a function taking one int and returning nothing (void)
 {a=int b=string ...}          ;; an open record, matches any record with an integer "a"
                               ;;         field and string "b" field
 {a=int b=string}              ;; a closed record, matches any record with exactly an a
