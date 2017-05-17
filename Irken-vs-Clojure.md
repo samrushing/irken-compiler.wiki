@@ -36,7 +36,7 @@ Both languages:
 * Clojure's focus is lazy functional programming with immutable data-structures, while Irken is more hybrid
 * Clojure has thread-local `var`s and STM datatypes for concurrency, Irken doesn't yet have a concurrency story
 
-## Some simple differences
+## Lots of surface similarity
 
 ```clojure
 ;; Clojure
