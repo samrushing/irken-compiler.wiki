@@ -170,7 +170,7 @@ Here is a simple Clojure macro, which both prints the value of an expression and
 
 Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You just write the shape of the input form on the left, and the output form on the right. 
 
-```scheme
+```clojure
 ;; Irken
 (defmacro my-print
   (my-print expr) ->  (let ((result expr))
@@ -192,7 +192,7 @@ Let's look at an example with multiple pattern cases. Here is an example of Cloj
 
 Below we see the same macro in Irken. It's easy to see the similarities, but it's also easy to see some differences. Clojure uses `or#` for hygenic alpha renamed variables, while Irken uses `$or`. Clojure uses `& next` to match against the rest of a list in the source, and `~@next` to place that pattern into the output, while Irken uses `rest ...` in both cases. Clojure requires syntax quoting the output expression with back-tick, while Irken does not.
 
-```scheme
+```clojure
 ;; Irken
 (defmacro or
    (or ()) -> '()
