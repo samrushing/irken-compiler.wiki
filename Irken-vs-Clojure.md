@@ -153,7 +153,30 @@ Clojure is limited by running on the JVM, which does not support tail recursion.
 (sum-up-with-recur (range 100000) 0)
 ```
 
+### Macros
 
+Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting.
+
+Here is a simple Clojure macro, which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Many of the symbols need to be quoted, so creating the defmacro doesn't try to resolve them.
+
+```clojure
+;; clojure
+(defmacro my-print
+  [expression]
+  (list 'let ['result expression]
+        (list 'println 'result)
+        'result))
+```
+
+Irken's macros are based on [Scheme syntax-rules](http://www.willdonnelly.net/blog/scheme-syntax-rules/), modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You just write the shape of the input form on the left, and the output form on the right. (For more examples, see [[macros]]).
+
+```Irken
+;; Irken
+(defmacro my-print
+  (my-print expr) ->  (let ((result expr))
+                        (printn result)
+                         result))
+```
 
 #### TODO:
 
