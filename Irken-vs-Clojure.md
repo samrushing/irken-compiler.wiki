@@ -40,12 +40,16 @@ Both languages:
 
 ```clojure
 ;; Clojure
-(defn foo [a b] (+ a b))
+(defn add_one [x] (+ x 1))
+(map add_one '(1 2 3))       ;; -> (2 3 4)
+(sort < '(3 45 2 88))        ;; -> (2 3 45 88)
 ```
 
 ```scheme
 ;; Irken
-(define (foo a b) (+ a b))
+(define (add_one x) (+ x 1))
+(map add_one '(1 2 3))       ;; -> (2 3 4)      : (list int)
+(sort < '(3 45 2 88))        ;; -> (2 3 45 88)  : (list int)
 ```
 
 ### Tuples
