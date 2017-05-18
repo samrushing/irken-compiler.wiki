@@ -2,7 +2,6 @@
 [[Simple Code Examples]]<br>
 [[Reader Syntax]]<br>
 [[Datatypes]]<br>
-...[[Immediates]]<br>
 ...[[Row Polymorphism]]<br>
 ...[[Type Declarations]]<br>
 [[Pattern Matching]]<br>
