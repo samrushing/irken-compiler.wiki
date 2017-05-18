@@ -24,7 +24,6 @@
 #\space                 ; the space character
 #\newline               ; the newline character
 
-See the [Scheme character format](http://sicp.ai.mit.edu/Fall-2003/manuals/scheme-7.5.5/doc/scheme_6.html).
-
 ```
 
+See the [Scheme character format](http://sicp.ai.mit.edu/Fall-2003/manuals/scheme-7.5.5/doc/scheme_6.html).
