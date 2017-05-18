@@ -1,4 +1,6 @@
 
+Irken's reader implements a subset of the [Scheme literals](http://sicp.ai.mit.edu/Fall-2003/manuals/scheme-7.5.5/doc/scheme_6.html).
+
 ```scheme
 #u                      ; undefined
 
@@ -28,5 +30,3 @@
 #\eof
 
 ```
-
-See the [Scheme character format](http://sicp.ai.mit.edu/Fall-2003/manuals/scheme-7.5.5/doc/scheme_6.html).
