@@ -35,7 +35,6 @@ One of the biggest departures from Scheme is that lists are statically typed and
 
 Classical Scheme style operations are available on lists, though it's more idiomatic in Irken to use variants and [[pattern matching]] that we'll cover in the upcoming sections.
 ```scheme
-;; classic
 (cons 1 '())                       ;; -> (1)
 (car (list 4 5 6))                 ;; -> 4
 ```
