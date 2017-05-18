@@ -6,7 +6,7 @@ Irken's global Type-Inference allows most type-declarations to be omitted. When 
 
 Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy. Algebraic datatypes offer both nominal and structural typing.
 
-Irken's type system is *not* unified. This means that there is no common type compatibility between numbers, strings, variants, or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system))
+Irken's type system is _not unified_. This means that there is no common type compatibility between numbers, strings, variants, or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system))
 
 ### Parametric Typing
 
