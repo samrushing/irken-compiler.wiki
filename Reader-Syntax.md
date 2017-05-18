@@ -3,6 +3,8 @@
 
 Irken's syntax is nearly identical to Scheme's.
 
+* comments
+  * single-line comments begin with `;`
 * symbols
   * begin with a non-numeric character and can contain alphanumeric characters and the symbols *, +, !, -, _, ', and ?.  colon (:) is a reserved character, it identifies variant constructors.
   * `foo`, `my-foo`, `is-foo?`
