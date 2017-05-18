@@ -8,7 +8,7 @@ In additional to normal pattern matching syntax, macros support a few additional
 * `<literal>` in a source pattern requires matching that literal symbol, instead of creating a variable.
 * `$symbol` in a pattern expression will alpha rename that occurrence of the symbol to make it hygienic, so it does not collide with occurrences of the same symbol in the surrounding scope. 
 
-#### Macro: and
+### Macro: and
 
 Here's the definition of the `and` short-circuited special form (see "lib/derived.scm"):
 
@@ -25,7 +25,7 @@ This macro defines three cases of translation.
 2. An `(and expr)` simplifies to that expression. 
 3. And with more than one expression is converted into an if conditional, to create short-circuiting. Notice that this pattern uses itself to make the macro recursive. 
 
-#### Macro: alist/make
+### Macro: alist/make
 
 Here's another useful macro. Given a datatype for a lisp 'association list'... (see "lib/alist.scm")
 
