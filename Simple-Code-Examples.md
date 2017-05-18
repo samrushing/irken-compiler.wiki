@@ -27,10 +27,11 @@ Because of type-inference, types may usually be omitted, making Irken feel like 
 One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; You may, for example, declare a variant datatype (i.e. a union) of multiple types, and make a list of __those__ objects. The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. 
 
 ```scheme
-(length '(1 2 3 4))  ;; -> 4
-(define (double x) (* x 2))  ;; (int -> int)
-(map double '(1 2 3))  ;; -> (2 4 6)
-(map double '(1 2 "gotcha"))  ;; compile error
+(length `(1 2 3 4))            ;; -> 4   quoted-list (does not evaluate expressions inside)
+(length (list 1 2 3 4))        ;; -> 4   constructed-list (does evaluate expressions inside)
+(define (double x) (* x 2))    ;; function (int -> int)
+(map double '(1 2 3))          ;; -> (2 4 6) : (list int)
+(map double '(1 2 "gotcha"))   ;; <compile error>
 ```
 
 ### Static Variants
