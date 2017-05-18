@@ -17,8 +17,8 @@ Irken's syntax is nearly identical to Scheme's.
   * `#t` : true, and `#f` : false
 * null
   * A zero value is written as `#\nul`
-* pattern-matching 
-  * in `(match ..)` expressions and pattern function definitions, use `->` 
+* [[pattern matching]] 
+  * in match expressions and pattern function definitions, use `->` 
 * optional [[type declarations]] are valid on functions 
 
 ### Immediate Literals Reference
