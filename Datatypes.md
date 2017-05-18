@@ -56,32 +56,30 @@ In the ML family of languages, variant constructors are usually globally unique,
 In Irken, you can also use variants ad-hoc, without making any type declarations. These are called polymorphic variants, and help make irken feel more like a dynamic language. Irken performs static type-checking to assure that you pack and unpack them properly, and that all variants _along a code path_ have the same structure and type. To construct a polymorphic variant, we simply leave off the datatype name:
 
 ```scheme
-(define v0 (:pair 3 #t))
-(define v1 (:thingy 12))
-(define v2 (:vec3d 4 3 -8))
+(define v0 (:thingy 12))
+(define v1 (:pair 3 #t))
 ```
 Next let's define a function that operates over dynamic variants, using pattern matching:
 
 ```scheme
-(define fun
-  (:pair n _) -> n
+(define fun            
   (:thingy n) -> n
+  (:pair n _) -> n
   )
 
-(printn v0)
-(printn (fun v0))
-(printn (fun v1))
+(printn v0)                       ;; -> (:pair 3 #t)
+(printn (fun v0))                 ;; -> 12
+(printn (fun v1))                 ;; -> 3
+(printn (fun (:thingy "hello")))  ;; -> "hello"
 ```
 
-The type for the function `fun` is:  `Σ{thingy='a pair=('a,'b)}`
+The type for the function `fun` is written:  `|thingy='a pair=('a,'b)|`
 
 This means `fun` will accept any polymorphic variant of the following shape: 
-- a variant called `thingy` containing one object (of any type); or 
-- a variant named `pair` containing two objects (where the first one matches the type held by the thingy variant)
+* a variant called `thingy` containing one element (of type 'a); or 
+* a variant named `pair` containing two elements (where the first one is the same 'a type held by thingy)
 
 Polymorphic variants are very handy; their ease of use, without declaration, anywhere, feels like a dynamically typed language like Python, yet they come with strong compile-time type-safety. 
-
-As an experiment, the early months of Irken were spent trying to get by with polymorphic variants as the main datatype abstraction. Two issues arose: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver when building huge data structures with them (like the Irken compiler's parser tables). 
 
 [OCaml also supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
