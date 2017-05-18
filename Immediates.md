@@ -11,18 +11,21 @@
 "\x5e"                  ; string with character hexcode 5e
 "\r\n\t\"\\"            ; carriage return; newline; tab; ", \
 
-542                     ; number
+542                     ; integer
 #x5e                    ; hex      0x5e in C
 #o12                    ; octal     012 in C
 
 #(1 2 3)                ; vector
 '(1 2 3)                ; quoted list
 
-#\a                     ; lowercase letter
-#\A                     ; uppercase letter
-#\(                     ; left parenthesis
-#\space                 ; the space character
-#\newline               ; the newline character
+#\a                     ; lowercase character 'a'
+#\A                     ; uppercase character 'A'
+#\space                
+#\newline              
+#\return
+#\tab
+#\nul
+#\eof
 
 ```
 
