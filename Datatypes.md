@@ -37,17 +37,6 @@ When you `match` against a datatype, the type checker will force you to deal wit
 
 Another consequence of static type checking is that in Irken, all lists are monomorphic, i.e. contain elements of all the same type. Lists such as `'(1 2 3)` and `'("a" "b" "c")` are valid, while the expression `'(1 "two" three)` will not pass the type checker. While this may sound restrictive, variants allow you to declare a union `datatype` of these three types and make a list of _those_ objects.
 
-For example, the following declaration defines a type `thing`, which has three variants `:int :str :sym`, each of which carry an immediate value. Then it initializes a list of those elements. 
-
-```scheme
-(datatype thing
-  (:int int)
-  (:str string)
-  (:sym symbol)
-  )
-(LIST (thing:int 1) (thing:str "two") (thing:sym 'three))
-```
-
 #### Variant Constructors
 
 A constructor is an automatically generated function that creates an object based on one of the branches/variants of a datatype declaration. The name of a constructor function is formed from the names of the datatype and variant, delimited with a colon: <datatype>:<constructor>.
@@ -130,5 +119,9 @@ print-name: {name=string, ...}
 Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. 
 
 To read more, see [[Row Polymorphism]].
+
+### Lists
+
+
 
 Next: [[Pattern Matching]]
