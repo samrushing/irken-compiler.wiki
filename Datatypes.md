@@ -57,21 +57,49 @@ For example, the following declaration defines a type `thing`, which has three v
 
 A constructor is an automatically generated function that creates an object based on one of the branches/variants of a datatype declaration. The name of a constructor function is formed from the names of the datatype and variant, delimited with a colon: <datatype>:<constructor>.
 
-For example, to create an empty list, you could call `list:nil`, as below:
+For example, here we create some lists using variant constructors, and a construction macro
 
 ```scheme
-(list:nil)
+(list:nil)                    ;; -> ()          empty list
+(list:cons 1 (list:nil))      ;; -> (1)         list of one element
+(LIST 1 2 3 4)                ;; -> (1 2 3 4)   list constructed with a macro
 ```
 
-To create a list of one element:
+In the ML family of languages, variant constructors are usually globally unique, so the datatype prefix is unnecessary. A single global namespace for constructors means you can't use the same name more than once. This leads to the use of Hungarian notation (e.g, `TXNil`); or constructors that contain their typenames (e.g, `Color_Blue`). Irken instead requires the datatype name to disambiguate static variants, `Color:Blue`.
+
+### Polymorphic Variants
+
+In Irken, you can also use variants ad-hoc, without making any type declarations. These are called polymorphic variants, and help make irken feel more like a dynamic language. Irken performs static type-checking to assure that you pack and unpack them properly, and that all variants _along a code path_ have the same structure and type. To construct a polymorphic variant, we simply leave off the datatype name:
 
 ```scheme
-(list:cons x (list:nil))
+(define v0 (:pair 3 #t))
+(define v1 (:thingy 12))
+(define v2 (:vec3d 4 3 -8))
+```
+Next let's define a function that operates over dynamic variants, using pattern matching:
+
+```scheme
+(define fun
+  (:pair n _) -> n
+  (:thingy n) -> n
+  )
+
+(printn v0)
+(printn (fun v0))
+(printn (fun v1))
 ```
 
-This may seem a little tedious, and it can be. Like ML, Irken has some extra support for the list datatype (like the LIST macro used above) to make it a bit more convenient.
+The type for the function `fun` is:  `Σ{thingy='a pair=('a,'b)}`
 
-In the ML family of languages, constructors are usually globally unique, so the datatype prefix is unnecessary. A single global namespace for constructors means you can't use the same name more than once. This leads to the use of Hungarian notation (e.g, "`TXNil`"); I think it's cleaner to just require the name of the datatype to disambiguate.
+This means `fun` will accept any polymorphic variant of the following shape: 
+- a variant called `thingy` containing one object (of any type); or 
+- a variant named `pair` containing two objects (where the first one matches the type held by the thingy variant)
+
+Polymorphic variants are very handy; their ease of use, without declaration, anywhere, feels like a dynamically typed language like Python, yet they come with strong compile-time type-safety. 
+
+As an experiment, the early months of Irken were spent trying to get by with polymorphic variants as the main datatype abstraction. Two issues arose: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver when building huge data structures with them (like the Irken compiler's parser tables). 
+
+[OCaml also supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
 ### Polymorphic Records
 
@@ -107,40 +135,5 @@ print-name: {name=string, ...}
 Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. 
 
 To read more, see [[Row Polymorphism]].
-
-### Polymorphic Variants
-
-There's a type-theoretic flip side to polymorphic records: polymorphic variants are the dual of polymorphic records. Mathematically, records are a "product type", and variants are a "sum type". The datatype declaration in Irken declares a boring, statically defined variant/sum type. But in Irken, you can create and use polymorphic variants on the fly.
-
-```scheme
-(include "lib/core.scm")
-
-(define v0 (:pair 3 #t))
-(define v1 (:thingy 12))
-```
-The constructor syntax above is very similar to the normal datatype constructor; only the name of the datatype is left off. Next let's define a function that operates over dynamic variants, using pattern matching:
-
-```scheme
-(define fun
-  (:pair n _) -> n
-  (:thingy n) -> n
-  )
-
-(printn v0)
-(printn (fun v0))
-(printn (fun v1))
-```
-
-The type for the function `fun` is:  `Σ{thingy='a pair=('a,'b)}`
-
-This means `fun` will accept any polymorphic variant of the following shape: 
-- a variant called `thingy` containing one object (of any type); or 
-- a variant named `pair` containing two objects (where the first one matches the type held by the thingy variant)
-
-Polymorphic variants are very handy; their ease of use, without declaration, anywhere, feels like a dynamically typed language like Python, yet they come with strong compile-time type-safety. 
-
-As an experiment, the early months of Irken were spent trying to get by with polymorphic variants as the main datatype abstraction. Two issues arose: First, they're inappropriate for systems-level programming - i.e., they are underspecified and would never fly in something like an OS Kernel. The second issue had to do with performance of the type solver when building huge data structures with them (like the Irken compiler's parser tables). 
-
-[OCaml also supports polymorphic variants](http://caml.inria.fr/pub/docs/manual-ocaml/manual006.html#toc36), they are introduced with a backquote in OCaml's syntax.
 
 Next: [[Pattern Matching]]
