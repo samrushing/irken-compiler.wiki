@@ -1,7 +1,7 @@
 
 ### Syntax
 
-Irken's syntax is nearly identical to Scheme's, however there are a few differences.
+Irken's syntax is nearly identical to Scheme's.
 
 * symbols
   * begin with a non-numeric character and can contain alphanumeric characters and the symbols *, +, !, -, _, ', and ?.  colon (:) is a reserved character, it identifies variant constructors.
