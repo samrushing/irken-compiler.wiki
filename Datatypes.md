@@ -17,15 +17,6 @@ Irken's global Type-Inference allows most type-declarations to be omitted. When 
 
 Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy. Algebraic datatypes offer both nominal and structural typing.
 
-### Immediate Types
-
-- `int` : `45`
-- `bool` : `#t` `#f`
-- `string` : `"abcd"`
-- `char` : `#\C` `#\h` `#\a` `#\r`
-- `symbol` : `'symbol`
-- `undefined` : `#u`
-
 ### Parametric Typing
 
 Irken has parametric typing, allowing types in functions and type specifications to be expressed as a type-variable. With type inference, type parameters are inferred automatically, though they may also be specified explicitly. Parametrics allow us to write one data-structure, such as `(list 'a)`, and safely use it over any datatype `'a`; they assure the type `(list int)` is not confused with the type `(list string)`; and they allow parametric polymorphism, where we can define functions which operate over parametric datatypes. 
