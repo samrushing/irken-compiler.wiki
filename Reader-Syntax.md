@@ -19,12 +19,11 @@ Irken's syntax is nearly identical to Scheme's, however there are a few differen
   * `#t` : true, and `#f` : false
 * null
   * A zero value is written as `#\nul`
-* pattern-matching expressions and function definitions, which use `->` 
-* optional type declarations are valid on functions 
+* pattern-matching 
+  * in `(match ..)` expressions and pattern function definitions, use `->` 
+* optional [[type declarations]] are valid on functions 
 
-[A few other discrepancies will remain undocumented in the hope that they will someday be fixed]
-
-### Immediate Literals
+### Immediate Literals Reference
 
 Irken's reader implements a subset of the [Scheme literals](http://sicp.ai.mit.edu/Fall-2003/manuals/scheme-7.5.5/doc/scheme_6.html).
 
