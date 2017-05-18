@@ -100,7 +100,7 @@ If you wish for a macro to match against a literal symbol in the input, then you
 (iff #t then (1) else (2))
 ```
 
-### $symbol hygiene
+### Symbol Alpha Renaming with $
 
 ```scheme
 ;; local x shadows x outside the macro
@@ -113,12 +113,24 @@ If you wish for a macro to match against a literal symbol in the input, then you
   (ret-global-x)   -> (let (($x 1)) x))
 (let ((x 10))  (ret-global-x))   ;; --> 10
 
-;; hygenic macro, x fully renamed, both local x and global x are visible
+;; x fully renamed, both local x and global x are visible
 (defmacro ret-hygenic
   (ret-hygenic)   -> (let (($x 1)) (+ $x x)))
 (let ((x 10))  (ret-hygenic))   ;; --> 11
 
+### Example: simple infix macro
 
+For example, here is a simple macro which allows infix expressions. (though it evaluates in-order, not following typical operator precedence rules)
+
+```scheme
+
+(defmacro infix
+  (infix exp)             -> exp
+  (infix exp op rest ...) -> (op exp (infix rest ...))
+  )
+
+;; prints 18
+(printn (infix 1 + 2 + 3 * 5))
 ```
 
 
