@@ -121,7 +121,7 @@ If you wish for a macro to match against a literal symbol in the input, then you
 
 ### Example: simple infix macro
 
-For example, here is a simple macro which allows infix expressions. (though it evaluates in-order, not following typical operator precedence rules)
+Here is a simple macro which allows infix expressions. (though it evaluates in-order, not following typical operator precedence rules)
 
 ```scheme
 
