@@ -1,11 +1,24 @@
 
 ### Syntax
 
-Irken's syntax is nearly identical to Scheme's. The main differences are:
+Irken's syntax is nearly identical to Scheme's, however there are a few differences.
 
-* postfix array-indexing (e.g., `(+ x[i] y[i]))`
-* record literals and field access, e.g. `{field0=10 field1="foo" field2="bar"}`, `a.field1`
-* colon (`:`) is a reserved character, it identifies variant constructors.
+* symbols
+  * begin with a non-numeric character and can contain alphanumeric characters and the symbols *, +, !, -, _, ', and ?
+  * colon (`:`) is a reserved character, it identifies variant constructors.
+* vectors
+  * created with `#(1 2 3)`, soon will support `#[1 2 3]`
+  * postfix array-indexing (e.g., `(+ x[i] y[i]))`
+* records
+  * literal declaration `{ field0 = 10 field1 = "foo" }`
+  * field access `a.field1`
+* lists
+  * lists of literals may be written as quoted lists `'(1 2 3)` or the empty list `'()`
+  * lists with where expressions should be evaluated require an explicit construction `(list 1 (+ 1 1) (+ 1 1 1))`
+* booleans 
+  * `#t` : true, and `#f` : false
+* null
+  * A zero value is written as `#\nul`
 * pattern-matching expressions and function definitions, which use `->` 
 * optional type declarations are valid on functions 
 
