@@ -117,6 +117,7 @@ If you wish for a macro to match against a literal symbol in the input, then you
 (defmacro ret-hygenic
   (ret-hygenic)   -> (let (($x 1)) (+ $x x)))
 (let ((x 10))  (ret-hygenic))   ;; --> 11
+```
 
 ### Example: simple infix macro
 
