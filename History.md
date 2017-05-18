@@ -6,7 +6,7 @@ Through my experience with [Stackless Python](http://www.stackless.com/) and **s
 
 With this in mind, Irken's original purpose was to **write a high performance VM** for a Python-like language, and drop down into Irken for extra performance when needed. Irken's compiler automatically threads code into continuation passing style,  which is nearly identical to what someone would write by hand when implementing a [threaded virtual machine](http://en.wikipedia.org/wiki/Threaded_code). Look [here](http://dark.nightmare.com/rushing/irken/irken/vm/vm.scm.html) to get an idea what an Irken coded VM would look like.
 
-_Along the way, Irken has become and more and more interesting language in it's own right._
+_Along the way, Irken has become and more and more interesting language in its own right._
 
 Irken supports full-blown continuations. This enables the design of massively scalable systems built on [user/green/non-preemptive threads](http://en.wikipedia.org/wiki/Green_threads). The engineering goal is to support 100,000+ threads. This goal cannot be efficiently reached with a runtime that uses pre-allocated C stacks for each thread, so we avoid using the C stack completely.
 
