@@ -1,4 +1,4 @@
-### Strong Static Typing, with Type-Inference
+### Static Typing, with Type-Inference
 
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, [nominal type-checking](https://en.wikipedia.org/wiki/Nominal_type_system) can be overly restrictive, requiring rigid conformance to type-hierarchies for type compatibility. 
 
