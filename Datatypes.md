@@ -36,7 +36,7 @@ Irken implements [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_
  )
 ```
 
-In English, this means that the datatype list consists of two different variants. The first, `:nil`, contains no additional data, and corresponds to an empty list. The second, `:cons`, contains two objects. The first element is of type `'a`, and the second is of type `(list 'a)`, making this a recursively defined datatype. In other words, a cons object has a `CAR` of any type, and a `CDR` of a list of that same type. The type `'a` is a type variable, which means it can take on any type.
+In English, this means that the datatype `list` consists of two named variants. The first, `:nil`, contains no additional data, and corresponds to an empty list. The second, `:cons`, contains two objects. The first element is of type `'a`, and the second is of type `(list 'a)`, making this a recursively defined datatype. In other words, a cons object has a `CAR` of any type, and a `CDR` of a list of that same type. The type `'a` is a type variable, which means it can take on any type.
 
 When you `match` against a datatype, the type checker will force you to deal with each variant. This is the source of Irken's type safety: it's impossible to accidentally not handle a `nil` case.
 
