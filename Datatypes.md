@@ -1,8 +1,3 @@
-In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. 
-
-The type system is *not* unified. This means that there is no common type compatibility between numbers, strings, variants,
- or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system))
-
 ### Strong Static Typing, with Type-Inference
 
 Static type checking helps catch errors at compile time, producing more solid code which often executes faster because expensive dynamic runtime type checks may be omitted. However, it usually hurts conciseness and expressiveness, because the meaning of code may be obscured by the weight of repeated type declarations. Further, [nominal type-checking](https://en.wikipedia.org/wiki/Nominal_type_system) can be overly restrictive, requiring rigid conformance to type-hierarchies for type compatibility. 
@@ -10,6 +5,8 @@ Static type checking helps catch errors at compile time, producing more solid co
 Irken's global Type-Inference allows most type-declarations to be omitted. When combined with exhaustive pattern matching, it offers a very concise and safe programming model.
 
 Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing record types to be type compatible without any shared type hierarchy. Algebraic datatypes offer both nominal and structural typing.
+
+Irken's type system is *not* unified. This means that there is no common type compatibility between numbers, strings, variants, or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system))
 
 ### Parametric Typing
 
