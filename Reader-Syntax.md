@@ -3,7 +3,7 @@
 
 Irken's syntax is nearly identical to Scheme's, however there are a few differences.
 
-* symbols - begin with a non-numeric character and can contain alphanumeric characters and the symbols *, +, !, -, _, ', and ?.  colon (`:`) is a reserved character, it identifies variant constructors.
+* symbols - begin with a non-numeric character and can contain alphanumeric characters and the symbols *, +, !, -, _, ', and ?.  colon (:) is a reserved character, it identifies variant constructors.
   * `foo` `my-foo` `is-foo?`
 * vector - literals and postfix array-indexing 
   * `#(1 2 3)`, `x[i]`, soon will support `#[1 2 3]`
