@@ -27,7 +27,7 @@ Here are two versions of the commonly used `map` function, one with inferred typ
 
 ### Static Variants
 
-Irken implements [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_data_type), i.e. discriminated unions, using the `datatype` declaration. The following declaration defines Irken's `list` type. `list` is not built into the compiler, but rather declared as part of the prologue in the file "lib/pair.scm".
+Irken implements [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_data_type), also known as _discriminated unions_, or _variants_, using the `datatype` declaration. The following declaration defines Irken's `list` type. `list` is not built into the compiler, but rather declared as part of the prologue in the file "lib/pair.scm".
 
 ```scheme
 (datatype list
