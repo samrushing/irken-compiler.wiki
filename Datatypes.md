@@ -10,19 +10,14 @@ Irken's records are Structurally Typed, using [[Row Polymorphism]], allowing rec
 
 Irken has parametric typing, allowing types in functions and type specifications to be expressed as a type-variable. With type inference, type parameters are inferred automatically, though they may also be specified explicitly. Parametrics allow us to write one data-structure, such as `(list 'a)`, and safely use it over any datatype `'a`; they assure the type `(list int)` is not confused with the type `(list string)`; and they allow parametric polymorphism, where we can define functions which operate over parametric datatypes. 
 
-Here are two versions of the commonly used `map` function, one with inferred type parameters, and one with an explicit type signature and the type parameters `'a` and `'b`. 
+Here we define a function which takes a function and a value, and calls the function with the value, returning the result. This works for any 
 
 ```scheme
 (include "lib/basis.scm")
 
-(define map
-  fn () -> '()
-  fn (hd . tl) -> (list:cons (fn hd) (map fn tl)))
-
-(define (map2 fn l) : (('a -> 'b) (list 'a) -> (list 'b))
-  (match l with
-    () -> '()
-    (hd . tl) -> (list:cons (fn hd) (map2 fn tl))))
+(define (fun a b) (a b))        ;; function of type ( ('a -> 'b) 'c -> 'b )
+(fun (lambda (x) "a") 1)        ;; -> "a" ,  fun is ( (int -> string) int -> string)
+(fun (lambda (x) x) 1)          ;; -> 1   ,  fun is ( (int -> int   ) int  -> int)
 ```
 
 ### Static Variants
