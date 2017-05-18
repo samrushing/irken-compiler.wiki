@@ -129,4 +129,4 @@ This means, for example, it's not possible to write a single function which take
 ```
 
 
-Next: [[Datatypes]]
+Next: [[Reader Syntax]]
