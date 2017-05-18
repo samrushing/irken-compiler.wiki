@@ -19,7 +19,7 @@ Irken's syntax is nearly identical to Scheme's.
   * A zero value is written as `#\nul`
 * [[pattern matching]] 
   * in match expressions and pattern function definitions, use `->` 
-* optional [[type declarations]] are valid on functions 
+* type declarations are optional. See [[datatypes]] and [[function type declarations|type declarations]]
 
 ### Immediate Literals Reference
 
