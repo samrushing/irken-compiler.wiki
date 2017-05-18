@@ -1,12 +1,6 @@
-In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. The built-in type constructs are:
+In Irken all expressions are statically typed, and unspecified types are inferred using global type-inference. 
 
-- immediates : `int bool string char symbol undefined` (floats coming soon!)
-- parametric typing : `(list 'a)` means a `list` of `'a`
-- static variants : discriminated unions, declared with `datatype` form
-- records, `{a=1 b=2}`, with Row Polymorphism (a form of Structural Typing)
-- polymorphic variants : declared implicitly, `(:thingy n)`
-
-The type system is **not** unified. This means that there is no common type compatibility between numbers, strings, variants,
+The type system is *not* unified. This means that there is no common type compatibility between numbers, strings, variants,
  or records. (see [what is a unified type system?](http://stackoverflow.com/questions/4233112/what-is-a-unified-type-system))
 
 ### Strong Static Typing, with Type-Inference
