@@ -65,18 +65,22 @@ Invalid infinite type constructions are not limited to single types. Multiple ty
 (typealias container {contains='a})
 
 ;; invalid infinite type
-(typealias b {b=container b})
+(typealias b1 (container b1))
+(typealias b2 (container (container b2)))
+(typealias b3 (container (container (container b3))))
 ```
+These are all invalid infinite types, because there is no optionality to the recursion. 
 
-The type `b` is infinite because it has no optionality to it's recursion. Every `b` must contain a `container b`, which must contain a `b`, and so on. The simplest way to avoid this is to use the `maybe` type to introduce optionality to the recursion.
+The simplest way to avoid this is to use the `maybe` type to introduce optionality to the recursion.
 
 ```scheme
 ;; parametric container
 (typealias container {contains='a})
 
 ;; valid types, with optionality in recursion
-(typealias b { b=(maybe (container b)) })
-(typealias c { c=(container (maybe c)) })
+(typealias b1 (container (maybe b1)))
+(typealias b2 (container (container (maybe b2))))
+(typealias b3 (container (container (container (maybe b3)))))
 ```
 
 ### References
