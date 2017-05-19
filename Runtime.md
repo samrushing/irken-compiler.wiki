@@ -2,9 +2,9 @@ Irken's runtime is a static tagged runtime, which does _not_ perform parametric 
 
 Like a static runtime, Irken emits efficient static code for non-polymorphic operations, such as integer arithmetic, or field access to non-polymorphic record fields.
 
-Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. It uses runtime type tags to perform record field lookups on polymorphic record types (see below). It also uses runtime type tagging to enable the garbage collector to work without needing extra data from the compiler on the composition of the stack and the layout of aggregate types. This simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
+Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. This allows the garbage collector to look at any machine-word value and determine if it is a pointer or not. In addition, boxed allocations (like records and boxed variants) also contain a type-header. This allows lookup_field to perform dynamic record field lookups by looking at the type tag (see below). The fact that every piece of data is tagged simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
 
-> Irken's runtime is very similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags values to distinguish between immediates and pointers, and uses runtime polymorphic dispatch for objects. 
+> Irken's runtime is very similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags values to distinguish between immediates and pointers, and uses runtime polymorphic dispatch for objects. However, OCaml immediates do not carry information about their specific type, only variants and boxed types do.
 
 ### Record field lookup
 
