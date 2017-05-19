@@ -1,6 +1,6 @@
 Irken's runtime is a static tagged runtime, which does _not_ perform parametric instantiation. This makes it a mixture of what you normally see in static and dynamic runtimes. 
 
-Like a static runtime, Irken emits efficient static code for non-polymorphic operations, such as integer arithmetic, or field access in non-polymorphic record types.
+Like a static runtime, Irken emits efficient static code for non-polymorphic operations, such as integer arithmetic, or field access in non-polymorphic record fields.
 
 Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. It uses runtime type tags to perform record field lookups on polymorphic record types (see below). It also uses runtime type tagging to enable the garbage collector to work without needing extra data from the compiler on the composition of the stack and the layout of aggregate types. This simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
 
