@@ -1,6 +1,6 @@
 Like Scheme, Irken is properly tail recursive. Even Irken's imperative-style looping constructs, such as `loop`, are built from tail-recursion.
 
-__What is tail recursion?__ In non-tail recursive function calls, the current stack frame is preserved so after the function returns, the program execution can continue right after the function call. A tail recursive call is made at the very end of a function, where there is no reason to preserve the current stack, because there is no more code to execute. As a result, when tail-recursion-optimization detects a function call in the _tail position_, it collapses out the current stack frame, causing the next function called to return directly to the current function's caller.
+__What is tail recursion?__ In non-tail recursive function calls, the current stack frame is preserved so after the next function returns, the program execution can continue immediately after the function call. A tail recursive call is made at the very end of a function, where there is no reason to preserve the current stack, because there is no more code to execute. As a result, when tail-recursion-optimization detects a function call in the _tail position_, it collapses out the current stack frame, causing the next function called to return directly to the current function's caller.
 
 For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
 
