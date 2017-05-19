@@ -2,7 +2,7 @@ Like Scheme, Irken is properly tail recursive. Even Irken's imperative-style loo
 
 > _What is tail recursion optimization?_ In non-tail recursive function calls, the current function's stack frame is preserved during the function call, so the function can return to the place the call was made. A tail recursive call is made at the very end of a function, where there is no reason to preserve the current function's stack. As a result, when tail-recursion-optimization detects a function call in the _tail position_, it collapses out the current stack frame, causing the function called to return directly to the caller.
 
- The compiler detects tail-recursive calls, and the resulting machine code performs a direct jump without pushing a stack-frame. For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
+For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
 
 ```scheme
 (define length
