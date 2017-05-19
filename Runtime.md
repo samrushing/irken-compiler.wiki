@@ -1,6 +1,7 @@
-Irken's runtime is a static tagged runtime, which does _not_ perform parametric instantiation. This makes it a mixture of what you normally see in static and dynamic runtimes. In the future, Irken could have a static tagless runtime with parametric instantiation, like C++ and CLR. 
+Irken's runtime is a static tagged runtime, which does _not_ perform parametric instantiation. This makes it a mixture of what you normally see in static and dynamic runtimes. 
 
-> Note: OCaml has a hybrid runtime, as it uses tagless parametric instantiation for functions, and polymorphic dynamic dispatch for objects.
+> In the future, Irken could have a static tagless runtime with parametric instantiation, like C++ and CLR. 
+OCaml has a hybrid runtime, as it uses tagless parametric instantiation for functions, and polymorphic dynamic dispatch for objects.
 
 Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. It uses runtime type tags to perform record field lookups on polymorphic record types (see below). It also uses runtime type tagging to enable the garbage collector to work without needing extra data from the compiler on the composition of the stack and the layout of aggregate types. This simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. However, there is nothing in the language that requires runtime type tagging. 
 
@@ -16,7 +17,7 @@ If a record field is __used in more than one record type__, such as `.x` in the 
 
 (For the code, see [emit-record-get](https://github.com/samrushing/irken-compiler/blob/0c37e64655c631db147a189e29168c9d738775a1/self/llvm.scm#L222) and [guess-record-type](https://github.com/samrushing/irken-compiler/blob/6bbf1fe0e4a8aef47d5022aff5840ea7af537136/self/backend.scm#L131))
 
-> Note: Unfortunately, this means that the performance of field lookups is slower if field names are re-used in multiple types, even if those types are _never used polymorphically_. In the future this can be fixed with parametric instantiation for non-polymorphic uses.
+> Unfortunately, this means that the performance of field lookups is slower if field names are re-used in multiple types, even if those types are _never used polymorphically_. In the future this can be fixed with parametric instantiation for non-polymorphic uses.
 
 
 Because the Irken C-backend is currently a whole-program compiler only, `lookup_field()` is implemented as a nested-switch dispatch table, which a C compiler [will optimize into jump table or linked branch (binary search)](http://stackoverflow.com/questions/14067547/how-switch-case-statement-implemented-or-works-internally).
