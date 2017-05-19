@@ -18,7 +18,7 @@ Working with types like `maybe` is safe because it requires an explicit unfold o
 
 We use `match` to unfold the possible values of `maybe`, and Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
 
-#### Type Recursion and Infinite Types
+### Type Recursion and Infinite Types
 
 Because NULL is not an allowed value for every type, for a recursive type-construction to be valid, it must contain variant branches which allow it to be optionally non-recursive. For example, the following type construction is invalid, because it is an _infinite type_:
 
@@ -42,7 +42,7 @@ There is no way to end the construction, because every `(nested:t ...)` must con
 (list:cons 1 (list:cons 2 (list:cons 3 (list:nil))))
 ```
 
-#### Records are non-recursive
+### Records types are non-recursive
 
 Because types can not be optionally Null, Irken records are not allowed to be directly recursive. Consider the following record type:
 
@@ -79,6 +79,6 @@ The type `b` is infinite because it has no optionality to it's recursion. Every 
 (typealias c { c=(container (maybe c)) })
 ```
 
-#### References
+### References
 
 * [Cornell lecture on Infinite Types, isorecursion, and eqirecursion](https://www.cs.cornell.edu/courses/cs4110/2012fa/lectures/lecture27.pdf)
