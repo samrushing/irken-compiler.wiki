@@ -18,7 +18,7 @@ Working with potentially recursive union types like `maybe` is safe because it r
 
 We use `match` to unfold the possible values of `maybe`, and Irken's pattern matching requires us to handle every possibility. If we had omitted the case for `(maybe:no)` it would be a compiler error.
 
-#### Type Recursion
+#### Type Recursion and Infinite Types
 
 Because NULL is not an allowed value for every type, for a type-construction in Irken to be valid, it must contain variant branches which allow it to be optionally non-recursive. For example, the following type construction is invalid, because it is an _infinite type_:
 
@@ -42,19 +42,23 @@ There is no way to end the construction, because every `(nested:t ...)` must con
 (list:cons 1 (list:cons 2 (list:cons 3 (list:nil))))
 ```
 
-This is why records in Irken can not be recursively defined. Consider the following record type:
+#### Records are non-recursive
+
+Because types can not be optionally Null, Irken records are not allowed to be directly recursive. Consider the following record type:
 
 ```scheme
 (typealias nested { next=nested } )
 ```
 
-This type is _infinite_, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested type above. In order to create a valid type, we must introduce optionality to the recursion, as in:
+This type is _infinite_, and thus invalid, because there is no way to construct a finite version of this type, for the same reason as our nested datatype example above above. In order to create a valid type, we must introduce optionality to the recursion, as in:
 
 ```scheme
 (typealias nested { next=(maybe nested) } )
 ```
 
-Invalid infinite type constructions are not limited to single types. Parametric types can also be combined to form invalid infinite type constructions. For example:
+### Mutually Infinite Types
+
+Invalid infinite type constructions are not limited to single types. Multiple types may be combined, possibly via parametrics, to form invalid infinite type constructions. For example:
 
 ```scheme
 ;; valid parametric container
@@ -70,8 +74,9 @@ The type `b` is infinite because it has no optionality to it's recursion. Every 
 ;; parametric container
 (typealias container {contains='a})
 
-;; invalid infinite type
+;; valid types, with optionality in recursion
 (typealias b { b=(maybe (container b)) })
+(typealias c { c=(container (maybe c)) })
 ```
 
 #### References
