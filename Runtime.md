@@ -18,10 +18,9 @@ If a record field is __used in more than one record type__, such as `.x` in the 
 
 > Unfortunately, this means that the performance of field lookups is slower if field names are re-used in multiple types, even if those types are _never used polymorphically_. In the future this can be fixed with parametric instantiation for non-polymorphic uses.
 
-
 Because the Irken C-backend is currently a whole-program compiler only, `lookup_field()` is implemented as a nested-switch dispatch table, which a [C compiler will optimize](http://stackoverflow.com/questions/14067547/how-switch-case-statement-implemented-or-works-internally) into a jump table or linked branch (binary search).
 
-TODO: explain how the VM implements record field lookup
+Currently, the bytecode backend performs the [same optimization](https://github.com/samrushing/irken-compiler/blob/master/self/bytecode.scm#L424), encoding unambigious field lookups as static `tupref` instructions, and potentially polymorphic ones as dynamic lookup `rref` instructions. 
 
 ### Continuation Passing Style
 
