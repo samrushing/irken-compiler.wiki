@@ -4,7 +4,7 @@ Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it
 
 Like a static runtime, Irken emits efficient static code for non-polymorphic operations, such as integer arithmetic, or field access in non-polymorphic record types.
 
-> This means all immediate types take up a full machine word in Irken, even boolean and char values. The Irken runtime is very similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags pointers, and uses runtime polymorphic dispatch for objects. In the future, Irken could have a static tagless runtime with parametric instantiation, like C++ with RTTI and CLR. This would mean storing headers on records, indicating their type, and telling the GC where pointers are located.
+> This means all immediate types take up a full machine word in Irken, even boolean and char values. The Irken runtime is very similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags pointers, and uses runtime polymorphic dispatch for objects. In the future, Irken could have a static untagged runtime with parametric instantiation, like C++ with RTTI and CLR. This would mean storing headers on records, indicating their type, and telling the GC where pointers are located - instead of tagging every value.
 
 ### Record field lookup
 
