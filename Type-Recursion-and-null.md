@@ -9,7 +9,7 @@ In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not a
 Working with potentially recursive union types like `maybe` is safe because it requires an explicit unfold operation. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
 
 ```scheme
-(define (print_value x) : ( (maybe string) -> #u )
+(define (print_value x)  ;; type is : ( (maybe string) -> #u )
   (match x with
     (:yes x_value) ->  (printf "yes: " x_value "\n")
     (:no)          ->  (printf "no\n")
