@@ -39,11 +39,11 @@ Note here that the call to the `+` function is inside the recursive call (i.e., 
 Of course you may also write this in imperative style, with a `loop` and a mutable accumulator variable:
 
 ```scheme
-(define (length l)
-  (let ((acc 0))
-     (let loop (cur_l l)
-        (match cur_l with
-            ()        -> acc
+(define (length l)        
+  (let ((acc 0))                              
+     (let loop (cur_l l)                      
+        (match cur_l with                     
+            ()        -> acc                   
             (hd . tl) -> 
                (begin 
                    (set! acc (+ 1 acc))
