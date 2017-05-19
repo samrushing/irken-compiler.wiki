@@ -56,7 +56,7 @@ This type is _infinite_, and thus invalid, because there is no way to construct 
 (typealias nested { next=(maybe nested) } )
 ```
 
-### Mutually Infinite Types
+### Mutually Recursive Types
 
 Invalid infinite type constructions are not limited to single types. Multiple types may be combined, possibly via parametrics, to form invalid infinite type constructions. For example:
 
