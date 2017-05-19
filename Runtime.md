@@ -56,4 +56,6 @@ Functions used in different places with different concrete types could be emit s
 
 ### Image Dump/Load
 
-The copying collector enables Irken to have a dump/load facility. An image of the running system can be dumped to disk and reloaded later very quickly. This would be useful for things like moving or distributing a computation, checkpointing, or to get a CGI to load quickly.  [Note: this requires disabling Address Space Layout Randomization, and assumes the code is not holding any foreign C-pointer references.]
+The copying collector enables Irken to have a dump/load facility. An image of the running system can be dumped to disk and reloaded later very quickly. This would be useful for things like moving or distributing a computation, checkpointing, or to get a CGI to load quickly.  
+
+> This requires disabling Address Space Layout Randomization, and assumes the code is not holding any foreign C-pointer references.
