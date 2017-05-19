@@ -10,7 +10,17 @@ For most people, picking up tail-recursive programming is relatively easy, espec
     (_ . tl) -> (+ 1 (length tl)))
 ```
 
-This function is recursive, but it's not tail-recursive. Why? Look at the recursive call to length. After calling length, it adds one to the result. When length is called, the stack will fill up with a bunch of +1 calls until it reaches the end of the list. It's O(N) time, but it's also O(N) space. 
+This function is recursive, but it's not tail-recursive. Why? Look at the recursive call to length. After calling length, it adds one to the result. When length is called, the stack will fill up with a bunch of +1 calls until it reaches the end of the list. It's O(N) time, but it's also O(N) space. For example:
+
+```scheme
+  (length (list 1 2 3 4))
+  ; stack accumulates every element:
+  ; (length (list 1 2 3 4))                                              -> (+ 1 3) -> 4
+  ;   (length (list 2 3 4))                                 -> (+ 1 2) -> 3
+  ;     (length (list 3 4))                    -> (+ 1 1) -> 2
+  ;        (length (list 4)      -> (+ 1 0) -> 1
+  ;          (length (list)   -> 0
+```
 
 The accumulator trick will fix the problem. We need to accumulate the counter first, and pass the new accumulated counter into our length function as a second parameter. We can easily hide these details inside the original length function's closure.
 
