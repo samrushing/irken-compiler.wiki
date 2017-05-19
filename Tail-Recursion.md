@@ -10,7 +10,7 @@ For most people, picking up tail-recursive programming is relatively easy, espec
     (_ . tl) -> (+ 1 (length tl)))
 ```
 
-This function is recursive, but it's not tail-recursive. Why? Look at the recursive call to length. After calling length, it adds one to the result. When length is called, the stack will fill up with a bunch of +1 calls until it reaches the end of the list. It's O(N) time, but it's also O(N) space. For example:
+This function is recursive, but it's not tail-recursive. Why? Look at the recursive call to length. After calling length, it adds one to the result. This causes the stack to fill up as we disassemble the list, and then collapse as we accumulate the counter. This runs in O(N) time, but it also unnecessarily consumes O(N) space. Here is an illustration:
 
 ```scheme
   (length (list 1 2 3 4))
