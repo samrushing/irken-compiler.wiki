@@ -35,3 +35,17 @@ The accumulator trick will fix the problem. We need to accumulate the counter fi
 ```
 
 Note here that the call to the `+` function is inside the recursive call (i.e., one of its arguments), rather than outside. This version of the `length` function is properly tail recursive, and will compute the length of a list in O(N) time and O(1) space; just like the loop you might have written in C. 
+
+Of course you may also write this in imperative style, with a `loop` and a mutable accumulator variable:
+
+```scheme
+(define (length l)
+  (let ((acc 0))
+     (let loop (cur_l l)
+        (match cur_l with
+            ()        -> acc
+            (hd . tl) -> 
+               (begin 
+                   (set! acc (+ 1 acc))
+                   (loop tl))))))
+```
