@@ -1,4 +1,4 @@
-In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not automatically allowed to be `null`. As a result, accidental runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use a union datatype such as maybe.
+In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not automatically allowed to be `null`. As a result, accidental runtime null pointer errors are impossible. Instead, if you wish for a type to be optionally present, you can use an algebraic datatype such as maybe.
 
 ```scheme
 (datatype maybe 'a  
@@ -6,7 +6,7 @@ In Irken, like [in Rust](https://doc.rust-lang.org/std/option/), types are not a
   (:no))
 ```
 
-Working with potentially recursive union types like `maybe` is safe because it requires an explicit unfold operation. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
+Working with types like `maybe` is safe because it requires an explicit unfold operation. This unfold comes in the form of `match` and pattern matching, which requires you handle every case explicitly. For example, consider the following function:
 
 ```scheme
 (define (print_value x)  ;; type is : ( (maybe string) -> #u )
