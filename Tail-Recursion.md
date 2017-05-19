@@ -1,4 +1,4 @@
-Like Scheme, Irken is properly tail recursive. Even imperative-style looping constructs, such as `loop`, are built from tail-recursion. The compiler detects tail-recursive calls and translates them into a goto (with an older version of the C backend, literally). For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
+Like Scheme, Irken is properly tail recursive. Even Irken's imperative-style looping constructs, such as `loop`, are built from tail-recursion. The compiler detects tail-recursive calls and translates them into a goto (with an older version of the C backend, literally). For most people, picking up this style of programming is relatively easy, especially when you learn the 'accumulator' trick. Let's look at a pattern-matching `length` function:
 
 ```scheme
 (define length
