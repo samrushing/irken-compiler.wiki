@@ -14,10 +14,10 @@ This function is recursive, but it's not tail-recursive. Why? Look at the recurs
 
 ```scheme
   (length (list 1 2 3 4))
-  ; stack accumulates every element:
-  ; (length (list 1 2 3 4))                                              -> (+ 1 3) -> 4
-  ;   (length (list 2 3 4))                                 -> (+ 1 2) -> 3
-  ;     (length (list 3 4))                    -> (+ 1 1) -> 2
+  ; first stack accumulates, then stack collapses
+  ; (length (list 1 2 3 4))                        -> (+ 1 3) -> 4
+  ;   (length (list 2 3 4))                  -> (+ 1 2) -> 3
+  ;     (length (list 3 4))            -> (+ 1 1) -> 2
   ;        (length (list 4)      -> (+ 1 0) -> 1
   ;          (length (list)   -> 0
 ```
