@@ -16,7 +16,7 @@ If a record field is __used in more than one record type__, such as `.x` in the 
 
 (For the code, see [emit-record-get](https://github.com/samrushing/irken-compiler/blob/0c37e64655c631db147a189e29168c9d738775a1/self/llvm.scm#L222) and [guess-record-type](https://github.com/samrushing/irken-compiler/blob/6bbf1fe0e4a8aef47d5022aff5840ea7af537136/self/backend.scm#L131))
 
-> Unfortunately, this means that the performance of field lookups is slower if field names are re-used in multiple types, even if those types are _never used polymorphically_. In the future this can be fixed with parametric instantiation for non-polymorphic uses.
+> Unfortunately, this means that the performance of field lookups is slower if field names are re-used in multiple types, even if those types are _never used polymorphically_. In the future this can be fixed with parametric instantiation for non-polymorphic uses in the c-backend, and perhaps JIT and Polymorphic Inline Caching in the VM.
 
 Because the Irken C-backend is currently a whole-program compiler only, `lookup_field()` is implemented as a nested-switch dispatch table, which a [C compiler will optimize](http://stackoverflow.com/questions/14067547/how-switch-case-statement-implemented-or-works-internally) into a jump table or linked branch (binary search).
 
