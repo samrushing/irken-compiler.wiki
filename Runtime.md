@@ -48,8 +48,11 @@ The garbage collector is a very simple Cheney two-space copying collector. It co
 
 ### Towards a More Static Runtime
 
-In the future, Irken could have a static untagged runtime with parametric instantiation, like CLR without the JIT. This would mean storing headers on records, indicating their type, and telling the GC where pointers are located - instead of tagging every value. Functions used in different places with different concrete types could be emit separately for each type, while functions used polymorphically on existential types would perform dynamic field lookups at runtime.
+In the future, Irken could have a static untagged runtime with parametric instantiation, like CLR (with or without the JIT). 
 
+This would mean storing headers on records, indicating their type, and telling the GC where pointers are located - instead of tagging every value. 
+
+Functions used in different places with different concrete types could be emit separately for each type, while functions used polymorphically on existential types would perform dynamic field lookups at runtime.
 
 ### Image Dump/Load
 
