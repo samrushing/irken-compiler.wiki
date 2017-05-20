@@ -2,7 +2,7 @@ Irken's runtime is a static tagged runtime, which does _not_ perform parametric 
 
 Like a static runtime, Irken emits efficient static code for non-polymorphic operations, such as integer arithmetic, or field access to non-polymorphic record fields.
 
-Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. This allows the garbage collector to look at any machine-word value and determine if it is a pointer or not. In addition, boxed allocations (like records and boxed variants) also contain a type-header. This allows lookup_field to perform dynamic record field lookups by looking at the type tag (see below). The fact that every piece of data is tagged simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
+Like a dynamic runtime, every machine-word in Irken's runtime is tagged. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. This allows the garbage collector to look at any machine-word value and determine if it is a pointer or not. In addition, boxed allocations (like records and boxed variants) also contain a type-header. This allows lookup_field to perform dynamic record field lookups by looking at the type tag (see below). The fact that every piece of data is tagged simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
 
 > Irken's runtime is similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags values to distinguish between immediates and pointers, and uses runtime polymorphic dispatch for objects. 
 
@@ -28,18 +28,20 @@ After typing and optimization, the program is transformed into a Continuation Pa
 
 ### Type Tagging
 
-This chart illustrates the type tagging on 32bit binary words:
+This chart illustrates tagging on 32bit binary words:
 
 ```
    xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xxx1       integer
    xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx00       pointer
-   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx10       char, bool, undefined, immediate variants
+   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tt10       char, bool, undefined, immediate variants
    
 Boxed object header:
 
-   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tttt       t = object type, x = number of words in boxed object
+   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tttt       t = tag, x = number of words in boxed object
 
 ```
+
+It's important to note that tags are not all globally unique type tags. Immediates, Records, and Polymorphic variants receive global type tags, while static variants share tags. 
 
 #### Integers
 
