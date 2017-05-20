@@ -28,6 +28,19 @@ After typing and optimization, the program is transformed into a Continuation Pa
 
 ### Type Tagging
 
+This chart illustrates the type tagging on 32bit binary words:
+
+```
+   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xxx1       integer
+   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx00       pointer
+   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx10       char, bool, undefined, immediate variants
+   
+Boxed object header:
+
+   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tttt       t = object type, x = number of words in boxed object
+
+```
+
 #### Integers
 
 Integers are tagged with a single bit, the least significant. This allows the runtime to distinguish an integer by looking only at this bit. Any odd value is an integer. This means our int datatype loses one bit of information. In the 16-bit days, this was horribly painful. In the 32-bit days, it was a mild inconvenience. Today, with 64 bits, I would claim that it hardly matters at all.
@@ -36,9 +49,11 @@ Integers are tagged with a single bit, the least significant. This allows the ru
 
 Characters, Booleans(`#t`, `#f`), Undefined (`#u`) `list:nil`, variant types, etc... are all represented with the second bit set and lowest bit cleared (i.e., multiples of 2, but not 4). A datatype declaration with an empty variant constructor is also represented from this code space. This allows all these values to be stored in a single word, and thus in a register.
 
-#### Pointer Types
+#### Pointers and Boxed Types
 
-All pointer types have a one-word header stored on the heap. The lowest byte of this header gives a type code (allowing the runtime to distinguish between the variants of datatypes, and between builtin types). The remainder of the word gives the number of words to follow. Pointer types are distinguished at runtime by having their lowest two bits cleared - in other words, they are aligned to (at least) a 32-bit boundary.
+Pointer types have their two least significant bits cleared - in other words, they are always 32-bit aligned. They point to a boxed type. 
+
+All boxed types stored in the heap have a one-word header. The lowest byte of this header gives a type code (allowing the runtime to distinguish between the variants of datatypes, and between builtin types). The remainder of the word gives the number of words to follow. 
 
 ### The Garbage Collector
 
