@@ -31,13 +31,15 @@ After typing and optimization, the program is transformed into a Continuation Pa
 This chart illustrates tagging on 32bit binary words:
 
 ```
-   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xxx1       integer
-   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx00       pointer
-   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tt10       char, bool, undefined, immediate variants
+   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xxx1    integer
+   xxxx xxxx xxxx xxxx | xxxx xxxx xxxx xx00    pointer
+   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tt10    char, bool, undefined, 
+                                                immediate variants
    
 Boxed object header:
 
-   xxxx xxxx xxxx xxxx | xxxx xxxx tttt tttt       t = tag, x = number of words in boxed object
+   nnnn nnnn nnnn nnnn | nnnn nnnn tttt tttt    t = tag, 
+                                                x = number of words in boxed object
 
 ```
 
