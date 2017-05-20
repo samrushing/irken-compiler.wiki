@@ -4,7 +4,7 @@ Like a static runtime, Irken emits efficient static code for non-polymorphic ope
 
 Like a dynamic runtime, every piece of data in Irken's runtime is tagged with it's type. This means all Irken immediate types take up a full machine word in Irken, even boolean and char values. This allows the garbage collector to look at any machine-word value and determine if it is a pointer or not. In addition, boxed allocations (like records and boxed variants) also contain a type-header. This allows lookup_field to perform dynamic record field lookups by looking at the type tag (see below). The fact that every piece of data is tagged simplifies debugging enormously, and allows the runtime to print out objects in a useful manner. 
 
-> Irken's runtime is very similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags values to distinguish between immediates and pointers, and uses runtime polymorphic dispatch for objects. However, OCaml immediates do not carry information about their specific type, only variants and boxed types do.
+> Irken's runtime is similar to [OCaml's runtime](https://realworldocaml.org/v1/en/html/memory-representation-of-values.html), which tags values to distinguish between immediates and pointers, and uses runtime polymorphic dispatch for objects. However, OCaml immediates do not carry information about their specific type, only variants and boxed types do.
 
 ### Record field lookup
 
