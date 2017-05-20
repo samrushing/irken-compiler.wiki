@@ -39,7 +39,7 @@ This chart illustrates tagging on 32bit binary words:
 Boxed object header:
 
    nnnn nnnn nnnn nnnn | nnnn nnnn tttt tttt    t = tag, 
-                                                x = number of words in boxed object
+                                                n = number of words in boxed object
 
 ```
 
