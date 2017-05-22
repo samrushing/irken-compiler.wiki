@@ -236,7 +236,18 @@ Clojure procedures support variable length argument lists and optional named arg
 (my-fn "1" "2" :optional "Present") ; -> "12Present"
 ```
 
-Irken is statically typed, and has no argument overloading or optional named arguments. However, in some cases macros can be used to provide a similar facility. If there are only a couple optional arguments, the permutations can be expanded directly:
+Irken is statically typed, and has no argument overloading or optional named arguments. However, in some cases macros can be used to provide a similar facility. For example, a string-concatenation function can take any number of strings by composing occurances of a two argument string-concat.
+
+```scheme
+(define (concat-2 a b) (format a b))
+(defmacro concat
+  (concat a) -> a
+  (concat a b) -> (concat-2 a b)
+  (concat a b c ...) -> (concat c ... (concat-2 a b)))
+(concat "1" "2" "3" "4")
+```
+
+If there are only a couple optional named arguments, the permutations can be expanded directly:
 
 ```scheme
 (define (my-fn-inner a b optional) (format a b optional))
