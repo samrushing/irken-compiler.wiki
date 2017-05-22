@@ -4,7 +4,7 @@ Irken is a simplified, statically-typed dialect of Scheme. It uses an ML-like ty
 
 If you prefer to jump right to the action, skip to the [[Simple Code Examples]]
 
-To build Irken, see the [README.md](https://github.com/samrushing/irken-compiler/blob/master/README.md)
+To build Irken, see the [README](https://github.com/samrushing/irken-compiler/blob/master/README.md)
 
 We think Irken is cool because:
 
