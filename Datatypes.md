@@ -62,8 +62,6 @@ In Irken, you can also use variants ad-hoc, without making any type declarations
 Next let's define a function that operates over dynamic variants, using pattern matching:
 
 ```scheme
-; "fun" is parametric in 'a and 'b, ( |thingy='a pair=('a 'b)| -> 'a )
-
 (define fun        
   (:thingy n) -> n
   (:pair n _) -> n
@@ -76,11 +74,12 @@ Next let's define a function that operates over dynamic variants, using pattern 
 (map fun (LIST (:thingy "a") (:pair "b" "c")))  ;; -> ("a" "b")
 ```
 
-The type for the function `fun` is written:  `|thingy='a pair=('a,'b)|`
+The function `fun` is parametric, and it's type is written  `(|thingy='a pair=('a,'b)| -> 'a)`
 
-This means `fun` will accept any polymorphic variant of the following shape: 
-* a variant called `thingy` containing one element (of type 'a); or 
-* a variant named `pair` containing two elements (where the first one is the same 'a type held by thingy)
+This means `fun` will: 
+* accept a variant called `thingy` containing one element (of type 'a); or 
+* accept a variant named `pair` containing two elements (where the first one is the same 'a type held by thingy)
+* return a value of type `'a`, the same type as the first element of the variants
 
 Polymorphic variants are very handy; their ease of use, without declaration, anywhere, feels like a dynamically typed language like Python, yet they come with strong compile-time type-safety. 
 
