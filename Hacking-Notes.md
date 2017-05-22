@@ -11,6 +11,7 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: inference predicate type args]]
 * [[zz-note: row optional polymorphic records]]
   * [[zz-node: heterogeneous lists of maps]]
+* [[zz-note: thread safety in runtime]]
 
 ### Debugger Support
 
