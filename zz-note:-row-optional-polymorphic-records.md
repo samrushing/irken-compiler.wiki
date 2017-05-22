@@ -4,15 +4,15 @@ Today these structures are very cumbersome to support in Irken. This note outlin
 
 ### Row Optional Polymorphic Records
 
-The idea is to specify certain fields as optional, and then allow their types to match records which do or do not contain those fields. Optional fields would merge into any open record specification as optional fields for the type. 
+The idea is to specify certain fields as optional, and then allow their types to match records which do or do not contain those fields. Optional fields would merge into any open record specification as optional fields for the type. An optional and non-optional occurrence of a field unify into an optional occurrence of the field. 
 
 ```scheme
-(list { a=1 b?=2 } { a=1 c?=3 }) : (list { a=int b?=int c?=int ... })
+(list { a=1 b?=2 } { a=1 c?=3 } { a=1 b=1 } ) : (list { a=int b?=int c?=int ... })
 ```
 
 Accesses to optional fields would have to match some known optional field, and would be an error if the optional field was never a part of the type. Normally, accessing an optional field would produce a maybe type:
 
-```
+```scheme
 (match rec.b with 
    (maybe:yes value) -> (handle-b value)
    (maybe:no)        -> (handle-b-missing))
@@ -20,9 +20,31 @@ Accesses to optional fields would have to match some known optional field, and w
 
 Alternatively, pattern matching could be used to directly test for the field presence:
 
+```scheme
 (match rec with { a=a ... } -> (handle-a a))
 (match rec with { b=b ... } -> (handle-b b))
 (match rec with { c=c ... } -> (handle-c c))
+```
 
+### Example Use Case
 
+One example use case is libraries like [Clojure Hiccup](https://github.com/weavejester/hiccup/wiki/Syntax). This allows the creation of html documents from data-structures, or data-structures from html documents. In Irken such a facility could be type-checked, but to be reasonably expressable Irken needs support for optional record fields. Here are some examples:
 
+```scheme
+(html (:a { href="http://www.foo.com" } "Link Text" ))
+(html (:a { href="http://www.foo.com" target="_blank"} "Link Text")) 
+(html (:div { id="email" class="selected starred"} "Div Content")
+```
+
+A full document can be expressed entirely in Hiccup. In Irken, this would look something like:
+
+```scheme
+(:html {} 
+   (:head {} (list))
+   (:body {} (list
+     (:text "Some body text")
+     (:a { href = "http://www.foo.com" } "Linked Text")
+     (:div { class="bar" } "Div Content")
+   )
+)
+```
