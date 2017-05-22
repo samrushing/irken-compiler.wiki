@@ -33,3 +33,7 @@ The VM/bytecode backend runs about 3-4 times slower than the others, but compile
 The compiler now ships with a bytecode bootstrap image rather than a pre-compiled C bootstrap.
 
 Since you made it this far, you might be interested in reading some of the entries on my blog, http://alien.nightmare.com/.
+
+----
+
+Next: [[Footnotes]]
