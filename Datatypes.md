@@ -91,7 +91,7 @@ Irken supports records based on [[Row Polymorphism]], a form of compile-time [St
 
 Before we explain what that means, let's cover the basics of Structural Typing. This means that a record is type-compatible with a record type if it contains a matching set of fields, no subtyping relationship is required. These fields can by any datatype, including functions and other records. 
 
-Let's start by defining a record. While you can declare record types, there is no need to. You can simply create records and use them.
+Let's start by creating  a record. While you can declare a type-signature for record types, there is no need to. You can simply create and use them ad-hoc, and they are still statically type-checked.
 
 ```scheme
 (define my-record {name="Fred" age=28 alive=#t})
