@@ -56,7 +56,7 @@ Because Irken and Clojure are both s-expression languages based on Lisp and Sche
 
 ### Tuples
 
-In Clojure, like Lisp, tuples are represented as lists. However, the semantics of tuples and lists are very different. Tuples are of fixed size where position has meaning, while (unsorted) lists are of variable size where position has no meaning. Here are some tuples and lists in Clojure
+In Clojure, like Lisp, tuples are represented as lists. However, the semantics of tuples and lists are very different. Tuples are of fixed size where position has meaning, while lists are of variable size where position has no special meaning. Here are some tuples and lists in Clojure
 
 ```clojure
 (x y z)                ;; a 3d vector tuple
@@ -64,11 +64,11 @@ In Clojure, like Lisp, tuples are represented as lists. However, the semantics o
 (1 2 3 4 5 2 3 4)      ;; a list of numbers
 ```
 
-In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. Here we will consider only polymorphic variants, since they are closer to programming in Clojure. For more information about type declarations, see [[Datatypes]].
+In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. Here we will consider only polymorphic variants, since they are closer to programming in Clojure. For more information, see [[Datatypes]].
 
 ```scheme
-(:vec3d  x y z)              ;; a variant tagged :vec3d
-(:user   username password)  ;; a variant tagged :user
+(:vec3d  x y z)              ;; a polymorphic variant tagged :vec3d
+(:user   username password)  ;; a polymorphic variant tagged :user
 (list 1 2 3 4 5 2 3 4)       ;; a list of numbers
 ```
 
@@ -76,7 +76,7 @@ Irken variants get their safety from type-inference and exhaustive pattern match
 
 ### Pattern Matching
 
-In Clojure we might destructure and print a 3d vector using pattern matching. We can call this function with any arguments, and only at runtime will we be given an error if it receives an argument which isn't a three tuple of floats. 
+In Clojure we might destructure and print a 3d vector using pattern matching. We can call this function with any arguments, and only at runtime will we be given an error if it receives an argument which isn't a three tuple of floats. Clojure has no idea if that argument was intended to be a 3d vector or not.
 
 ```clojure
 ;; Clojure
@@ -87,14 +87,16 @@ In Clojure we might destructure and print a 3d vector using pattern matching. We
 (print-vec [3 2])   ;; runtime error
 ```
 
-In Irken, pattern matching is type-inferred and statically checked at compile time. If the shape of our pattern match isn't the same as the shape of our data, it's a compile time error. If we somehow hand a different type of variant to this function, it's a compile time error. If we missed a case that can occur at our pattern match, it's a compile time error.
+In Irken, pattern matching is type-inferred and statically checked at compile time, and tuples are represented using _variants_. If the shape of our pattern match isn't the same as the shape of our data, it's a compile time error. If we pass variant to this function that it's pattern matching doesn't handle, it's a compile time error. If the number and type of the arguments in our pattern match are not the same as when we packed our tuple variant, it's a compile time error.
 
 ```scheme
 ;; Irken
-(define print-vec
-  (:vec3d x y z) -> (printf "(" (float x) "," (float y) "," (float z) ")\n"))
+(define (print-vec vec3d)
+  (match vec3d with
+    (:vec3d x y z) -> (printf "(" (float x) "," (float y) "," (float z) ")\n")))
 (print-vec (:vec3d 3 2 4))
 (print-vec (:vec3d 2 1))    ;; compile time error
+(print-vec (:other 1 2 3))  ;; compile time error
 ```
 
 We might intend to use 2d vectors as well, in which case we can name them with their own variant type, and extend our pattern match:
@@ -107,7 +109,6 @@ We might intend to use 2d vectors as well, in which case we can name them with t
 (print-vec (:vec3d 3 2 4))
 (print-vec (:vec2d 2 1)) 
 ```
-
 
 ### Clojure Maps vs Irken Records
 
