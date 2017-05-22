@@ -231,9 +231,12 @@ For more detail, see Irken's [[macro|macros]] documentation.
 Clojure procedures support variable length argument lists and optional named arguments.
 
 ```clojure
-(defn my-fn [a b & {:keys [optional] :or {optional "Missing"} }] (str a b optional))
-(my-fn "1" "2" )  ; -> "12Missing"
-(my-fn "1" "2" :optional "Present") ; -> "12Present"
+(defn my-fn-varargs [& rest] (str rest))
+(defn my-fn-named [a b & {:keys [optional] :or {optional "Missing"} }] (str a b optional))
+
+(my-fn-varargs "1" "2" "3" "4")             ; -> "1234"
+(my-fn-named "1" "2" )                      ; -> "12Missing"
+(my-fn-named "1" "2" :optional "Present")   ; -> "12Present"
 ```
 
 Irken is statically typed, and has no argument overloading or optional named arguments. However, in some cases macros can be used to provide a similar facility. For example, a string-concatenation function can take any number of strings by composing occurances of a two argument string-concat.
