@@ -54,8 +54,8 @@ A full document can be expressed entirely in Hiccup. In Irken, this would look s
 JSON maps routinely contain optional fields. These are cumbersome to represent in current Irken. However, with optional fields, they become easy.
 
 ```json
-[  { "Name" = "David", "Email" = "foo@foo.com" },
-   { "Name" = "Fred" } ]
+[  { "Name" : "David", "Email" : "foo@foo.com" },
+   { "Name" : "Fred" } ]
 ```
 
 ```scheme
