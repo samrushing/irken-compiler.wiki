@@ -170,5 +170,6 @@ This means, for example, it's not possible to write a single function which take
 (printf (int 1) "two" (sym `three))
 ```
 
+----
 
 Next: [[Reader Syntax]]
