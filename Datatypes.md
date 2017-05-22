@@ -118,10 +118,8 @@ print-name: {name=string, ...}
 
 Rows are a very powerful feature, and one that you won't find in Standard ML or Haskell. Of the mainstream ML's, only OCaml supports them, and uses them as the base for their OO/class features. 
 
-To read more, see [[Row Polymorphism]].
+To read more about records, see [[Row Polymorphism]].
 
-### Lists
-
-
+----
 
 Next: [[Pattern Matching]]
