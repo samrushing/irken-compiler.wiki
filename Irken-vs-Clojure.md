@@ -191,18 +191,19 @@ For more detail, see Irken's [[macro|macros]] documentation.
 
 ### Variable Length Argument Lists, Named Arguments
 
-Clojure procedures support variable length argument lists and optional named arguments.
+Clojure procedures directly support variable length argument lists and optional named arguments. Of course with no compile time checking.
 
 ```clojure
 (defn my-fn-varargs [& rest] (str rest))
-(defn my-fn-named [a b & {:keys [optional] :or {optional "Missing"} }] (str a b optional))
+(defn my-fn-named [a & {:keys [optional] :or {optional "Missing"} }] (str a optional))
 
 (my-fn-varargs "1" "2" "3" "4")             ; -> "1234"
-(my-fn-named "1" "2" )                      ; -> "12Missing"
-(my-fn-named "1" "2" :optional "Present")   ; -> "12Present"
+(my-fn-named "1" )                      ; -> "1Missing"
+(my-fn-named "1" :optional "Present")   ; -> "1Present"
+(my-fn-named "1" :foobar "Blah")        ; runtime error
 ```
 
-Irken is statically typed, and has no argument overloading or optional named arguments. However, in some cases macros can be used to provide a similar facility. For example, a string-concatenation function can take any number of strings by composing occurances of a two argument string-concat.
+In Irken, variable length argument lists and optional named arguments are decoded with macros into statically typed function calls with fixed length argument lists. For example, a string-concatenation macro application can take any number of strings by composing occurrences of a two argument string-concat function.
 
 ```scheme
 (define (concat-2 a b) (format a b))
@@ -212,19 +213,18 @@ Irken is statically typed, and has no argument overloading or optional named arg
   (concat a b c ...) -> (concat c ... (concat-2 a b)))
 (concat "1" "2" "3" "4")
 ```
-
-Optional named arguments may be decoded using macros:
+Optional named arguments can also be decoded using macros: (note, the `__rec__` parameter can't be made hygenic in this macro until [this patch](https://github.com/samrushing/irken-compiler/pull/51) is accepted)
 
 ```scheme
 (define (my-fn-inner a rest) (format a rest.optional))
 (defmacro my-fn-args
-  (my-fn-args <optional=> opt) -> (set! __args_rec__.optional opt)
+  (my-fn-args <optional=> opt) -> (set! __rec__.optional opt)
   (my-fn-args name value rest ...) -> (begin (my-fn-args name value) (my-fn-args rest ...)))
 (defmacro my-fn
   (my-fn a rest ...) ->
-     (let ((__args_rec__ {optional="Missing"}))
+     (let ((__rec__ {optional="Missing"}))
         (my-fn-args rest ...)
-        (my-fn-inner a rec)))
+        (my-fn-inner a __rec__)))
 
 (my-fn "1" optional= "Present")
 ```
