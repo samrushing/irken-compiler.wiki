@@ -20,3 +20,7 @@ One interesting gotcha about catching exceptions is that because everything is a
   )
 
 ```
+
+----
+
+Next: [[Tail Recursion]]
