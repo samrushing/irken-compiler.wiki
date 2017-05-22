@@ -22,4 +22,5 @@
 
 ----
 
+[Building Irken](https://github.com/samrushing/irken-compiler/blob/master/README.md)<br>
 [[Hacking Notes]]<br>
