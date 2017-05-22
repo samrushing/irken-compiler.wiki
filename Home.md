@@ -22,9 +22,9 @@ The compiler and libraries are distributed under a simplified BSD License.
 * Strongly Static Typed, with Global Type Inference
 * Garbage Collected, currently with a [Cheney two-space copying collector](https://en.wikipedia.org/wiki/Cheney%27s_algorithm)
 * Parametric types (Generics) and Row Polymorphism (Structural Typing), see [[Datatypes]]
-* First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency
+* First Class [Continuations](https://en.wikipedia.org/wiki/Continuation), enabling many features, including very lightweight concurrency, and [ambigious choices](http://matt.might.net/articles/programming-with-continuations--exceptions-backtracking-search-threads-generators-coroutines/)
 * [[Exceptions]]
-* No NULL pointer exceptions, see [[Type Recursion and null]]
+* No NULL pointer exceptions, see [[Recursive Types and null]]
 
 
 
