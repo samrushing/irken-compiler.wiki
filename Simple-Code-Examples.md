@@ -36,7 +36,8 @@ The type safety guarantees made by this type system make for more robust and pro
 (map double (LIST 1 2 "gotcha"))   ;; <compile error>
 ```
 
-Classical Lisp operations are available, though it's more idiomatic in Irken to use variants and [[pattern matching]] that we'll cover in the upcoming sections.
+Classical Lisp operations are available, though it's more idiomatic in Irken to use pattern matching, which we'll cover below.
+
 ```scheme
 (cons 1 '())                       ;; -> (1)
 (car (LIST 4 5 6))                 ;; -> 4
