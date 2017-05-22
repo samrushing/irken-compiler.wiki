@@ -213,15 +213,20 @@ Irken is statically typed, and has no argument overloading or optional named arg
 (concat "1" "2" "3" "4")
 ```
 
-If there are only a couple optional named arguments, the permutations can be expanded directly:
+Optional named arguments may be decoded using macros:
 
 ```scheme
-(define (my-fn-inner a b optional) (format a b optional))
+(define (my-fn-inner a rest) (format a rest.optional))
+(defmacro my-fn-args
+  (my-fn-args <optional=> opt) -> (set! __args_rec__.optional opt)
+  (my-fn-args name value rest ...) -> (begin (my-fn-args name value) (my-fn-args rest ...)))
 (defmacro my-fn
-  (my-fn a b <optional=> opt) -> (my-fn-inner a b opt)
-  (my-fn a b) -> (my-fn-inner a b "Missing"))
+  (my-fn a rest ...) ->
+     (let ((__args_rec__ {optional="Missing"}))
+        (my-fn-args rest ...)
+        (my-fn-inner a rec)))
 
-(my-fn "1" "2" optional= "Present")
+(my-fn "1" optional= "Present")
 ```
 
 ### Tail Recursion
