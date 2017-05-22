@@ -131,7 +131,6 @@ Irken `records` are a static typed data structure akin to a type-inferred C-stru
 ```scheme
 ;; Irken
 (define my-data { firstName="John" lastName="Smith" } )
-
 (define (my-function person)
    (begin 
        person.firstName ;; -> "John"
@@ -142,7 +141,7 @@ Irken `records` are a static typed data structure akin to a type-inferred C-stru
 
 ### Macros
 
-Both Clojure and Irken support creating macros with a pattern matching style, variable hygiene, and quoting. Clojure macros are based on Lisp `defmacro` and are similar to Scheme `syntax-case`, which runs arbitrary code at compile time. Irken macros are based are based on [Scheme `syntax-rules`](http://www.willdonnelly.net/blog/scheme-syntax-rules/) which doesn't run arbitrary code, but instead performs pattern based substitutions at compile time. This makes Irken macros easier to write, but also less powerful. A future version of Irken could support `syntax-case` style macros.
+Both Clojure and Irken support creating macros with a pattern matching style and variable hygiene. Clojure macros are based on Lisp `defmacro` and are similar to Scheme `syntax-case`, which runs arbitrary code at compile time. Irken macros are based are based on [Scheme `syntax-rules`](http://www.willdonnelly.net/blog/scheme-syntax-rules/) which doesn't run arbitrary code, but instead performs pattern based substitutions at compile time. This makes Irken macros easier to write, but also less powerful. A future version of Irken could support `syntax-case` style macros.
 
 Here is a simple Clojure macro which both prints the value of an expression and returns it. We place the result of the expression into `result` so it isn't evaluated twice. Because of the way Clojure macros are evaluated, we need to explicitly make `list`s for the output forms, and quote symbols we don't want defmacro to resolve.
 
@@ -155,7 +154,7 @@ Here is a simple Clojure macro which both prints the value of an expression and 
         'result))
 ```
 
-Irken's macros are based on , modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You write the shape of the input form on the left, and the output form on the right. 
+Irken's macros are based on scheme `syntax-rules`, modified to fit Irken's pattern matching syntax. This style does not require the forms to be quoted in the result expression, making writing macros a bit simpler. You write the shape of the input form on the left, and the output form on the right. 
 
 ```clojure
 ;; Irken
