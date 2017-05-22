@@ -107,7 +107,8 @@ We might intend to use 2d vectors as well, in which case we can name them with t
   (:vec3d x y z) -> (printf "vec3d (" (float x) "," (float y) "," (float z) ")\n")
   (:vec2d x y)   -> (printf "vec2d (" (float x) "," (float y) ")\n"))
 (print-vec (:vec3d 3 2 4))
-(print-vec (:vec2d 2 1)) 
+(print-vec (:vec2d 2 1))
+(map print-vec (list (:vec3d 3 2 4) (:vec2d 2 1))) 
 ```
 
 ### Clojure Maps vs Irken Records
