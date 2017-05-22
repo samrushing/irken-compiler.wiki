@@ -118,19 +118,16 @@ This means that because this function accesses `record.a` expecting an `int`, it
 (define (fa x) 
    (begin 
        (printf x.a) 
-       x
-    ))
+       x))
 
 (define (fb x) 
    (begin 
        (printf x.b) 
-       x
-    ))
+       x))
 (define (fc x) 
    (begin 
        (printf x.c) 
-       x
-    ))
+       x))
 
 (fc (fb (fa {a="1" b="2" c="3"})))
 ;; prints "123"
