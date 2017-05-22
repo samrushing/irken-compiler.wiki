@@ -9,9 +9,9 @@
 ...[[Type Declarations]]<br>
 [[Pattern Matching]]<br>
 [[Macros]]<br>
-[[Tail Recursion]]<br>
+[[Recursive Types and null]]<br>
 [[Exceptions]]<br>
-[[Type Recursion and null]]<br>
+[[Tail Recursion]]<br>
 [[Runtime]]<br>
 [[History]]<br>
 [[Footnotes]]<br>
