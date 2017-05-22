@@ -113,7 +113,7 @@ We might intend to use 2d vectors as well, in which case we can name them with t
 
 ### Clojure Maps vs Irken Records
 
-Another way to represent aggregate data in Clojure is using Maps. Fields of a map are accessed by name, offering readability benefits for code. However, as Clojure is dynamic typed, attempts to access missing fields are not caught until runtime. This can make larger codebases fragile, and increase the number of tests you need to write and run to verify the code is working correctly after a change.
+Another way to represent aggregate data in Clojure is using Maps. Fields of a map are accessed by name, offering readability benefits for code. However, because Clojure is dynamic typed, attempts to access missing fields are not caught until runtime. This can make larger codebases fragile, and increase the number of tests you need to write and run to verify the code is working correctly after a change.
 
 ```clojure
 ;; Clojure
