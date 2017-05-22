@@ -27,8 +27,6 @@ One of the biggest departures from Scheme is that lists are statically typed and
 
 Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples - a fixed size set of items where position has meaning. In Irken tuples are not stored in lists, but as _variants_, which we'll cover below.
 
-When true heterogeneous lists are required, you may make a list of variants (i.e. differentiated unions), which can be of varied types.  
-
 The type safety guarantees made by this type system make for more robust and programs that can outperform dynamic languages because it needs no runtime type checking. Let's look at some examples of lists.
 
 ```scheme
@@ -54,7 +52,7 @@ For example, if we want to create a 3d-vector (x,y,z) we could create it as a po
 (:vec3d 3 4 -3)
 ```
 
-If we want to store a heteromorphic list of ints or strings or symbols, we can create our list like this:
+When true heterogeneous lists are required, you may make a list of variants, with each variant carrying unique information. 
 
 ```scheme
 (define a_list (LIST (:int 1) (:string "two") (:symbol 'three)))
@@ -67,7 +65,7 @@ If we try to add another element to this list with a mis-matched variant type, i
 
 ### Static Variants
 
-When a set of variants are bounded and used-often, it may make sense to explicitly declare them to document their type. This is done with static variants. Here is a static variant declaration, and a list created with those variants: (See [[Datatypes]])
+When a set of variants are always connected and used-often, it may make sense to provide an explicit datatype declaration, to bound and document the type. This is done with static variants, also known as algebraic datatypes. Here is a static variant declaration, and a list created with those variants: (See [[Datatypes]])
 
 ```scheme
 (datatype thing
@@ -80,7 +78,7 @@ When a set of variants are bounded and used-often, it may make sense to explicit
 
 ### Pattern Matching
 
-Pattern matching makes operating on variant datatypes concise, and because [[pattern matching]] is exhaustive, the compiler will complain if you forget to handle a case, even when we use ad-hoc polymorphic variants. Here is a function to print the contents of our original polymorphic variant list:
+Pattern matching makes operating on variant datatypes concise and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. This is true even when we use ad-hoc polymorphic variants. Below is a function to print the contents of our original polymorphic variant list. Here lists are matched with the special form `( head . tail )`, see [[pattern matching]] for more explanation of the syntax. 
 
 ```scheme
 (define print_things
