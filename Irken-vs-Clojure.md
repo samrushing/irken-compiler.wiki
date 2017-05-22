@@ -214,9 +214,9 @@ In Irken, variable length argument lists and optional named arguments are decode
 (concat "1" "2" "3" "4")
 ; (concat "1" "2" 3 4)      ; compile time error
 ```
-Optional named arguments can also be decoded using macros: 
+Optional named arguments can also be decoded using macros. In the future, `define` could be extended to generate these definitions out of a simpler syntax.
 
-> the `__rec__` parameter below is not hygienic. fixing this requires either [this patch](https://github.com/samrushing/irken-compiler/pull/51) or [this issue](https://github.com/samrushing/irken-compiler/issues/37)
+> The `__rec__` parameter below is not hygienic. fixing this requires either [this patch](https://github.com/samrushing/irken-compiler/pull/51) or [this issue](https://github.com/samrushing/irken-compiler/issues/37)
 
 ```scheme
 (define (my-fn-inner a rest) (format a rest.optional))
