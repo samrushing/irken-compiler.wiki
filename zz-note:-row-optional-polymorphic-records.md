@@ -58,6 +58,8 @@ JSON maps routinely contain optional fields. These are cumbersome to represent i
    { "Name" : "Fred" } ]
 ```
 
+The type of this data in Irken would be:
+
 ```scheme
 (list { Name = string Email? = string })
 ```
