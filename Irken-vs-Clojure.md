@@ -126,7 +126,7 @@ Another way to represent aggregate data in Clojure is using Maps. Fields of a ma
 (my-function my-data)
 ```
 
-Irken `records` are a static typed data structure akin to a type-inferred C-struct. While they don't need to be explicitly declared, their structure is known at compile time, and allowing code to be typechecked. Also their in-memory representation is close to a C-struct 
+Irken `records` are a static typed data structure akin to a type-inferred C-struct. While they don't need to be explicitly declared, their structure is known at compile time, allowing code to be typechecked. Also their in-memory representation is efficiently packed, similar to a C-struct. 
 
 ```scheme
 ;; Irken
