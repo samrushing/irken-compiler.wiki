@@ -23,11 +23,11 @@ Because of type-inference, types may usually be omitted, making Irken feel somew
 
 ### Lists
 
-One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples, which in Irken are instead stored as _datatype variants_.
+One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples, which in Irken are stored as _variants_, which we'll cover below.
 
-When true heterogeneous lists are required, you may, for example, declare a variant datatype (i.e. a differentiated union) of multiple types, and make a list of __those__ objects. 
+When true heterogeneous lists are required, you may make a list of variants (i.e. differentiated unions), which can be of varied types.  
 
-The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. Let's look at some examples of lists.
+The type safety guarantees made by this type system make for more robust and programs that can outperform dynamic languages because it needs no runtime type checking. Let's look at some examples of lists.
 
 ```scheme
 (length (LIST 1 2 3 4))            ;; -> 4 
@@ -42,9 +42,30 @@ Classical Lisp operations are available, though it's more idiomatic in Irken to 
 (car (LIST 4 5 6))                 ;; -> 4
 ```
 
+### Polymorphic Variants
+
+When we wish to store a _tuple_ in Irken, we store it as a _variant_. The first type of variant we'll talk about is a Polymorphic Variant. You can think of these as ad-hoc tuples, tagged with a name. All polymorphic variants with the same tag, _along the same code path_, must have the same type signature. This assures all code that packs and unpacks a particular variant agree on what the variant contains. Unlike lists in Scheme, variants are stored in a packed block of memory, like a C-struct.
+
+For example, if we want to create a 3d-vector (x,y,z) we could create it as a polymorphic variant, like this:
+
+```scheme
+(:vec3d 3 4 -3)
+```
+
+If we want to store a heteromorphic list of ints or strings or symbols, we can create our list like this:
+
+```scheme
+(define a_list (LIST (:int 1) (:string "two") (:symbol 'three)))
+```
+If we try to add another element to this list with a mis-matched variant type, it's a compile error:
+
+```scheme
+(define b_list (cons (:int "one") a_list))  ;; compile error, type (:int int) != (:int string)
+```
+
 ### Static Variants
 
-If we wish to make a list that may contain ints or string or symbols, we can define a variant `datatype`, i.e. a differentiated union. Then we can make a list of those types. Colon is a reserved character, and used for datatype constructors. (See [[Datatypes]])
+When a set of variants are bounded and used-often, it may make sense to explicitly declare them to document their type. This is done with static variants. Here is a static variant declaration, and a list created with those variants: (See [[Datatypes]])
 
 ```scheme
 (datatype thing
@@ -57,7 +78,18 @@ If we wish to make a list that may contain ints or string or symbols, we can def
 
 ### Pattern Matching
 
-Pattern matching makes operating on variant datatypes concise, and because [[pattern matching]] is exhaustive, the compiler will complain if you forget to handle a case. Here is a function to print the contents of our list. 
+Pattern matching makes operating on variant datatypes concise, and because [[pattern matching]] is exhaustive, the compiler will complain if you forget to handle a case, even when we use ad-hoc polymorphic variants. Here is a function to print the contents of our original polymorphic variant list:
+
+```scheme
+(define print_things
+  ()                      -> #u  ;; the undefined type, like void
+  ((:int x) . tail)  -> (begin (printf (int x) "\n") (print_things tail))
+  ((:str s) . tail)  -> (begin (printf s "\n") (print_things tail))
+  ((:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print_things tail))
+ )
+```
+
+And here is a version which prints a list of our static variant type:
 
 ```scheme
 (define print_things
