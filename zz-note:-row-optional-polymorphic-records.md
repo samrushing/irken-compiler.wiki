@@ -26,7 +26,7 @@ Alternatively, pattern matching could be used to directly test for the field pre
 (match rec with { c=c ... } -> (handle-c c))
 ```
 
-### Example Use Case
+### Example Use Case : hiccup
 
 One example use case is libraries like [Clojure Hiccup](https://github.com/weavejester/hiccup/wiki/Syntax). This allows the creation of html documents from data-structures, or data-structures from html documents. In Irken such a facility could be type-checked, but to be reasonably expressable Irken needs support for optional record fields. Here are some examples:
 
@@ -47,4 +47,17 @@ A full document can be expressed entirely in Hiccup. In Irken, this would look s
      (:div { class="bar" } "Div Content")
    )
 )
+```
+
+### Example Use Case:  JSON Data
+
+JSON maps routinely contain optional fields. These are cumbersome to represent in current Irken. However, with optional fields, they become easy.
+
+```json
+[  { "Name" = "David", "Email" = "foo@foo.com" },
+   { "Name" = "Fred" } ]
+```
+
+```scheme
+(list { Name = string Email? = string })
 ```
