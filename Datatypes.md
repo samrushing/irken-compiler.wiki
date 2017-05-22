@@ -53,7 +53,7 @@ In the ML family of languages, variant constructors are usually globally unique,
 
 ### Polymorphic Variants
 
-In Irken, you can also use variants ad-hoc, without making any type declarations. These are called polymorphic variants, and help make irken feel more like a dynamic language. Irken performs static type-checking to assure that you pack and unpack them properly, and that all variants _along a code path_ have the same structure and type. To construct a polymorphic variant, we simply leave off the datatype name:
+In Irken, you can also use variants ad-hoc, without making any type declarations. These are called polymorphic variants, and help make irken feel more like a dynamic language. Irken performs static type-checking to assure that you pack and unpack them properly, and that all occurrences of a specific variant _along a code path_ have the same structure and type. To construct a polymorphic variant, we simply leave off the datatype name:
 
 ```scheme
 (define v0 (:thingy 12))
@@ -62,7 +62,9 @@ In Irken, you can also use variants ad-hoc, without making any type declarations
 Next let's define a function that operates over dynamic variants, using pattern matching:
 
 ```scheme
-(define fun            
+; "fun" is parametric in 'a and 'b, ( |thingy='a pair=('a 'b)| -> 'a )
+
+(define fun        
   (:thingy n) -> n
   (:pair n _) -> n
   )
@@ -71,6 +73,7 @@ Next let's define a function that operates over dynamic variants, using pattern 
 (printn (fun v0))                 ;; -> 12
 (printn (fun v1))                 ;; -> 3
 (printn (fun (:thingy "hello")))  ;; -> "hello"
+(map fun (LIST (:thingy "a") (:pair "b" "c")))  ;; -> ("a" "b")
 ```
 
 The type for the function `fun` is written:  `|thingy='a pair=('a,'b)|`
