@@ -226,6 +226,27 @@ Below we see the same macro in Irken. It's easy to see the similarities, but it'
 
 For more detail, see Irken's [[macro|macros]] documentation.
 
+### Variable Length Argument Lists, Named Arguments
+
+Clojure procedures support variable length argument lists and optional named arguments.
+
+```clojure
+(defn my-fn [a b & {:keys [optional] :or {optional "Missing"} }] (str a b optional))
+(my-fn "1" "2" )  ; -> "12Missing"
+(my-fn "1" "2" :optional "Present") ; -> "12Present"
+```
+
+Irken is statically typed, and has no argument overloading or optional named arguments. However, in some cases macros can be used to provide a similar facility. If there are only a couple optional arguments, the permutations can be expanded directly:
+
+```scheme
+(define (my-fn-inner a b optional) (format a b optional))
+(defmacro my-fn
+  (my-fn a b <optional=> opt) -> (my-fn-inner a b opt)
+  (my-fn a b) -> (my-fn-inner a b "Missing"))
+
+(my-fn "1" "2" optional= "Present")
+```
+
 ### Clojure Metadata
 
 Clojure has a really great facility for attaching metadata to symbols and collections. One way this is used is docstrings. For example:
