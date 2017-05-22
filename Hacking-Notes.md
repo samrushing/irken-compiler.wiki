@@ -14,7 +14,6 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: thread safety in runtime]]
 * [[zz-note: type-checked embedded DSLs with quotations]]
 * [[zz-note: exceptions try finally]]
-* [[zz-note: targeting CLR with Irken]]
 
 ### Debugger Support
 
