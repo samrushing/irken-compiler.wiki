@@ -71,5 +71,6 @@ in a System with Subtyping and Overloading](http://uhra.herts.ac.uk/bitstream/ha
 
 #### Fun References
 
+* [Continuations by example: Exceptions, time-traveling search, generators, threads, and coroutines](http://matt.might.net/articles/programming-with-continuations--exceptions-backtracking-search-threads-generators-coroutines/)
 * [Lisp Curse by Rudolf Winestock](http://www.winestockwebdesign.com/Essays/Lisp_Curse.html)
 * [Arguments against call/cc](http://okmij.org/ftp/continuations/against-callcc.html)
