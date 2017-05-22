@@ -17,10 +17,10 @@
 [[Footnotes]]<br>
 
 ----
-
+[[Irken vs LISP and Scheme]]<br>
+[[Irken vs Clojure]]<br>
 [[Irken vs C++11|Irken vs Cpp11]]<br>
 [[Irken vs Google Go]]<br>
-[[Irken vs Clojure]]<br>
 [[Irken vs OCaml]]<br>
 
 ----
