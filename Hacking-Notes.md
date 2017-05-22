@@ -12,6 +12,7 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: row optional polymorphic records]]
   * [[zz-node: heterogeneous lists of maps]]
 * [[zz-note: thread safety in runtime]]
+* [[zz-note: type-checked embedded DSLs with quotations]]
 
 ### Debugger Support
 
