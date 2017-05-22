@@ -1,0 +1,28 @@
+As explained in [[zz-node: heterogeneous lists of maps]], one common dynamic programming idiom is heteromorphic maps with optional fields. One form of this is optional function arguments. Another form occurs regularly in dynamic lists of hashmaps, such as JSON.
+
+Today these structures are very cumbersome to support in Irken. This note outlines an Irken extension to make them less cumbersome. 
+
+### Row Optional Polymorphic Records
+
+The idea is to specify certain fields as optional, and then allow their types to match records which do or do not contain those fields. Optional fields would merge into any open record specification as optional fields for the type. 
+
+```scheme
+(list { a=1 b?=2 } { a=1 c?=3 }) : (list { a=int b?=int c?=int ... })
+```
+
+Accesses to optional fields would have to match some known optional field, and would be an error if the optional field was never a part of the type. Normally, accessing an optional field would produce a maybe type:
+
+```
+(match rec.b with 
+   (maybe:yes value) -> (handle-b value)
+   (maybe:no)        -> (handle-b-missing))
+```
+
+Alternatively, pattern matching could be used to directly test for the field presence:
+
+(match rec with { a=a ... } -> (handle-a a))
+(match rec with { b=b ... } -> (handle-b b))
+(match rec with { c=c ... } -> (handle-c c))
+
+
+
