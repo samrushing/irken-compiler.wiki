@@ -1,5 +1,8 @@
 [[Home]]<br>
 [[Simple Code Examples]]<br>
+
+----
+
 [[Reader Syntax]]<br>
 [[Datatypes]]<br>
 ...[[Row Polymorphism]]<br>
