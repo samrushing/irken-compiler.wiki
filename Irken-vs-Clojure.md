@@ -233,6 +233,8 @@ Optional named arguments can also be decoded using macros:
 
 (my-fn "1")                       ; "1Missing"
 (my-fn "1" optional= "Present")   ; "1Present"
+;(my-fn "1" foobar= "Blah")       ; compile time error
+
 ```
 
 ### Tail Recursion
