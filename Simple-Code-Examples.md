@@ -56,12 +56,12 @@ For example, if we want to create a 3d-vector (x,y,z) we could create it as a po
 When true heterogeneous lists are required, you may make a list of variants, with each variant carrying unique information. 
 
 ```scheme
-(define a_list (LIST (:int 1) (:string "two") (:symbol 'three)))
+(define a-list (LIST (:int 1) (:string "two") (:symbol 'three)))
 ```
 If we try to add another element to this list with a mis-matched variant type, it's a compile error:
 
 ```scheme
-(define b_list (cons (:int "one") a_list))  ;; compile error, type (:int int) != (:int string)
+(define b-list (cons (:int "one") a-list))  ;; compile error, type (:int int) != (:int string)
 ```
 
 ### Static Variants
@@ -82,22 +82,22 @@ When a set of variants are always connected and used-often, it may make sense to
 Pattern matching makes operating on variant datatypes concise and because pattern matching is exhaustive, the compiler will complain if you forget to handle a case. This is true even when we use ad-hoc polymorphic variants. Below is a function to print the contents of our original polymorphic variant list. Here lists are matched with the special form `( head . tail )`, see [[pattern matching]] for more explanation of the syntax. 
 
 ```scheme
-(define print_things
+(define print-things
   ()                      -> #u  ;; the undefined type, like void
-  ((:int x) . tail)  -> (begin (printf (int x) "\n") (print_things tail))
-  ((:str s) . tail)  -> (begin (printf s "\n") (print_things tail))
-  ((:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print_things tail))
+  ((:int x) . tail)  -> (begin (printf (int x) "\n") (print-things tail))
+  ((:str s) . tail)  -> (begin (printf s "\n") (print-things tail))
+  ((:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print-things tail))
  )
 ```
 
 And here is a version which prints a list of our static variant type:
 
 ```scheme
-(define print_things
+(define print-things
   ()                      -> #u  ;; the undefined type, like void
-  ((thing:int x) . tail)  -> (begin (printf (int x) "\n") (print_things tail))
-  ((thing:str s) . tail)  -> (begin (printf s "\n") (print_things tail))
-  ((thing:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print_things tail))
+  ((thing:int x) . tail)  -> (begin (printf (int x) "\n") (print-things tail))
+  ((thing:str s) . tail)  -> (begin (printf s "\n") (print-things tail))
+  ((thing:sym sy) . tail) -> (begin (printf (sym sy) "\n") (print-things tail))
  )
 ```
 
