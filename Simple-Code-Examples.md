@@ -23,7 +23,11 @@ Because of type-inference, types may usually be omitted, making Irken feel somew
 
 ### Lists
 
-One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; You may, for example, declare a variant datatype (i.e. a union) of multiple types, and make a list of __those__ objects. The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. 
+One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not; Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples, which in Irken are instead stored as _datatype variants_.
+
+When true heterogeneous lists are required, you may, for example, declare a variant datatype (i.e. a differentiated union) of multiple types, and make a list of __those__ objects. 
+
+The type safety guarantees made by this type system make for a more secure design that can outperform dynamic languages because it needs no runtime type checking. Let's look at some examples of lists.
 
 ```scheme
 (length (LIST 1 2 3 4))            ;; -> 4 
