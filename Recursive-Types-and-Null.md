@@ -83,6 +83,14 @@ The simplest way to avoid this is to use the `maybe` type to introduce optionali
 (typealias b3 (container (container (container (maybe b3)))))
 ```
 
+----
+
+Next: [[Exceptions]]
+
+----
+
+
 ### References
 
 * [Cornell lecture on Infinite Types, isorecursion, and eqirecursion](https://www.cs.cornell.edu/courses/cs4110/2012fa/lectures/lecture27.pdf)
+
