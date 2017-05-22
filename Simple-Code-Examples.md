@@ -25,7 +25,7 @@ Because of type-inference, types may usually be omitted, making Irken feel somew
 
 One of the biggest departures from Scheme is that lists are statically typed and monomorphic, i.e. every element of a list must be of the same type. While this may sound horribly restrictive, in practice it is not.
 
-Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples. In Irken tuples are not stored in lists, but as _variants_, which we'll cover below.
+Semantically, most lists are monomorphic. When dynamically typed programs store elements of different types in a list, they are often representing tuples - a fixed size set of items where position has meaning. In Irken tuples are not stored in lists, but as _variants_, which we'll cover below.
 
 When true heterogeneous lists are required, you may make a list of variants (i.e. differentiated unions), which can be of varied types.  
 
