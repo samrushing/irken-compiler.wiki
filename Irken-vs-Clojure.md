@@ -137,44 +137,6 @@ Irken `records` are a static typed data structure akin to a type-inferred C-stru
    ))
 (my-function my-data)
 ```
-### Tail Recursion
-
-Irken supports automatic tail-recursion optimization. Any call in the tail position of a function is tail recursive. This allows mutual tail recursion.
-
-```scheme
-;; automatic tail recursion
-(define (some-join coll result)
-  (if (= 1 (length coll)) (format result (car coll))
-    (some-join (cdr coll) (format result (car coll) ", "))
-  ))
-(some-join (LIST "hello" "world" "love" "coding") "Words: ")
-;; -> "Words: hello, world, love, coding"
-
-
-;; automatic tail recursion and pattern matching
-(define sum-up
-    () result             -> result
-    (first . rest) result -> (sum-up rest (+ result first)))
-(sum-up (range 100000) 0)   
-;; --> 4999950000
-```
-
-Clojure is limited by running on the JVM, which does not support tail recursion. As a result, clojure has an explicit tail recursion construct called `recur`. This allows Clojure programs to achieve optimized tail-recursion for single function recursion only. It can not support TCO on mutual tail recursion.
-
-```clojure
-;; explicit tail recursion
-(defn some-join [coll result]
-        (if (= 1 (count coll)) (str result (first coll))
-          (recur (rest coll) (str result (first coll) ", "))))
-(some-join ["hello" "world" "love" "coding"] "Words: ")
-;; -> "Words: hello, world, love, coding"
-
-;; explicit tail recursion
-(defn sum-up-with-recur [coll result]
-        (if (empty? coll) result
-          (recur (rest coll) (+ result (first coll)))))
-(sum-up-with-recur (range 100000) 0)
-```
 
 ### Macros
 
@@ -259,6 +221,45 @@ If there are only a couple optional named arguments, the permutations can be exp
   (my-fn a b) -> (my-fn-inner a b "Missing"))
 
 (my-fn "1" "2" optional= "Present")
+```
+
+### Tail Recursion
+
+Irken supports automatic tail-recursion optimization. Any call in the tail position of a function is tail recursive. This allows mutual tail recursion.
+
+```scheme
+;; automatic tail recursion
+(define (some-join coll result)
+  (if (= 1 (length coll)) (format result (car coll))
+    (some-join (cdr coll) (format result (car coll) ", "))
+  ))
+(some-join (LIST "hello" "world" "love" "coding") "Words: ")
+;; -> "Words: hello, world, love, coding"
+
+
+;; automatic tail recursion and pattern matching
+(define sum-up
+    () result             -> result
+    (first . rest) result -> (sum-up rest (+ result first)))
+(sum-up (range 100000) 0)   
+;; --> 4999950000
+```
+
+Clojure is limited by running on the JVM, which does not support tail recursion. As a result, clojure has an explicit tail recursion construct called `recur`. This allows Clojure programs to achieve optimized tail-recursion for single function recursion only. It can not support TCO on mutual tail recursion.
+
+```clojure
+;; explicit tail recursion
+(defn some-join [coll result]
+        (if (= 1 (count coll)) (str result (first coll))
+          (recur (rest coll) (str result (first coll) ", "))))
+(some-join ["hello" "world" "love" "coding"] "Words: ")
+;; -> "Words: hello, world, love, coding"
+
+;; explicit tail recursion
+(defn sum-up-with-recur [coll result]
+        (if (empty? coll) result
+          (recur (rest coll) (+ result (first coll)))))
+(sum-up-with-recur (range 100000) 0)
 ```
 
 ### Clojure Metadata
