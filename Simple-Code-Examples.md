@@ -3,8 +3,7 @@ Let's begin with a simple Hello World. At it's core, Irken is an s-expression la
 ```scheme
 (include "lib/basis.scm")
 (define (main)
-   (printf "hello world\n") ;; macro for (print (format ...))
-  )
+   (printf "hello world\n"))
 (main)
 ```
 
