@@ -231,7 +231,8 @@ Optional named arguments can also be decoded using macros:
         (my-fn-args rest ...)
         (my-fn-inner a __rec__)))
 
-(my-fn "1" optional= "Present")
+(my-fn "1")                       ; "1Missing"
+(my-fn "1" optional= "Present")   ; "1Present"
 ```
 
 ### Tail Recursion
