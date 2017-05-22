@@ -29,11 +29,11 @@ Both languages:
 * Irken supports pattern matching with exhaustive checking, while Clojure does not
 * Irken does not allow null pointers, while Clojure has runtime null pointer exceptions
 * Clojure supports runtime type casts, while Irken does not (it uses [[Row Polymorphism]] instead)
+* Clojure procedures directly support variable length argument lists and named arguments, while Irken can only express this in macros
 * Clojure has a module and namespacing system, while Irken does not
 * Clojure supports program transformation at runtime, while Irken does not
 * Clojure has a REPL, while Irken (currently) does not
 * Clojure has nice syntax for creating vectors, maps, and sets, while Irken does not
-* Clojure's focus is lazy functional programming with immutable data-structures, while Irken is more hybrid
 * Clojure has thread-local `var`s and STM datatypes for concurrency, Irken doesn't yet have a concurrency story
 
 ## Lots of surface similarity
