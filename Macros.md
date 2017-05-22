@@ -141,5 +141,6 @@ Here is a simple macro which allows infix expressions. (though it evaluates in-o
 (printn (infix 1 + 2 + 3 * 5))
 ```
 
+---- 
 
-Next: [[Tail Recursion]]
+Next: [[Recursive Types and Null]]
