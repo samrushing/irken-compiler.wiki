@@ -9,7 +9,7 @@ Let's begin with a simple Hello World. At it's core, Irken is an s-expression la
 
 ### Type Inference
 
-Because of type-inference, types may usually be omitted, making Irken feel like dynamic languages such as Scheme, Python, Ruby, or Javascript. However, unlike those languages, the compiler determines all types statically at compile-time, both to report errors, and produce highly optimized code. Types may also be stated explicitly if you prefer.
+Because of type-inference, types may usually be omitted, making Irken feel somewhat like dynamic languages such as Scheme, Python, Ruby, or Javascript. However, unlike those languages, the compiler determines all types statically at compile-time, both to report errors, and produce highly optimized code. Types may also be stated explicitly if you prefer.
 
 ```scheme
 (define (addone x) 
