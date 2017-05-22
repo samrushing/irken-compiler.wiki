@@ -212,6 +212,7 @@ In Irken, variable length argument lists and optional named arguments are decode
   (concat a b) -> (concat-2 a b)
   (concat a b c ...) -> (concat c ... (concat-2 a b)))
 (concat "1" "2" "3" "4")
+; (concat "1" "2" 3 4)      ; compile time error
 ```
 Optional named arguments can also be decoded using macros: 
 
