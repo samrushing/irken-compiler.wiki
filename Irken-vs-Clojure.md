@@ -218,8 +218,10 @@ Optional named arguments can also be decoded using macros: (note, the `__rec__` 
 ```scheme
 (define (my-fn-inner a rest) (format a rest.optional))
 (defmacro my-fn-args
-  (my-fn-args <optional=> opt) -> (set! __rec__.optional opt)
-  (my-fn-args name value rest ...) -> (begin (my-fn-args name value) (my-fn-args rest ...)))
+  (my-fn-args <optional=> opt)     -> 
+      (set! __rec__.optional opt)
+  (my-fn-args name value rest ...) -> 
+      (begin (my-fn-args name value) (my-fn-args rest ...)))
 (defmacro my-fn
   (my-fn a rest ...) ->
      (let ((__rec__ {optional="Missing"}))
