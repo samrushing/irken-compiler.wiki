@@ -58,6 +58,7 @@ Research that might one day make it into Irken.
 
 #### Type Inference 
 
+* [Set-Theoretic Types for Polymorphic Variants](https://arxiv.org/pdf/1606.01106v1.pdf)
 * [Polymorphism, Subtyping, and Type Inference in MLsub](http://www.cl.cam.ac.uk/~sd601/papers/mlsub-preprint.pdf) (see cool [online demo](http://www.cl.cam.ac.uk/~sd601/mlsub/))
 * Smith, [Polymorphic Type Inference for Languages with Overloading and Subtyping](http://users.cis.fiu.edu/~smithg/papers/thesis91.pdf), 1991
   * is this the same as Type Classes? it sounds similar.
