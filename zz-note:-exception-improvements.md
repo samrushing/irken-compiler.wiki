@@ -5,7 +5,7 @@
 
 The current exception implement is just the beginning of what is useful in an exception system. Small improvements that would help include:
 
-* finally-clause
+* finally or Swift-style defer
 * pattern match with multiple matches leading to a single handle expression `a | b | c -> action`
 
 A major shortcoming is that by using polymorphic variants as exception types, which lack subtyping, there is no way to catch a "common" exception type to get common information about any exception thrown. 
