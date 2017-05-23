@@ -81,3 +81,7 @@ The above rules could be hard-coded into the compiler, as they are in C#, they c
 * [How does LINQ decide which expressions to evaluate and which to capture?](https://stackoverflow.com/questions/44094131/how-does-linq-decide-which-expressions-to-evaluate-and-which-to-capture)
 * [Expressions in LINQ to Entities Queries](https://msdn.microsoft.com/en-us/library/bb738645(v=vs.110).aspx)
 * Howto: LINQ to SQL Transaction ([part 1](https://www.codeproject.com/Articles/22770/How-To-LINQ-To-SQL-Transformation), [part 2](https://www.codeproject.com/Articles/22799/How-To-LINQ-To-SQL-Transformations-Part-II), [part 3](https://www.codeproject.com/Articles/22819/How-To-LINQ-To-SQL-Part-III))
+
+### Related
+
+* [Type Systems as Macros](http://www.ccs.neu.edu/home/stchang/pubs/ckg-popl2017.pdf)
