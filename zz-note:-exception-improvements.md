@@ -33,7 +33,7 @@ We'd like to investigate a possible solution to these problems using exception i
 
 Scheme/LISP is noteworthy for having a unique type of error handling system called _condition handlers_, using `signal-condition`. This system does not immediately unroll the stack like try/catch, but instead allows the registration of a condition handler which runs below the stack of the error, offering the possibility of correct-and-resume. In a way, it's like a registration of generic lambda handlers for named error conditions.
 
-Is there a place for this type of condition handling?
+Is there a place for this type of condition handling? Is it practical to make them statically typed?
 
 * [Beyond Exception Handling: Conditions and Restarts](http://www.gigamonkeys.com/book/beyond-exception-handling-conditions-and-restarts.html)
 
