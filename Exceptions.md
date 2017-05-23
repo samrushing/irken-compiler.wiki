@@ -9,7 +9,7 @@ Irken's exceptions are polymorphic variants, and the current syntax is derived f
      )
 ```
 
-One interesting gotcha about catching exceptions is that because `try/except` is an expression, it must always return the same type of value. That means every one of the `< exception handler code >` expressions must evaluate to the same type of value as the `< body thunk >` -- __even if the expression result type is never used__. 
+One interesting gotcha about catching exceptions is that because `try/except` is an expression, it must always return the same type of value. That means every one of the `< exception handler code >` expressions must evaluate to the same type of value as the `< body thunk >` -- _even if the expression result type is never used_. 
 
 > Should we have a different form, such as `try!` which is a statement only, ignoring the results of it's contained expressions, and always returning `#u`? This might make for better quality of life in some code.
 
