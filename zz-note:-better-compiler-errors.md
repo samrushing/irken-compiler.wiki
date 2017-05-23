@@ -1,8 +1,7 @@
 Irken needs simple things for better compiler errors:
 
-* support much clearer errors, by
-  * reporting the specific character position where errors are detected, like clang ^^^, not just report vague prose errors
-  * forbidding newlines in single-quoted strings, to better catch quoting errors
+* report the specific character position where errors are detected, like clang ^^^, not just report vague prose errors
+* forbid newlines in single-quoted strings, to better catch quoting errors
 * support a very fast type-check first pass, so errors can be reported much sooner than in the current compile process.... * integrate with type-aware IDEs for compile-while-editing and constant error reporting
 
 ### More Advanced Ideas
