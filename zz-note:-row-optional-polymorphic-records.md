@@ -49,6 +49,8 @@ A full document can be expressed entirely in Hiccup. In Irken, this would look s
 )
 ```
 
+> It would be nice to be able to allow the user to extend the valid tags and attributes that an html-from-data system accepts, but to do this seems like it would require running code in the compiler. 
+
 ### Example Use Case:  JSON Data
 
 JSON maps routinely contain optional fields. These are cumbersome to represent in current Irken. However, with optional fields, they become easy.
