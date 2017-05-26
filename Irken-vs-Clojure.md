@@ -59,14 +59,16 @@ Because Irken and Clojure are both s-expression languages based on Lisp and Sche
 In Clojure, like Lisp, tuples are represented as lists. However, the semantics of tuples and lists are very different. Tuples are of fixed size where position has meaning, while lists are of variable size where position has no special meaning. Here are some tuples and lists in Clojure
 
 ```clojure
-(x y z)                ;; a 3d vector tuple
-(username password)    ;; a username and password tuple 
-(1 2 3 4 5 2 3 4)      ;; a list of numbers
+;; Clojure
+[x y z]                ;; a 3d coordinate tuple, as a vector
+[username password]    ;; a username and password tuple, as a vector
+(list 1 2 3 4 5 2 3 4)      ;; a list of numbers
 ```
 
 In Irken, tuples and lists are represented by different data-structures. Lists are represented by `list` and are homomorphic, meaning they always contain elements of the same type. Obviously this makes them ill-suited to represent tuples, as tuple elements often vary in type. Instead tuples are represented by a data-structure called a `variant`, which may be either static or polymorphic.  Static variants are declared in a type-declaration, while polymorphic variants may be used ad-hoc. Here we will consider only polymorphic variants, since they are closer to programming in Clojure. For more information, see [[Datatypes]].
 
 ```scheme
+;; Irken
 (:vec3d  x y z)              ;; a polymorphic variant tagged :vec3d
 (:user   username password)  ;; a polymorphic variant tagged :user
 (list 1 2 3 4 5 2 3 4)       ;; a list of numbers
