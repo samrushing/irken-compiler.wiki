@@ -17,6 +17,10 @@ A major shortcoming is that by using polymorphic variants as exception types, wh
   * ability to get a stack-backtrace
     * can this be done lazily with continuations?
 
+### Exceptions, Threading, and Co-routines
+
+The current exception stack is managed in a global variable. 
+
 ### Exception Inference, row polymorphic parametric exceptions
 
 Having exceptions undeclared makes an incredibly painful surface area of potential problems. However, Java-style checked exceptions create two substantial problems:
@@ -36,5 +40,6 @@ Scheme/LISP is noteworthy for having a unique type of error handling system call
 Is there a place for this type of condition handling? Is it practical to make them statically typed?
 
 * [Beyond Exception Handling: Conditions and Restarts](http://www.gigamonkeys.com/book/beyond-exception-handling-conditions-and-restarts.html)
+
 
 
