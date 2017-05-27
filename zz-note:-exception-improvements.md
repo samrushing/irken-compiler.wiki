@@ -19,7 +19,11 @@ A major shortcoming is that by using polymorphic variants as exception types, wh
 
 ### Exceptions, Threading, and Co-routines
 
-The current exception stack is managed in a global variable, called `*the-exception-handler*`. This presents a problem when there are multiple hardware threads or co-routines. It needs to be stored in hardware-thread-local-storage, and swapping out a co-routine needs to swap out the global exception handler chain.
+The current exception stack is managed in a global variable, called `*the-exception-handler*`. This presents a problem when there are multiple hardware threads or co-routines. 
+
+One solution is to store the exception chain in hardware-thread-local-storage, and have coroutine threading code explicitly swap it out with the current co-routine. 
+
+Another solution is to provide some form of continuation-walking (like stack-walking), and register the exception handlers with the continuation frames themselves. When an exception is thrown, it would walk through continuation frames looking for exception handlers, much like it's done in other languages. 
 
 ### Exception Inference, row polymorphic parametric exceptions
 
