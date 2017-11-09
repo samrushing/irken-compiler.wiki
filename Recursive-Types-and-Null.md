@@ -11,8 +11,8 @@ Working with types like `maybe` is safe because it requires an explicit unfold o
 ```scheme
 (define (print_value x)  ;; type is : ( (maybe string) -> #u )
   (match x with
-    (:yes x_value) ->  (printf "yes: " x_value "\n")
-    (:no)          ->  (printf "no\n")
+    (maybe:yes x_value) ->  (printf "yes: " x_value "\n")
+    (maybe:no)          ->  (printf "no\n")
   ))
 ```
 
@@ -36,8 +36,8 @@ There is no way to end the construction, because every `(nested:t ...)` must con
 
 ```scheme
 (datatype list 
-  (list:cons 'a (list 'a))
-  (list:nil))
+  (:cons 'a (list 'a))
+  (:nil))
 
 (list:cons 1 (list:cons 2 (list:cons 3 (list:nil))))
 ```
