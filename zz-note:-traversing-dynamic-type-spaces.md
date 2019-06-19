@@ -35,7 +35,7 @@ foreach(var node in dom.GetElementsByTagName("customer")) {
 }
 ```
 
-> Note that we are not getting *any* static safety over the DOM contents using this larger code. It's just more confusing and more typing. 
+> Note that we are not getting *any* static safety over the DOM contents using this larger code. It's just more confusing and more keystrokes. 
 
 C# / CLR also has a type of dynamic object with a Python-like runtime meta-object protocol. Using these objects, we can express this DOM traversal in the same way Python can:
 
