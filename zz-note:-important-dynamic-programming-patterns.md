@@ -5,7 +5,7 @@ This problem is only partially limitations of static typing itself. It also incl
 Irken wants to fit a similar need, of very dense and understandable code, and so it is interesting to try to understand what these dynamic programming patterns are, and how they might map to Irken. These are some of the dynamic programming patterns I see...
 
 * dynamic type-first programming - i.e. only import "top level constructors"
-    * see [zz note: type-first programming]]
+    * see [[zz note: type-first programming]]
 * lists of semi-hetrogenous maps (i.e. lots of optional fields)
     * see [[zz node: heterogeneous lists of maps]] 
     * see [[zz note: row optional polymorphic records]]
