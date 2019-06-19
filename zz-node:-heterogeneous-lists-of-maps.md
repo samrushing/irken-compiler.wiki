@@ -35,3 +35,4 @@ interface ListElement {
 
 This provides static type-checking for field names, in the sense that referencing a mis-spelled field which is never present is a compiler error. However, it also allows fields to be optional. 
 
+See... [[zz note: row optional polymorphic records]]
