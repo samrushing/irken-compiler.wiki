@@ -17,6 +17,7 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 
 ### Dynamic Programming Gaps (things a LISPer would like)
 
+* [[zz-note: important dynamic programming patterns]]
 * [[zz-note: row optional polymorphic records]]
   * [[zz-node: heterogeneous lists of maps]]
 
