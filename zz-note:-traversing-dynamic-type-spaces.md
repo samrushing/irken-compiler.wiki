@@ -24,9 +24,11 @@ However, in a typical static typed DOM API, this typically turns into a morass o
 
 ```C#
 foreach(var node in dom.GetElementsByTagName("customer")) {
-   System.println("Name: " .. node.Attributes.ToDictionary(p => p.Name.toLower())["name"].Value);
+   System.println("Name: " .. 
+      node.Attributes.ToDictionary(p => p.Name.toLower())["name"].Value);
    foreach(var orders in node.GetElementsByTagName("order")) {
-      System.println("    Order:" .. orders.Attributes.ToDictionary(p => p.Name.toLower())["id"].Value);
+      System.println("    Order:" .. 
+      orders.Attributes.ToDictionary(p => p.Name.toLower())["id"].Value);
    }
 }
 ```
