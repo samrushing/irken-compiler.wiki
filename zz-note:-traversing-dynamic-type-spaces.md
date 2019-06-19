@@ -20,7 +20,7 @@ Using something like the Python meta-object protocol, accessing data in this tre
           print "   Order:" + orders.id
 ```
 
-However, in a typical static typed DOM API, this typically turns into a morass of quoted strings and function calls. For example, using the C# XmlDocument, the code looks like this:
+However, in a typical static typed DOM API, this typically turns into a morass of quoted strings and function calls. For example, using the C# XmlDocument, one way to write this code is below. Note that we are not getting *any* static safety over the DOM contents using this larger code. It's just more confusing and more typing. 
 
 ```C#
 foreach(var node in dom.GetElementsByTagName("customer")) {
@@ -30,5 +30,16 @@ foreach(var node in dom.GetElementsByTagName("customer")) {
       System.println("    Order:" .. 
       orders.Attributes.ToDictionary(p => p.Name.toLower())["id"].Value);
    }
+}
+```
+
+C# / CLR also has a type of dynamic object with a Python-like runtime meta-object protocol. Using these objects, we can express this DOM traversal in the same way Python can:
+
+```C#
+foreach(dynamic customer in dom._all("customer")) {
+  System.println("Name: " .. customer.name);
+  foreach(dynamic order in customer._all("order")) {
+     System.println("    Order: " .. order.id);
+  }
 }
 ```
