@@ -1,11 +1,14 @@
+An often cited advantage of dynamic typing is that it helps make code substantially smaller (Sometimes 2-5x). One recent [implementation of a compiler in several languages](https://news.ycombinator.com/item?id=20192645) had a Python version that was half the size of the next smallest entry.
 
 This problem is only partially limitations of static typing itself. It also includes lack of support for meta-programming models and convenient syntax for dynamic data.
 
+Irken wants to fit a similar need, of very dense and understandable code, and so it is interesting to try to understand what these dynamic programming patterns are, and how they might map to Irken. These are some of the dynamic programming patterns I see...
 
-For example, back in the egroups days, we used an object-relational-database-mapper called odb.py. It was really just two python meta-classes that abstracted away SQL records and writing SQL statements. The row class used __getattr__ to make it look like the table fields were class fields. This was really friggin convenient.
+* lists of semi-hetrogenous maps (i.e. lots of optional fields)
+    * see [zz node: heterogeneous lists of maps] 
+* object meta-programming for static type-spaces  (for example, database ORM)
+    * see [zz note: object relational mapping]
+* object meta-programming for dynamic type-spaces (For example, HTML DOM)
+    * see [zz note: traversing dynamic type spaces]
 
-The static-typed version of this, would be to define the database tables and fields ahead of time, and code-generate the necessary objects to create the fields... I actually *love* this in concept, but in practice, static languages make this a HUGE PAIN. 
 
-What we want to do is (a) define a syntax for database schema (using native datatypes is usually okay, but using macros is *not* ! ! ! because then there are no useful errors!), (b) use that syntax/type to describe your actual database schema; (c) at compile-time, use that data to generate code that allows typesafe access to your database. 
-
-Of course nothing stops you from doing this outside the language, by just writing a program to generate code.. but this is too much cognitive overload, build complexity etc. 
