@@ -44,9 +44,11 @@ In this case, the database fields are not themselves dynamic. They are listed in
 
 What we want to do in a static language is...
 
-1. define a syntax for database schema (using native datatypes is usually okay, but using macros is *not* ! ! ! because then there are no useful errors!)
+1. define a syntax for database schema
 2. use that syntax/type to describe your actual database schema
 3. at compile-time, use that data to generate code that allows typesafe access to your database. 
 
-The main reason this pattern is often cumbersome in static typed languages, is that they don't make expressing these steps a fluent part of programming in the language. The most common way to handle the above pattern is actually to write a completely separate program to generate code, and incorporate it into the build. While this obvious has the same result, it (a) requires a *ton* more code; (b) is more complicated; (c) is potentially different each time someone use this kind of code-generation pattern. 
+> NOTE: using macros for expressing the database-schema in (1/2) is *not* generally the preferred solution, because it complicates understanding the syntax and error results. Programmers generally prefer to express these things in normal program syntax and data-types, so it is easy to follow. 
+
+The main reason this pattern is often cumbersome in static typed languages, is that they don't make expressing these steps a fluent part of programming in the language. The most common way to handle the above pattern is to write a completely separate program to generate code and incorporate it into the build. While this has the same result, it (a) requires a *ton* more code; (b) is more complicated; (c) is potentially different each time someone use this kind of code-generation pattern; (d) creates additional platform portability issues.
 
