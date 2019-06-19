@@ -9,12 +9,17 @@ These are prefixed with "zz" so they sort at the bottom of the pages list.
 * [[zz-note: self brain surgery]]
 * [[zz-note: Garbage Collection]]
 * [[zz-note: inference predicate type args]]
-* [[zz-note: row optional polymorphic records]]
-  * [[zz-node: heterogeneous lists of maps]]
 * [[zz-note: thread safety in runtime]]
 * [[zz-note: type-checked embedded DSLs with quotations]]
 * [[zz-note: exception improvements]]
 * [[zz-note: better compiler errors]]
+
+
+### Dynamic Programming Gaps (things a LISPer would like)
+
+* [[zz-note: row optional polymorphic records]]
+  * [[zz-node: heterogeneous lists of maps]]
+
 
 ### Debugger Support
 
