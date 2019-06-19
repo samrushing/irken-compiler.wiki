@@ -2,6 +2,8 @@ Looking at [[zz note: important dynamic programming patterns]], one important pa
 
 By this we mean, allow traversal of foreign parsed data using simple native-looking syntax.
 
+Consider the following XML document...
+
 ```
 <customer name="David" Phone="555.1212"/>
 <customer name="Fred" Phone="555"1313"/>
