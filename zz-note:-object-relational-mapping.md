@@ -38,6 +38,8 @@ The Python implementation of something like this rather simple, and relies on th
 
 -----------------------
 
+### The Static Typed Version - Code Generation
+
 In this case, the database fields are not themselves dynamic. They are listed in the code as table definitions. Most static type systems can handle the type expression of this problem, and in fact, provide static type checking for field access and usage. 
 
 What we want to do in a static language is...
