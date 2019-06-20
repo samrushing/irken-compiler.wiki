@@ -1,6 +1,6 @@
 An often cited advantage of dynamic typing is that it helps make code substantially smaller (Sometimes 2-5x). One recent [implementation of a compiler in several languages](https://news.ycombinator.com/item?id=20192645) had a Python version that was half the size of the next smallest entry.
 
-This problem is only partially limitations of static typing itself. It also includes lack of support for meta-programming models and convenient syntax for dynamic data.
+This problem is only partially limitations of static typing itself, or the specification of type-declarations. It also includes lack of support for meta-programming models and convenient syntax for dynamic data.
 
 Irken wants to fit a similar need, of very dense and understandable code, and so it is interesting to try to understand what these dynamic programming patterns are, and how they might map to Irken. These are some of the dynamic programming patterns I see...
 
