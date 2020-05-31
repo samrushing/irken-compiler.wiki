@@ -4,13 +4,13 @@ One common reasons dynamic languages are preferred is handling external data het
 
 This note explores the idea of blurring the lines between static row-typed analysis of records, and dynamic external data like JSON, by:
 
-* using a flexible lists-and-hashes form for internal data, rather than flattened C-layouts (see notes below)
+* using a flexible lists-and-hashes form for internal data, rather than flattened C-layouts (see *further thoughts* below)
 * performing static row-typed analysis of usage of records, but to flexibly allow this to be used either "in" or "out" of usage
   * "out" - *IF NOT* given a data-shape, infer and document the type expectation of a body of code on the data shape of it's arguments
   * "in" - *IF* given a data-shape, perform compile time static analysis that code and shape match
 * introduce some form of dependent-typing, to handle more of the real world messiness of data hetrogenity
 
-notes:
+*further thoughts*:
 
 * the flexible form could be based on functional immutable HAMT like Clojure
 * code instructions could be generated to talk to static-access-interfaces, rather than fully dynamic hashes... as long as it's still possible to hand the code a dynamic form (wrapped in a proxy), and mechanisms to iterate the underlying data are designed to handle "Extra-data". This would make execution faster in cases where datatypes are completely internal.
