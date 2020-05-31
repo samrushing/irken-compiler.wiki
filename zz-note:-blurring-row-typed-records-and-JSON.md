@@ -32,7 +32,15 @@ Two existing, and highly unsatisfactory ways of dealing with JSON in static lang
 
 ## (1) Using a static-typed "generic" JSON interface 
 
-...is syntactically cumbersome, exploding code-size by 2-4x and ruining readabilty, and doesn't provide any actual static analysis safety over expectations of the data-shape. In fact, this is often cited as a reason dynamically typed languages are superior for handling certain data-manipulation tasks. Here is an example of 
+...is syntactically cumbersome, exploding code-size by 2-4x and ruining readabilty, and doesn't provide any actual static analysis safety over expectations of the data-shape. In fact, this is often cited as a reason dynamically typed languages are superior for handling certain data-manipulation tasks. For example, C# includes facilities for parsing JSON into an Xml data-model, where accessing elements in code looks like this:
+
+```C#
+var university = root.SelectElement("university").Value;
+foreach (var student_node in root.SelectNodes("students")) {
+  var name = student_node.SelectElement("name");
+  // ... additional code to handle optionality of email/phone
+}
+```
 
 This is worse than using JSON from a dynamic language, as the syntax is incredibly wordy and cumbersome without actually providing static analysis benefits. In fact, it eliminates any chance of static analysis of the actual data-shape. Modern Java and C# have admitted this truth, and created a "dynamic" keyword to remove the syntactic pain (and since there is already no effective static analysis, at least it's no worse). 
 
