@@ -135,6 +135,23 @@ If we supplied the above type-spec as a constraint for UniversityJson, and remov
 
 [JSON schema conditionals](https://json-schema.org/understanding-json-schema/reference/conditionals.html) are a good look into the issue of value-dependent type for JSON.
 
+## Examples of ways to use this
+
+A programming system built on this concept might provide static analysis errors for lots of things that create runtime errors, but where currently programmers often favor dynamic typed languages to get around the cost of static type modeling. And in cases where it couldn't.. it would be no worse than dynamic languages, and probably better than static/dynamic hybrids without only local inference (like typescript)
+
+* config files - type documentation, change notes, better "shape" warnings/errors, static code analysis
+* templating - static analysis of template variables 
+* UI DOM and code - inference of dependencies between declared DOM shapes and code
+ 
+## Arguments against this idea
+
+* It might be impossible or impractical to infer or statically check the kinds of messy value-dependent-type that exists. 
+* It might be that forcing programmers to ever think about correctness is part of what hurts productivity, and that people prefer dynamic languages because it lets them make more progress by always focusing specific examples they are working on instead of abstraction
+* It might be that .. ?
+
+
+
+
 
 
 
