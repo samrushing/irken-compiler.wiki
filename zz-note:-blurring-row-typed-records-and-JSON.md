@@ -17,9 +17,9 @@ JSON
 { "universities":   
     {   "university": "South Carolina State University",  
         "students"  : [  
-             { "name": "Stephen Cousins" }, 
+             { "name": "Stephen Cousins", "email" : "stc232@yahoo.com" }, 
              { "name": "Austin A. Newton"}, 
-             { "name": "Adam Wilhite" }, 
+             { "name": "Adam Wilhite", "cellphone" : "555-555-1212" }, 
              { "name": "Enis Kurtay YILMAZ" }
         ]  
     }  
