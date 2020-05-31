@@ -42,7 +42,7 @@ foreach (var student_node in root.SelectNodes("students")) {
 }
 ```
 
-This is worse than using JSON from a dynamic language, as the syntax is incredibly wordy and cumbersome without actually providing static analysis benefits. In fact, it eliminates any chance of static analysis of the actual data-shape. Modern Java and C# have admitted this truth, and created a "dynamic" keyword to remove the syntactic pain (and since there is already no effective static analysis, at least it's no worse). 
+This is worse than using JSON from a dynamic language, as the syntax is incredibly wordy and cumbersome without actually providing static analysis benefits. In fact, it eliminates any chance of static analysis of the actual data-shape. Modern Java and C# have admitted this truth, and created a "dynamic" keyword to remove the syntactic pain. Here is an example:
 
 ```C#
 dynamic root = JArray.Parse(incoming_data);
@@ -52,9 +52,16 @@ foreach (var student in root.students) {
 }
 ```
 
+On the plus side, the code is readable and simple, much like it would be in fully dynamic Javascript or Python. And we still get the benefit of static analysis for other parts of our program. However, on the minus side, we are not getting any help with static analysis of whether the code meets out expectations of the shape of this data.
+
 ## (2) Modeling a rigidly typed container for parsed data 
 
-...is often cited as one of the benefits of using static languages. Here is one such [example in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). However, this has many problems as well. (a) the type declarations are often larger and more cumbersome than the JSON itself, (b) they often can't hold "extra-data" outside the static specification, and so any pass-thru of the data discards extra-data, (c) typical static-type systems are incapable of modeling the above real-world heterogeneity, which over time forces both the static analysis and readability to suffer, (d) in many situations we are willing to forgo static-analysis, but using static languages seldom gives us the ability to do so.
+...is often cited as one of the benefits of using static languages. Here is one such [example in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). However, this has many problems as well. 
+
+* (a) the type declarations are often larger and more cumbersome than the JSON itself
+* (b) they often can't hold "extra-data" outside the static specification, and so any pass-thru of the data discards extra-data
+* (c) typical static-type systems are incapable of modeling the above real-world heterogeneity, which over time forces both the static analysis and readability to suffer
+* (d) in many situations we are willing to forgo static-analysis, but using static languages seldom gives us the ability to do so.
 
 ## Modern Java/C# "dynamic"
 
