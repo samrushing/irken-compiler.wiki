@@ -4,7 +4,7 @@ One common reasons dynamic languages are preferred is handling external data het
 
 This note explores the idea of blurring the lines between static row-typed records, and dynamic external data like JSON, by:
 
-* making runtime data forms built from `dynamic' hashes like JSON, instead of static flattened c-style-structs (see *data-layout* below)
+* making runtime data forms built from `dynamic' hashes like JSON (or clojure immutable HAMTs), instead of static flattened c-style-structs (see *data-layout* below)
 * still performing row-typed inference record usage, for compile time static analysis
   * `static inference` - if production and usage of a type is completely internal, then infer and produce static errors (this happens today)
   * `static checking` - *IF* given a data-type declaration, perform compile time static analysis that code and shape match (this happens today)
