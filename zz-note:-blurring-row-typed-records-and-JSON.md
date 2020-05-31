@@ -2,9 +2,9 @@ One common reasons dynamic languages are preferred is handling external data het
 
 ## Idea
 
-This note explores the idea of blurring the lines between static row-typed analysis of records, and dynamic external data like JSON, by:
+This note explores the idea of blurring the lines between static row-typed records, and dynamic external data like JSON, by:
 
-* using a flexible lists-and-hashes form for internal data, rather than flattened C-layouts (see *further thoughts* below)
+* making all datatype usage compatible with `dynamic' hashes like JSON (see *data-layout* below)
 * performing static row-typed analysis of usage of records, but add a third model "dynamic inference"...
   * `static inference` - if production and usage of a type is completely internal, then infer and produce static errors (this happens today)
   * `static checking` - *IF* given a data-type declaration, perform compile time static analysis that code and shape match (this happens today)
@@ -15,10 +15,12 @@ This note explores the idea of blurring the lines between static row-typed analy
   * the ability to calcify parts of a data-schema while allow other parts to be flexible
   * the ability to specify bounds on what types of changes should be "automatically adopted" when inferred from code, and which others should be disallowed
 
-*further thoughts*:
+*data-layout*:
 
-* the flexible form could be based on functional immutable HAMT like Clojure
-* code instructions could be generated to talk to static-access-interfaces, rather than fully dynamic hashes... as long as it's still possible to hand the code a dynamic form (wrapped in a proxy), and mechanisms to iterate the underlying data are designed to handle "Extra-data". This would make execution faster in cases where datatypes are completely internal.
+* a simple starting point could be making all data-forms be dynamic hashes and lists, and only layering static analysis on top of this.. this obviously has performance consequences, but seeing how popular dynamic languages are this hardly seems like a problem.
+  * the flexible form could be based on functional immutable HAMT like Clojure
+* a higher-performance version could generate code to talk to static-access-interfaces, rather than dynamic hashes.... and generate interface proxies to allow a dynamic hash to be handed to the same code. 
+  * an important bit here is that reflection and handling the standard data-model must be aware of the real-world messiness of 'extra-data' or 'ill-typed data' otherwise that static assumption kills us. For example loading a bunch of JSON, changing it, and saving it out, must preserve "extra-data" by default, or we've ruined the system and forced people back to dynamic languages again.
 
 ## Background
 
