@@ -76,9 +76,20 @@ On the plus side, the code is readable and simple, much like it would be in full
 
 ## (2) Modeling a rigidly typed container for parsed data 
 
-...is often cited as one of the benefits of using static languages. However, in practice this has many many problems. See an [example of modeling JSON in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). The data-modeling is too large to produce here and it fails to handle optionality of fields.
+...is often cited as one of the benefits of using static languages. However, in practice this has many many problems. See an [example of modeling JSON in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). 
 
-Summarizing, here are some of the problems with the type-modeling approach in current systems:
+The full data-modeling is large and cumbersome, and fails to handle optionality or extra-data. Here is the part that merely models a University entry. 
+
+```C#
+public class University {
+   public string university { get; set; }
+   public IList <Student> students { get; set; }
+}
+```
+
+This example is more repetitive boilerplate ("public", "get; set;") tham modeling.. which ultimately make it better suited to being code-generated than written. Perhaps [C# 9 Source Generators](https://devblogs.microsoft.com/dotnet/introducing-c-source-generators/) will provide a practical solution to do this, but they will not solve the problems several of the other problems with this method.
+
+Here is a summary of some limitations of static rigid type modeling:
 
 * (a) the type declarations are often larger and more cumbersome than writing JSON itself
 * (b) they often can't hold "extra-data" outside the static specification, so there is no way to parse through extra-data (though this can be fixed with even more code)
