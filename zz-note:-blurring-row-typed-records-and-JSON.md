@@ -1,13 +1,16 @@
+One common reasons dynamic languages are preferred is handling external data heterogeneity without fighting with a static type-checker, as discussed somewhat in [[zz-node: heterogeneous lists of maps]] and [[zz note: row optional polymorphic records]]. 
 
-* optional function arguments - missing creates implicit default value
+Some form of this heterogeneity includes:
+
 * optional data elements in hetrogenous maps - present only when relevant, such as in JSON 
-* optional nesting - recursive tree optionality (such as null pointers) are one such example
-* multi-versions
-* type-optionality - where values in parsed external data might not be what we expect, either because the format changed over time
+* optional nesting - DOM models, trees, etc.
+* multi-versions - where different records in a list might have different forms based on a version specifier
+* extra-data - where flexible data-formats carry data beyond what a specific program expected at the time it was written
+* format mistakes - where different elements in parsed external data might simply be "wrong" due to human editing mistakes, software mistakes, bugs, etc.
 
+Here we will use JSON as our primary example, because real world examples of JSON include every one of the above examples. However, this equally true of other formats, including XML, HTML, database-query results, and all sorts of self-describing data. 
 
-
-As explained in [[zz-node: heterogeneous lists of maps]], one common dynamic programming idiom is heteromorphic data-structures. Here we will use JSON as our primary example, but it's true of other flexible structures, like XML, and database query results, and all sorts of I/O data. These are cumbersome to represent in static languages, including Irken.
+Here is an example JSON fragment:
 
 ```
 JSON  
@@ -29,12 +32,22 @@ JSON
 }  
 ```
 
-Historically JSON is often handled in static languages with a "generic modeling" interface to the design of JSON data. 
+Two existing, and highly unsatisfactory ways of dealing with JSON in static languages are:
+* (1) accessing a static typed "generic" JSON interface
+* (2) modeling a rigidly typed container for parsed data
 
-> 
-
+(1) Using a static-typed "generic" JSON interface is syntactically cumbersome, exploding code-size by 2-4x and ruining readabilty, and doesn't provide any actual static analysis safety over expectations of the data-shape. In fact, this is often cited as a reason dynamically typed languages are superior for handling certain data-manipulation tasks. Here is an example of 
 
 This is worse than using JSON from a dynamic language, as the syntax is incredibly wordy and cumbersome without actually providing static analysis benefits. In fact, it eliminates any chance of static analysis of the actual data-shape. Modern Java and C# have admitted this truth, and created a "dynamic" keyword to remove the syntactic pain (and since there is already no effective static analysis, at least it's no worse). 
+
+(2) Modeling a rigidly typed container for parsed data is often cited as one of the benefits of using static languages. Here is one such [example in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). However, this has many problems as well. (a) the type declarations are often larger and more cumbersome than the JSON itself, (b) they often can't hold "extra-data" outside the static specification, and so any pass-thru of the data discards extra-data, (c) typical static-type systems are incapable of modeling the above real-world heterogeneity, which over time forces both the static analysis and readability to suffer, (d) in many situations we are willing to forgo static-analysis, but using static languages seldom gives us the ability to do so.
+
+## Modern Java/C# "dynamic"
+
+Current versions of Java and C# have admitted some of the reality of the above situation by creating a `dynamic` keyword that allows natural runtime dynamic access to data-structures like JSON.
+
+-----
+
 
 What we'd like to do, is use Irken's row-typed inference to achieve some level of static analysis over how code uses JSON, without removing 
 
