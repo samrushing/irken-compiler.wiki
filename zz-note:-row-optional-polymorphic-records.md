@@ -1,6 +1,12 @@
-As explained in [[zz-node: heterogeneous lists of maps]], one common dynamic programming idiom is heteromorphic maps with optional fields. One form of this is optional function arguments. Another form occurs regularly in dynamic lists of hashmaps, such as JSON.
+One common reasons dynamic languages are preferred is handling external data heterogeneity without fighting with a static typechecker, as discussed somewhat in [[zz-node: heterogeneous lists of maps]]. 
 
-Today these structures are very cumbersome to support in Irken. This note outlines an Irken extension to make them less cumbersome. 
+One narrow form of this is optionality, fields which may be optionally present or not.
+
+* optional function arguments - missing creates implicit default value
+* optional data elements in hetrogenous maps - present only when relevant, such as in JSON 
+* optional nesting - recursive tree optionality (such as null pointers) are one such example
+
+This note outlines some thoughts about making optionality more natural in Irken records. However, perhaps this is a half-way measure. Further more radical ideas are considered in [[zz note: blurring row typed records and JSON]].
 
 ### Row Optional Polymorphic Records
 
@@ -28,7 +34,7 @@ Alternatively, pattern matching could be used to directly test for the field pre
 
 ### Example Use Case : hiccup
 
-One example use case is libraries like [Clojure Hiccup](https://github.com/weavejester/hiccup/wiki/Syntax). This allows the creation of html documents from data-structures, or data-structures from html documents. In Irken such a facility could be type-checked, but to be reasonably expressable Irken needs support for optional record fields. Here are some examples:
+One example use case is libraries like [Clojure Hiccup](https://github.com/weavejester/hiccup/wiki/Syntax). This allows the creation of html documents from data-structures, or data-structures from html documents. In Irken such a facility can be type-checked, but expressing them can be cumbersome with explicit variant option types like Maybe. Here are some examples of hiccup data forms in Clojure:
 
 ```scheme
 (html (:a { href="http://www.foo.com" } "Link Text" ))
@@ -36,7 +42,7 @@ One example use case is libraries like [Clojure Hiccup](https://github.com/weave
 (html (:div { id="email" class="selected starred"} "Div Content")
 ```
 
-A full document can be expressed entirely in Hiccup. In Irken, this would look something like:
+In Irken, with some form of natural record field optionality, it might be natural to express and typecheck these types of data inside Irken. For example, a document dataset might be constructed with variants and records that look something like this:
 
 ```scheme
 (:html {} 
@@ -44,10 +50,14 @@ A full document can be expressed entirely in Hiccup. In Irken, this would look s
    (:body {} (list
      (:text "Some body text")
      (:a { href = "http://www.foo.com" } "Linked Text")
-     (:div { class="bar" } "Div Content")
+     (:div { class="bar" } 
+         (:div {} (:text "Nested Div"))
+     )
    )
 )
 ```
+
+------
 
 > It would be nice to be able to allow the user to extend the valid tags and attributes that an html-from-data system accepts, but to do this seems like it would require running code in the compiler. 
 
