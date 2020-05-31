@@ -6,7 +6,7 @@ This note explores the idea of blurring the lines between static row-typed analy
 
 * using a flexible lists-and-hashes form for internal data, rather than flattened C-layouts (see *further thoughts* below)
 * performing static row-typed analysis of usage of records, but to flexibly allow this to be used either "in" or "out" of usage
-  * "out" - *IF NOT* given a data-shape, infer and document the type expectation of a body of code on the data shape of it's arguments
+  * "out" - *IF NOT* given a data-shape, infer and document the type expectation of a body of code on the data shape of it's arguments. This could generate ctags like output for display in an IDE, and/or create published data-schema specifications for the application.
   * "in" - *IF* given a data-shape, perform compile time static analysis that code and shape match
 * introduce some form of dependent-typing, to handle more of the real world messiness of data hetrogenity
 
