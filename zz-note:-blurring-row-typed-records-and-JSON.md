@@ -14,20 +14,14 @@ Here is an example JSON fragment:
 
 ```
 JSON  
-{  
-    "universities":   
-    {  
-        "university": "South Carolina State University",  
-        "students": [  
-          {  
-            "name": "Stephen Cousins"  
-        }, {  
-            "name": "Austin A. Newton"  
-        }, {  
-            "name": "Adam Wilhite"  
-        }, {  
-            "name": "Enis Kurtay YILMAZ"  
-        }]  
+{ "universities":   
+    {   "university": "South Carolina State University",  
+        "students"  : [  
+             { "name": "Stephen Cousins" }, 
+             { "name": "Austin A. Newton"}, 
+             { "name": "Adam Wilhite" }, 
+             { "name": "Enis Kurtay YILMAZ" }
+        ]  
     }  
 }  
 ```
