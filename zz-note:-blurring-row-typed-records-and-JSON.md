@@ -10,7 +10,7 @@ This note explores the idea of blurring the lines between static row-typed analy
   * "in" - *IF* given a data-shape, perform compile time static analysis that code and shape match
 * introduce some form of dependent-typing, to handle more of the real world messiness of data hetrogenity
 
-Further thoughts:
+notes:
 
 * the flexible form could be based on functional immutable HAMT like Clojure
 * code instructions could be generated to talk to static-access-interfaces, rather than fully dynamic hashes... as long as it's still possible to hand the code a dynamic form (wrapped in a proxy), and mechanisms to iterate the underlying data are designed to handle "Extra-data". This would make execution faster in cases where datatypes are completely internal.
