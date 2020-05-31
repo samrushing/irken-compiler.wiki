@@ -102,19 +102,21 @@ Here is a summary of some limitations of static rigid type modeling:
 What we really want to do, is to write code that looks normal, and have the compiler give us as much static analysis support as it can, and no more than we choose. For example, if we write the following function:
 
 ```Python
-def handleData(root : inferred):
+def handleData(root : [inferred] UniversityJson):
   for university in root.universities:
      print "University Name: " + university.university
      for student in university.students:
           print "   Student Name: " + student.name
-          if exists(student.email):  print "      Student Email: " + student.email
-          if exists(Student.cellphone):  print "       student Cell: " + student.cellphone
+          if exists(student.email):  
+              print "      Student Email: " + student.email
+          if exists(Student.cellphone):  
+              print "       student Cell: " + student.cellphone
 ```
 
-We'd like the compiler to tell us the shape/type of the inferred `root` is:
+We'd like the compiler to tell us the shape/type of the inferred `UniversityJson` is:
 
 ```
-{ universities :  list[
+UniversityJson : { universities :  list[
        {  university: type(stringable),  
           students  : list[  
              { name: type(stringable), 
@@ -124,7 +126,10 @@ We'd like the compiler to tell us the shape/type of the inferred `root` is:
 }
 ```
 
+If we supplied the above type-spec as a constraint for UniversityJson, and removed one of [optional] keywords, static analysis could warn us if the code is changed in a way that's incompatible with this spec. We can easily generate a [JSON schema](https://json-schema.org/) for this data, suitable for publishing to others.
+
+[JSON schema conditionals](https://json-schema.org/understanding-json-schema/reference/conditionals.html) are a good look into the issue of value-dependent type for JSON.
 
 
 
-            
+
