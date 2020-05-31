@@ -76,16 +76,15 @@ On the plus side, the code is readable and simple, much like it would be in full
 
 ## (2) Modeling a rigidly typed container for parsed data 
 
-...is often cited as one of the benefits of using static languages. Here is one such [example in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). However, this has many problems as well. 
+...is often cited as one of the benefits of using static languages. However, in practice this has many many problems. See an [example of modeling JSON in C#](https://www.c-sharpcorner.com/article/working-with-json-in-C-Sharp/). The data-modeling is too large to produce here and it fails to handle optionality of fields.
 
-* (a) the type declarations are often larger and more cumbersome than the JSON itself
-* (b) they often can't hold "extra-data" outside the static specification, and so any pass-thru of the data discards extra-data
+Summarizing, here are some of the problems with the type-modeling approach in current systems:
+
+* (a) the type declarations are often larger and more cumbersome than writing JSON itself
+* (b) they often can't hold "extra-data" outside the static specification, so there is no way to parse through extra-data (though this can be fixed with even more code)
 * (c) typical static-type systems are incapable of modeling the above real-world heterogeneity, which over time forces both the static analysis and readability to suffer
-* (d) in many situations we are willing to forgo static-analysis, but using static languages seldom gives us the ability to do so.
+* (d) We would often like to selectively ignore static analysis (or selectively calcify our analysis) but this method doesn't allow us to do this. Neither do the `dynamic` keyword methods.
 
-## Modern Java/C# "dynamic"
-
-Current versions of Java and C# have admitted some of the reality of the above situation by creating a `dynamic` keyword that allows natural runtime dynamic access to data-structures like JSON.
 
 -----
 
