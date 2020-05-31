@@ -5,9 +5,10 @@ One common reasons dynamic languages are preferred is handling external data het
 This note explores the idea of blurring the lines between static row-typed records, and dynamic external data like JSON, by:
 
 * making runtime data forms built from `dynamic' hashes like JSON (see *data-layout* below)
-* performing static row-typed analysis of usage of records, but add a third model "dynamic inference"...
+* still performing row-typed inference record usage, for compile time static analysis
   * `static inference` - if production and usage of a type is completely internal, then infer and produce static errors (this happens today)
   * `static checking` - *IF* given a data-type declaration, perform compile time static analysis that code and shape match (this happens today)
+* ...but add a third model "dynamic inference"...
   * `dynamic inference` - for a type declarated 'dynamic', infer the shape of the type based on code producing or accessing that data... or even "learn" from traces of real world data, then:
     * generate this type as output data to (a) display in IDEs, (b) publish externally as schema specs, (c) feed back into `static checking` as warning or errors as we choose, depending on the level of calcification we desire
 * introduce more flexibility to handle more of the real world messiness of data heterogeneity
