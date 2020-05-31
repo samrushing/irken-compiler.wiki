@@ -5,10 +5,13 @@ One common reasons dynamic languages are preferred is handling external data het
 This note explores the idea of blurring the lines between static row-typed analysis of records, and dynamic external data like JSON, by:
 
 * using a flexible lists-and-hashes form for internal data, rather than flattened C-layouts (see *further thoughts* below)
-* performing static row-typed analysis of usage of records, but to flexibly allow this to be used either "in" or "out" of usage
-  * "out" - *IF NOT* given a data-shape, infer and document the type expectation of a body of code on the data shape of it's arguments. This could generate ctags like output for display in an IDE, and/or create published data-schema specifications for the application.
-  * "in" - *IF* given a data-shape, perform compile time static analysis that code and shape match
-* introduce some form of dependent-typing, to handle more of the real world messiness of data hetrogenity
+* performing static row-typed analysis of usage of records, but to flexibly allow this to be used either `in` or `out` of usage
+  * `in` - *IF* given a data-shape, perform compile time static analysis that code and shape match
+  * `out` - *IF NOT* given a data-shape, infer and document the type expectation of a body of code on the data shape of it's arguments, and generate this as output data.. to (a) display in IDEs, (b) publish externally as schema specs, (c) feed back into `in` if the protocol should be calcify.
+* introduce more flexibility to handle more of the real world messiness of data hetrogenity
+  * value-dependent typing
+  * the ability to calcify parts of a data-schema while allow other parts to be flexible
+  * the ability to specify bounds on what types of changes should be "automatically adopted" when inferred from code, and which others should be disallowed
 
 *further thoughts*:
 
