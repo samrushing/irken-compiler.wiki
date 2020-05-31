@@ -97,17 +97,34 @@ Here is a summary of some limitations of static rigid type modeling:
 * (d) We would often like to selectively ignore static analysis (or selectively calcify our analysis) but this method doesn't allow us to do this. Neither do the `dynamic` keyword methods.
 
 
------
+## Inference, Row-Types, and Value-Dependent-Types to the rescue!
+
+What we really want to do, is to write code that looks normal, and have the compiler give us as much static analysis support as it can, and no more than we choose. For example, if we write the following function:
+
+```Python
+def handleData(root : inferred):
+  for university in root.universities:
+     print "University Name: " + university.university
+     for student in university.students:
+          print "   Student Name: " + student.name
+          if exists(student.email):  print "      Student Email: " + student.email
+          if exists(Student.cellphone):  print "       student Cell: " + student.cellphone
+```
+
+We'd like the compiler to tell us the shape/type of the inferred `root` is:
+
+```
+{ universities :  list[
+       {  university: type(stringable),  
+          students  : list[  
+             { name: type(stringable), 
+                [optional] email : type(stringable),
+                [optional] cellphone : type(stringable) }, 
+       } ]    
+}
+```
 
 
-What we'd like to do, is use Irken's row-typed inference to achieve some level of static analysis over how code uses JSON, without removing 
 
 
-* incoming data 
-* implicit optionality with defaults - where a missing value is treated as having a default value. such as optional function arguments
-* expicit optionality - where values may simply be missing if not relevant, and code is expected to explicitly handle it - nested trees and null pointers can be considered examples of this case, though this under-represents
-* 
-
-One form of this is optional function arguments. Another form occurs regularly in dynamic lists of hashmaps, such as JSON.
-
-Today these structures are very cumbersome to support in Irken. 
+            
