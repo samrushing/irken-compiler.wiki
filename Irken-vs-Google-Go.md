@@ -13,7 +13,7 @@ Both languages:
 
 * Are Strong Static Typed, with Structural Typing
 * Compile to (relatively fast) native code
-* Use Tracing Garbage Collectors (both of which lag behind the state-of-the-art) 
+* Use Tracing Garbage Collectors (Irken's is very simple, Go's has impressively low pause times) 
 * Have non-overloaded function/method dispatch
 * Have extremely lightweight co-routines (go-routines)
 * Are _Stackless_, with stack frames stored in the heap
