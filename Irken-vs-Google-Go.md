@@ -16,7 +16,7 @@ Both languages:
 * Use Tracing Garbage Collectors (Irken's is very simple, Go's has impressively low pause times) 
 * Have non-overloaded function/method dispatch
 * Have extremely lightweight co-routines (go-routines)
-* Are lightweight so-called-_Stackless_.
+* have lightweight stacks (sometimes called _Stackless_)
 * are functional imperative hybrids
 
 #### Differences
