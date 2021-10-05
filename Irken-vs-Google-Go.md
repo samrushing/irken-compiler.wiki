@@ -83,7 +83,9 @@ func main() {
 
 ## Structural Types: Irken's Row Polymorphism vs Google Go's Structural Subtyping
 
-One of the most unique things about both Irken and Golang, is their use of Structural Typing. This means that type-compatibility is not specified explicitly, as in Java's `class Foo implements Bar`, but instead an object is made compatible by giving it the same _structure_. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. However, the ways the two languages use Structural Typing is not the same. There are three main differences:
+One of the most unique things about both Irken and Golang, is their use of Structural Typing as opposed to the more common [Nominal Typing](https://en.wikipedia.org/wiki/Nominal_type_system). In Nominal Typing, type compatibility is specified explicitly by *name*. For example, in Java we might say `class Foo implements Bar`, which tells us that a class will be compatible with the `Bar` Interface. When using Structural Typing, an object is made compatible by giving it the same _structure_, that is the same set of methods and fields. This is often called Duck Typing, because if a function is expecting an object to `quack`, then any object which can `quack` is compatible. 
+
+The ways Google Go and Irken use Structural Typing is similar, but not the same. There are three main differences:
 
 1. In Irken, all `record` data-structures are Structurally Typed, and `records` are Irken's equivalent to both structs and interfaces. In Google Go, only `interfaces` are Structurally Typed, `structs` are not.
 2. In Irken, `record` structures can be inferred, while in Google Go, `structs` and `interfaces` must be declared.
